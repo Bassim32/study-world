@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head>
 <!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{r.update();let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl)return;rl=true;location.reload()})}).catch(()=>{})}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com; frame-src https://meet.jit.si; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://api.anthropic.com; frame-src https://meet.jit.si; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>دراسة حول العالم</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -413,6 +413,10 @@ html,body{max-width:100%;overflow-x:hidden}
   <div id="modal"></div>
 </div>
 
+<script>/* phone/browser: Claude answers straight from the page with the student's own key (kept on this device only) */
+if(!window.desktop){window.desktop={ask:async p=>{try{if(!p||!p.key)return{error:'لا يوجد مفتاح'};const messages=(Array.isArray(p.messages)?p.messages:[]).slice(-20).map(m=>({role:m.role==='assistant'?'assistant':'user',content:String(m.content||'').slice(0,14000)}));
+const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':p.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:2200,system:String(p.system||'').slice(0,6000),messages})});
+const j=await r.json().catch(()=>({}));if(!r.ok)return{error:(j.error&&j.error.message)||('HTTP '+r.status)};return{text:(j.content||[]).map(c=>c.text||'').join('')}}catch(e){return{error:String(e.message||e)}}}}}</script>
 <script src="app.js"></script>
 
 <script src="vendor/net.js"></script>
