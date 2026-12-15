@@ -379,7 +379,8 @@ code{direction:ltr;unicode-bidi:isolate;background:var(--surface2);padding:1px 6
 html,body{max-width:100%;overflow-x:hidden}
 .hin{min-width:0}.brand{flex:none}#nav{flex:0 1 auto;min-width:0}.hright{flex:none;min-width:0}
 @media(max-width:1340px) and (min-width:861px){#nav a{padding:8px 10px;gap:6px;font-size:.88rem}#nav{gap:2px}.hin{gap:10px}.pinfo{max-width:110px;overflow:hidden;text-overflow:ellipsis}}
-@media(max-width:1130px) and (min-width:861px){#nav a:not([aria-current="page"]) span{display:none}#nav a{padding:8px 11px}.pinfo{display:none}}
+@media(max-width:1130px) and (min-width:861px){.pinfo{display:none}#nav a{padding:7px 7px;gap:4px;font-size:.78rem}.brand-t{display:none}}
+@media(max-width:980px) and (min-width:861px){#nav a:not([aria-current="page"]) span{display:none}#nav a{padding:8px 11px}}
 
 #pomo{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));inset-inline:0;margin:0 auto;width:max-content;max-width:calc(100% - 16px);z-index:80;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;padding:8px 14px;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.25);color:#fff;font-weight:600}
 #pomo.study{background:#0e6d75}#pomo.brk{background:#b36b00}#pomo .pm-t{font-size:1.35rem;font-variant-numeric:tabular-nums}#pomo .pm-info{font-size:.85rem;opacity:.92}#pomo .btn{min-height:32px;padding:2px 12px;background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.35)}
@@ -392,6 +393,9 @@ html,body{max-width:100%;overflow-x:hidden}
 .quote-card .q-end{font-weight:700;color:var(--accent);margin-top:6px}.quote-card .q-s{display:block;color:var(--ink2);margin-top:6px}
 .fixed-room{border:1.5px solid var(--accent);background:linear-gradient(135deg,var(--accent-soft),var(--surface))}
 .btn{transition:background .15s,transform .1s}.btn:active{transform:scale(.97)}
+#nav .ns{display:none}
+@media(max-width:1560px) and (min-width:861px){#nav a{padding:7px 8px;gap:5px;font-size:.82rem}#nav{gap:0}.brand{font-size:1.15rem}.pinfo{max-width:90px}}
+@media(max-width:860px){#nav .nl{display:none}#nav .ns{display:inline}#nav a{font-size:.68rem}}
 /* mobile nav */
 @media(max-width:860px){
   .pinfo{display:none} .prof{padding:4px}
