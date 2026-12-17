@@ -491,6 +491,37 @@ async function halta(p){
 }
 window.desktop.findBook=async p=>{try{if(/^(IQ|)$/.test(String(p.country||'IQ'))||p.country==='العراق'){const r=await halta(p);if(r)return r}return{error:'التحميل التلقائي لهذا البلد غير متاح على الهاتف بعد، أضف الملف يدوياً'}}catch(e){return{error:String(e.message||e)}}};
 window.desktop.download=async url=>{try{if(!/^https:\/\//i.test(url))return{error:'رابط غير مسموح'};const b=await raw(url,300000);if(!isPdf(b))return{error:'ليس ملف PDF'};return{data:b}}catch(e){return{error:String(e.message||e)}}};
+const QGRADE={p6:'primary-6',m3:'middle-3',g6s:'prep-6-sci',g6a:'prep-6-lit'};
+const QSUBJ={islamic:'islamic',arab:'arabic',eng:'english',act_eng:'english',math:'math',pmath:'math',sci:'science',bio:'biology',chem:'chemistry',physics:'physics',comp:'computer',social:'social',soc:'sociology',hist:'history',geo:'geography',econ:'economics',kurd:'kurdish',french:'french'};
+const jpegSize=b=>{let i=2;const d=new DataView(b.buffer,b.byteOffset,b.byteLength);while(i<b.length){if(b[i]!==0xFF){i++;continue}const k=b[i+1];if(k>=0xC0&&k<=0xCF&&k!==0xC4&&k!==0xC8&&k!==0xCC)return{h:d.getUint16(i+5),w:d.getUint16(i+7),comps:b[i+9]};i+=2+d.getUint16(i+2)}return null};
+const toJpeg=async b=>{const u=new Uint8Array(b);if(u[0]===0xFF&&u[1]===0xD8)return u;const bm=await createImageBitmap(new Blob([b]));const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0);const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));return new Uint8Array(await bl.arrayBuffer())};
+const pdfFromJpegs=list=>{const parts=[],offs=[];let len=0;const enc=new TextEncoder();const put=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};const n=list.length,objs=2+n*3;put('%PDF-1.4\n');
+const obj=(id,fn)=>{offs[id]=len;put(id+' 0 obj\n');fn();put('\nendobj\n')};
+obj(1,()=>put('<< /Type /Catalog /Pages 2 0 R >>'));
+obj(2,()=>put('<< /Type /Pages /Count '+n+' /Kids ['+list.map((_,k)=>(3+k*3)+' 0 R').join(' ')+'] >>'));
+list.forEach((im,k)=>{const pg=3+k*3,ct=pg+1,img=pg+2,W=595,H=Math.round(595*im.h/im.w);
+obj(pg,()=>put('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /XObject << /Im0 '+img+' 0 R >> >> /Contents '+ct+' 0 R >>'));
+const cs='q '+W+' 0 0 '+H+' 0 0 cm /Im0 Do Q';obj(ct,()=>put('<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream'));
+obj(img,()=>{put('<< /Type /XObject /Subtype /Image /Width '+im.w+' /Height '+im.h+' /ColorSpace '+(im.comps===1?'/DeviceGray':'/DeviceRGB')+' /BitsPerComponent 8 /Filter /DCTDecode /Length '+im.data.length+' >>\nstream\n');put(im.data);put('\nendstream')})});
+const xr=len;put('xref\n0 '+(objs+1)+'\n0000000000 65535 f \n');for(let id=1;id<=objs;id++)put(String(offs[id]).padStart(10,'0')+' 00000 n \n');
+put('trailer\n<< /Size '+(objs+1)+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF');return new Blob(parts,{type:'application/pdf'})};
+window.desktop.findExams=async p=>{try{
+  const slug=QGRADE[p.gradeId],tok=QSUBJ[p.subjectId];if(!slug||!tok)return{error:'هذا الصف ليس صفًا منتهيًا'};
+  const found=new Map();
+  for(let pg=1;pg<=5;pg++){let html;try{html=await txt('https://qus.haltaelam.com/'+slug+'/'+(pg>1?'?page='+pg:''))}catch(e){break}
+    let add=0;for(const m of html.matchAll(/href="(?:https:\/\/qus\.haltaelam\.com)?\/([a-z0-9-]+)\/?"/gi)){const s=m[1];if(found.has(s))continue;const mm=s.match(/^([a-z]+)\d*[a-z]*-min(20\d\d)-?([a-z0-9]*)$/i);if(!mm||mm[1].toLowerCase()!==tok)continue;found.set(s,{slug:s,y:+mm[2],r:{d1:3,d2:2,tm:1}[mm[3]]||0});add++}
+    if(!add&&pg>1)break}
+  const items=[...found.values()].sort((a,b)=>b.y-a.y||b.r-a.r).slice(0,12);
+  if(!items.length)return{error:'لم أجد أسئلة وزارية لهذه المادة في صفحة الصف'};
+  const out=[],label={3:'الدور الأول',2:'الدور الثاني',1:'التمهيدي',0:''};
+  for(const it of items){try{
+    const pg=await txt('https://qus.haltaelam.com/'+it.slug+'/');const urls=[];
+    for(const m of pg.matchAll(/<(?:img|a)\b[^>]*>/gi)){const t=m[0];if(!/الصورة\s*\d/.test(t))continue;const u=(t.match(/(?:data-src|src|href)="(https?:\/\/[^"]+\.(?:jpe?g|png)(?:\?[^"]*)?)"/i)||[])[1];if(u&&!urls.includes(u))urls.push(u)}
+    const pics=[];for(const u of urls.slice(0,12)){try{const jb=await toJpeg(await raw(u,60000));const sz=jpegSize(jb);if(sz&&sz.w&&sz.h)pics.push({...sz,data:jb})}catch(e){}}
+    if(pics.length)out.push({title:(p.subject+' وزاري '+it.y+' '+label[it.r]).trim(),data:await pdfFromJpegs(pics).arrayBuffer()})
+  }catch(e){}}
+  return out.length?{items:out}:{error:'لم أستطع تحميل صور الأسئلة'};
+}catch(e){return{error:String(e.message||e)}}};
 })();
 </script>
 <script src="app.js"></script>
