@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
 <!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{r.update();let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl)return;rl=true;location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://api.anthropic.com https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net; frame-src https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net; frame-src https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 
 /* ---- native feel ---- */
@@ -446,10 +446,12 @@ html,body{max-width:100%;overflow-x:hidden}
   <div id="modal"></div>
 </div>
 
-<script>/* phone/browser: Claude answers straight from the page with the student's own key (kept on this device only) */
-if(!window.desktop){window.desktop={ask:async p=>{try{if(!p||!p.key)return{error:'لا يوجد مفتاح'};const messages=(Array.isArray(p.messages)?p.messages:[]).slice(-20).map(m=>({role:m.role==='assistant'?'assistant':'user',content:String(m.content||'').slice(0,14000)}));
-const r=await fetch('https://api.anthropic.com https://study-ai.bassimjaber8.workers.dev/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':p.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:2200,system:String(p.system||'').slice(0,6000),messages})});
-const j=await r.json().catch(()=>({}));if(!r.ok)return{error:(j.error&&j.error.message)||('HTTP '+r.status)};return{text:(j.content||[]).map(c=>c.text||'').join('')}}catch(e){return{error:String(e.message||e)}}}}}</script>
+<script>/* phone/browser: the assistant answers through our AI Worker (Gemini), same request shape as saAI: {system,messages,cid,fast,max} -> {text}|{error} */
+window.SA_PROXY='https://study-ai.bassimjaber8.workers.dev';
+if(!window.desktop){window.desktop={ask:async p=>{try{p=p||{};const messages=(Array.isArray(p.messages)?p.messages:[]).slice(-20).map(m=>({role:m.role==='assistant'?'assistant':'user',content:String(m.content||'').slice(0,14000)}));
+let cid='';try{cid=localStorage.getItem('sat.cid')||''}catch(e){}
+const r=await fetch(window.SA_PROXY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({system:String(p.system||'').slice(0,6000),messages,cid,fast:!!p.fast,max:p.max||2200})});
+const j=await r.json().catch(()=>({}));if(!r.ok||j.error)return{error:(j.error&&(j.error.message||j.error))||('HTTP '+r.status)};return{text:String(j.text||'')}}catch(e){return{error:String(e.message||e)}}}}}</script>
 <script>
 /* Android app: native HTTP bridge so the library can fetch school books like the Windows app does (no CORS limits) */
 (function(){
@@ -701,7 +703,7 @@ async function dailyQuiz(sub){
   runQuiz(d,qs,{title:'اختبار اليوم — '+sn,onDone:r=>{const w=wk();w[sub]=w[sub]||{ok:0,all:0};w[sub].ok+=r.score;w[sub].all+=r.total;
     r.missed.forEach(m=>{const q=qs.find(z=>z.q===m);if(q&&window.saMis)saMis.add({sub,q:q.q,ans:q.opts[q.a],expl:q.expl})});
     save();try{fxStudied(5,sub)}catch(e){}
-    d.innerHTML=`<h2>نتيجتك: ${r.score} / ${r.total}</h2><p>${r.score===r.total?'ممتاز! 🌟':r.score>=r.total/2?'جيد، راجع الأخطاء 💪':'لا بأس، الأخطاء حُفظت في دفتر أخطائك لتراجعها 📕'}</p>${r.missed.length?`<p class="muted">حُفظ ${r.missed.length} سؤال في «دفتر أخطائي» (ندرس مع AI ← 📕).</p>`:''}<button class="btn primary" data-close>تم</button>`;
+    d.innerHTML=`<h2>نتيجتك: ${r.score} / ${r.total}</h2><p>${r.score===r.total?'ممتاز! 🌟':r.score>=r.total/2?'جيد، راجع الأخطاء 💪':'لا بأس، الأخطاء حُفظت في دفتر أخطائك لتراجعها 📕'}</p>${r.missed.length?`<p class="muted">حُفظ ${r.missed.length} سؤال في «دفتر أخطائي» (المنظّم ← 📕 دفتر أخطائي).</p>`:''}<button class="btn primary" data-close>تم</button>`;
     if(r.score===r.total)try{fxCelebrate()}catch(e){}paintToday()}})
 }
 /* ---------- exam plan by chapters ---------- */
@@ -720,6 +722,8 @@ function wkSummary(manual){
    <p class="muted">هدف الأسبوع القادم:</p><div class="row">${[3,5,8,12].map(h=>`<button class="btn ${goalH()===h?'primary':''}" data-wg="${h}">${h} ساعات</button>`).join('')}</div><button class="btn" data-close style="margin-top:10px">إغلاق</button>`,{wide:true});
   d.querySelectorAll('[data-wg]').forEach(b=>b.onclick=()=>{S.wg=+b.dataset.wg;save();closeModal();paintToday();toast('هدفك: '+S.wg+' ساعات أسبوعياً')});
   if(!manual)S.wsum=ws;save()}
+/* opens the mistakes notebook (button lives in the organizer) */
+window.saOpenMis=()=>{try{location.hash='#plan';setTimeout(()=>{const b=document.querySelector('[data-t=study]');if(b)b.click();setTimeout(()=>{const t=document.querySelector('#lab-tabs [data-k=mis]');if(t)t.click()},400)},500)}catch(e){toast('افتح: المنظّم ← ندرس الآن ← 📕 دفتر أخطائي')}};
 /* ---------- today card ---------- */
 function todayHtml(){
   const subs=(()=>{try{return subjectsFor(S.profile.grade)}catch(e){return[]}})(),due=rvDue(),tk=epToday(),W=wk();
@@ -732,7 +736,7 @@ function todayHtml(){
   ${tk.length?`<div><b>📅 مهام خطة الامتحان اليوم</b>${tk.slice(0,6).map(o=>`<label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" data-ept="${o.e.id}|${o.i}"> ${esc(sName(o.e.s))}: ${esc(o.x.t)}</label>`).join('')}</div>`:''}
   <div><b>⚡ اختبار اليوم</b> ${weak?`<span class="muted">· نقطة ضعفك: ${esc(sName(weak[0]))} (${Math.round(weak[1].ok/weak[1].all*100)}%)</span>`:''}<div class="row" style="margin-top:4px"><select id="dq-s">${subs.map(s=>`<option value="${s.id}" ${weak&&weak[0]===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select><button class="btn primary" id="dq-go">ابدأ 5 أسئلة</button></div></div>
   <details><summary><b>🗓️ خطة امتحان بالفصول</b> ${ep().length?`<span class="muted">(${ep().length})</span>`:''}</summary><div id="ep-b" style="margin-top:8px"></div></details>
-  <div class="row"><button class="btn" id="ws-go">📈 ملخص الأسبوع</button><button class="btn" id="du-go">⚔️ تحدٍّ</button><button class="btn" id="mb-go">📕 دفتر أخطائي (${window.saMis?saMis.count():0})</button></div></section>`}
+  <div class="row"><button class="btn" id="ws-go">📈 ملخص الأسبوع</button><button class="btn" id="du-go">⚔️ تحدٍّ</button></div></section>`}
 function epPanel(root){
   const subs=subjectsFor(S.profile.grade);
   root.innerHTML=`${ep().map(e=>{const dn=dd(today(),e.d),done=e.topics.filter(t=>t.done).length;return `<div class="card" style="margin:6px 0"><b>${esc(sName(e.s))}</b> · <span dir="ltr">${e.d}</span> ${dn>=0?`<span class="muted">(بعد ${dn} يوم)</span>`:'<span class="muted">(انتهى)</span>'} <button class="btn ghost" data-epx="${e.id}" style="float:left">🗑</button><div class="bar" style="margin:6px 0"><i style="width:${Math.round(done/e.topics.length*100)}%"></i></div><details><summary class="muted">${done} / ${e.topics.length} فصل</summary>${e.topics.map((t,i)=>`<label class="row" style="gap:8px;margin:3px 0"><input type="checkbox" data-epc="${e.id}|${i}" ${t.done?'checked':''}> <span dir="ltr" class="muted">${t.day.slice(5)}</span> ${esc(t.t)}</label>`).join('')}${e.rev?`<p class="muted">🔁 يوم المراجعة الشاملة: <span dir="ltr">${e.rev.slice(5)}</span></p>`:''}</details></div>`}).join('')}
@@ -755,9 +759,9 @@ function wireToday(open){const h=document.getElementById('fx-today');if(!h)retur
   const q=id=>h.querySelector('#'+id);
   q('rv-add').onclick=()=>{if(rvAdd(q('rv-new').value,q('rv-sub').value)){toast('سأذكّرك بمراجعته غداً 🔁');paintToday()}else toast('اكتب اسم الدرس')};
   q('dq-go').onclick=()=>dailyQuiz(q('dq-s').value);q('ws-go').onclick=()=>wkSummary(true);{const d=q('du-go');if(d)d.onclick=()=>window.fxDuel&&fxDuel.bot()}
-  q('mb-go').onclick=()=>{try{location.hash='#plan';setTimeout(()=>{const b=document.querySelector('[data-t=study]');if(b)b.click();setTimeout(()=>{const t=document.querySelector('#lab-tabs [data-k=mis]');if(t)t.click()},400)},500)}catch(e){toast('افتح: المنظّم ← ندرس الآن ← 📕 دفتر أخطائي')}};
   const d=h.querySelector('details');if(d){epPanel(h.querySelector('#ep-b'));if(open)d.open=true}}
-function injectHome(v){if(v.querySelector('#fx-today')||!S.profile)return;const t=v.querySelector('.hello');if(!t)return;const n=document.createElement('div');n.innerHTML=todayHtml();t.after(n.firstElementChild);wireToday();
+window.saToday={mount(after){if(!S.profile||document.getElementById('fx-today'))return;const n=document.createElement('div');n.innerHTML=todayHtml();after.after(n.firstElementChild);wireToday()}};
+function injectHome(v){if(!S.profile||!v.querySelector('.hello'))return;
   if([5,6].includes(new Date().getDay())&&S.wsum!==wkStart()&&(S.log||[]).length)setTimeout(()=>{if(!document.getElementById('dlg-body'))wkSummary(false)},1500)}
 /* ---------- care reminders (eyes every 20 min, water every 45 min while studying) ---------- */
 let cm=0;setInterval(()=>{try{if(lsGet('fx.care','1')==='0')return;if(POMO.on&&POMO.phase==='study'&&!POMO.paused){cm++;if(cm%20===0){fxSay('👀 انظر إلى شيء بعيد 20 ثانية',6000);toast('👀 راحة للعين: انظر لشيء بعيد 20 ثانية')}else if(cm%45===0){fxSay('💧 اشرب كوب ماء',6000);toast('💧 اشرب ماء')}}else if(!POMO.on)cm=0}catch(e){}},60000);
@@ -1130,7 +1134,7 @@ function notesOnDoc(ctx,d){NT.ctx=ctx;NT.doc=d;if(NT.open&&$('nt-wrap')&&!$('nt-
 /* =========== 7) cheat sheet =========== */
 function cheat(){
  const old=listOf('cs').slice(-5).reverse();
- const d=openModal(`<h2>📄 ورقة غش جاهزة</h2><p class="muted">قوانين وتعاريف الدرس في صفحة واحدة تطبعها.</p>${srcHtml('cs')}<button class="btn primary big" id="cs-go" style="width:100%;margin-top:8px">أنشئ الورقة</button><p class="muted" id="cs-m"></p>${old.length?`<h4>أوراقي</h4><div class="row" style="gap:6px;flex-wrap:wrap">${old.map((x,i)=>`<button class="btn" data-co="${i}">${esc(x.h||'ورقة')}</button>`).join('')}</div>`:''}`,{wide:true});
+ const d=openModal(`<h2>📄 ورقة مراجعة جاهزة</h2><p class="muted">قوانين وتعاريف الدرس في صفحة واحدة تطبعها.</p>${srcHtml('cs')}<button class="btn primary big" id="cs-go" style="width:100%;margin-top:8px">أنشئ الورقة</button><p class="muted" id="cs-m"></p>${old.length?`<h4>أوراقي</h4><div class="row" style="gap:6px;flex-wrap:wrap">${old.map((x,i)=>`<button class="btn" data-co="${i}">${esc(x.h||'ورقة')}</button>`).join('')}</div>`:''}`,{wide:true});
  let get;srcGet(d,'cs').then(g=>get=g);
  d.querySelectorAll('[data-co]').forEach(b=>b.onclick=()=>showCheat(d,old[+b.dataset.co]));
  $('cs-go').onclick=async()=>{const m=$('cs-m');if(!get)return;const s=await get();if(!s.text){m.textContent=SRC_ERR;return}m.textContent='…أكتب الورقة';$('cs-go').disabled=true;
@@ -1174,7 +1178,7 @@ function goals(){
  checkGoals();
  openModal(`<h2>🏅 أهدافي ومكافآتي</h2><div style="display:grid;gap:8px">${GL.map(g=>{const done=!!(S.goals||{})[g[0]],v=g[3](),pc=Math.round(v/g[4]*100);return `<div style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;${done?'background:color-mix(in srgb,#2e9e5b 14%,transparent)':''}"><div class="row" style="justify-content:space-between"><b>${g[1]} ${g[2]}</b><span class="muted">${done?'✅ تم':'+'+g[5]+' ⭐'+(g[6]?' + ثيم':'')}</span></div><div style="height:7px;border-radius:5px;background:var(--line);margin-top:6px"><div style="height:7px;border-radius:5px;width:${pc}%;background:var(--accent,#7c5cff)"></div></div></div>`}).join('')}</div><p class="muted">الثيمات الجديدة تظهر في زر 🎨 بعد فتحها.</p>`,{wide:true});
 }
-/* =========== 8) exam countdown banner + tools card =========== */
+/* =========== 8) exam countdown banner =========== */
 function nextExam(){try{const n=Date.now(),L=(plan().exams||[]).map(e=>({...e,t:new Date(e.d+'T08:00:00').getTime()})).filter(e=>e.t>n-864e5).sort((a,b)=>a.t-b.t);return L[0]||null}catch(e){return null}}
 function cdHtml(){
  const e=nextExam();if(!e)return `<section class="card" id="fx-cd" style="margin:0 0 14px"><b>⏳ عدّاد الامتحان</b> <span class="muted">أضف امتحاناً في المنظّم (قسم الامتحانات) ليظهر هنا عدّاد تنازلي.</span></section>`;
@@ -1182,24 +1186,19 @@ function cdHtml(){
  const ep=(S.ep||[]).find(x=>x.s===e.s&&x.d===e.d)||(S.ep||[]).find(x=>x.s===e.s),tot=ep?ep.topics.length:0,dn=ep?ep.topics.filter(t=>t.done).length:0,pc=tot?Math.round(dn/tot*100):0;
  return `<section class="card" id="fx-cd" style="margin:0 0 14px;text-align:center;background:linear-gradient(135deg,color-mix(in srgb,var(--accent,#7c5cff) 22%,transparent),transparent)"><div class="muted">⏳ امتحان ${esc(sName(e.s))}</div><div style="font-size:2rem;font-weight:800;letter-spacing:1px;margin:2px 0">${dd} <small style="font-size:.9rem">يوم</small> ${hh} <small style="font-size:.9rem">ساعة</small> ${mm} <small style="font-size:.9rem">دقيقة</small></div>${tot?`<div style="height:8px;border-radius:6px;background:var(--line);margin:6px 0"><div style="height:8px;border-radius:6px;width:${pc}%;background:var(--accent,#7c5cff)"></div></div><div class="muted">أنجزت ${dn} من ${tot} دروس في خطتك (${pc}%)</div>`:'<div class="muted">ابنِ خطة الامتحان من بطاقة «اليوم» لتتابع إنجازك.</div>'}</section>`
 }
-function toolsHtml(){
- return `<section class="card" id="fx-tools" style="margin:0 0 16px"><h2 style="margin:0 0 8px">✨ أدوات الدراسة</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px"><button class="btn" id="tl-ex">📝 امتحان تجريبي</button><button class="btn" id="tl-ve">🔊 اشرح لي</button><button class="btn" id="tl-mm">🧠 خريطة ذهنية</button><button class="btn" id="tl-bd">🌙 قبل النوم</button><button class="btn" id="tl-cs">📄 ورقة غش</button><button class="btn" id="tl-nt">📚 ملازم الغرفة</button><button class="btn" id="tl-gl">🏅 أهدافي</button></div></section>`
-}
-function wireTools(){const m={ 'tl-ex':examMode,'tl-ve':voiceExplain,'tl-mm':mindMap,'tl-bd':bedtime,'tl-cs':cheat,'tl-nt':()=>notesOpen(NT.ctx&&NT.ctx.id?NT.ctx:(window.__duelCtx?window.__duelCtx():null)),'tl-gl':goals};Object.keys(m).forEach(k=>{const b=$(k);if(b)b.onclick=m[k]})}
 function injectHome5(h,tries){
- if(!h)return;if(!h.querySelector('#fx-today')&&(tries||0)<20)return setTimeout(()=>injectHome5(h,(tries||0)+1),60);
- if(h.querySelector('#fx-cd'))return;const fx=h.querySelector('#fx-today'),anchor=h.querySelector('.hello');
+ if(!h)return;
+ if(h.querySelector('#fx-cd'))return;const anchor=h.querySelector('.hello');
  const mk=html=>{const t=document.createElement('div');t.innerHTML=html;return t.firstElementChild};
- const cd=mk(cdHtml()),tl=mk(toolsHtml());
- if(fx){fx.before(cd);fx.after(tl)}else if(anchor){anchor.after(tl);anchor.after(cd)}
- wireTools();
+ const cd=mk(cdHtml());
+ if(anchor)anchor.after(cd);
 }
 setInterval(()=>{const c=$('fx-cd');if(c){const n=document.createElement('div');n.innerHTML=cdHtml();c.replaceWith(n.firstElementChild)}},60000);
 try{const orm=VIEWS.room;VIEWS.room=function(v){const r=orm.apply(this,arguments);const f=()=>{try{injectHome5(document.getElementById('sa-home'))}catch(e){console.warn(e)}};Promise.resolve(r).then(f,f);return r};}catch(e){}
 applyUnlocks();setInterval(checkGoals,20000);setTimeout(checkGoals,2500);
 // gentle bedtime nudge after 21:00, once per day
 setInterval(()=>{try{if(new Date().getHours()>=21&&S.bd!==tdy()&&lsGet('fx.bdn',''
-)!==tdy()){localStorage.setItem('fx.bdn',tdy());fxSay('🌙 وقت مراجعة ما قبل النوم! افتح «أدوات الدراسة» ← قبل النوم',9000)}}catch(e){}},300000);
+)!==tdy()){localStorage.setItem('fx.bdn',tdy());fxSay('🌙 وقت مراجعة ما قبل النوم! افتح المنظّم ← أدوات الدراسة ← قبل النوم',9000)}}catch(e){}},300000);
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
 window.__fx5h={srcHtml,srcGet,ai,jx,parseQ,listOf,sName,SRC_ERR,reward};window.fxTools={examMode,voiceExplain,mindMap,bedtime,cheat,goals,checkGoals,notesOpen,notesOnDoc,state:()=>NT};
 try{const h=document.getElementById('sa-home');if(h)injectHome5(h)}catch(e){}
@@ -1357,7 +1356,7 @@ function offline(){
   if(qs.length<5){m.textContent='تعذّر التجهيز الآن.';$('of-go').disabled=false;return}
   S.off.push({id:Date.now(),s:s.sub,t:sName(s.sub)+' — '+(s.text.slice(0,24).replace(/\s+/g,' ')),qs,at:Date.now()});if(S.off.length>8)S.off=S.off.slice(-8);save();closeModal();offline()};
 }
-window.addEventListener('offline',()=>{try{if((S.off||[]).length)toast('📴 أنت بلا إنترنت — جرّب «حزم بلا إنترنت» من أدوات الدراسة',6000)}catch(e){}});
+window.addEventListener('offline',()=>{try{if((S.off||[]).length)toast('📴 أنت بلا إنترنت — جرّب «حزم بلا إنترنت» من المنظّم ← المزيد',6000)}catch(e){}});
 /* ========== room activities: weekly challenge, silent focus ========== */
 const RM={ctx:null,wc:null,sil:null,open:false,fx:null};
 function quick(root,qs,done){let i=0,ok=0;const draw=()=>{if(i>=qs.length){done(ok);return}const q=qs[i];root.innerHTML=`<b>سؤال ${i+1} / ${qs.length}</b><h3 style="margin:10px 0">${esc(q.q)}</h3><div style="display:grid;gap:8px">${q.o.map((o,k)=>`<button class="btn" data-o="${k}">${esc(o)}</button>`).join('')}</div>`;root.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=+b.dataset.o;if(k===q.a)ok++;root.querySelectorAll('[data-o]').forEach(z=>{z.disabled=true;const j=+z.dataset.o;if(j===q.a){z.style.background='#2e9e5b';z.style.color='#fff'}else if(j===k){z.style.background='#d6455d';z.style.color='#fff'}});setTimeout(()=>{i++;draw()},800)})};draw()}
@@ -1394,12 +1393,6 @@ function roomOnDoc(kind,ctx,d){
  if(kind==='sil'){const first=!RM.sil||(d&&RM.sil.id!==d.id);RM.sil=d;if(d&&first&&Date.now()<d.start+d.dur*60000&&d.bn!==ctx.name){try{fxSay('🤫 '+d.bn+' بدأ جلسة تركيز جماعية!',6000);toast('🤫 جلسة تركيز جماعية بدأت — افتح 🎯 أنشطة وانضم',6000)}catch(e){}}if(d&&RM.fx&&RM.fx.id!==d.id)RM.fx=null}
  if(RM.open&&$('ra-wrap')&&!document.querySelector('#ra-wrap [data-o]')&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#ra-wrap input,#ra-wrap select')))actPaint()
 }
-/* ========== advanced tools card ========== */
-function advHtml(){return `<section class="card" id="fx-adv" style="margin:0 0 16px"><h2 style="margin:0 0 6px">🚀 المزيد</h2><p class="muted" id="wp-line" style="margin:0 0 8px">${esc(wpLine())}</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px"><button class="btn" id="ad-ps">📷 حلّ مسألة</button><button class="btn" id="ad-wp">📅 خطتي الأسبوعية</button><button class="btn" id="ad-bq">📖 اسأل الكتاب</button><button class="btn" id="ad-or">🎤 مراجعة بصوتي</button><button class="btn" id="ad-mr">🖼️ تقريري الشهري</button><button class="btn" id="ad-pl">🔗 رابط للأهل</button><button class="btn" id="ad-of">📴 بلا إنترنت</button></div></section>`}
-function wireAdv(){const m={'ad-ps':photoSolve,'ad-wp':()=>weekPlan(),'ad-bq':bookQA,'ad-or':oralReview,'ad-mr':monthReport,'ad-pl':parentLink,'ad-of':offline};Object.keys(m).forEach(k=>{const b=$(k);if(b)b.onclick=m[k]})}
-function inject(h,tries){if(!h)return;if(!h.querySelector('#fx-tools')&&(tries||0)<30)return setTimeout(()=>inject(h,(tries||0)+1),60);if(h.querySelector('#fx-adv'))return;const t=h.querySelector('#fx-tools');if(!t)return;const n=document.createElement('div');n.innerHTML=advHtml();t.after(n.firstElementChild);wireAdv()}
-try{const orm=VIEWS.room;VIEWS.room=function(v){const r=orm.apply(this,arguments);const f=()=>{try{inject(document.getElementById('sa-home'))}catch(e){console.warn(e)}};Promise.resolve(r).then(f,f);return r};}catch(e){}
-try{const h=document.getElementById('sa-home');if(h)inject(h)}catch(e){}
 window.fxRoom={open:roomAct,onDoc:roomOnDoc};
 window.fxMore={photoSolve,weekPlan,parentLink,bookQA,monthReport,oralReview,offline,snapshot,showShare};
 })();
@@ -1477,7 +1470,7 @@ window.fxLevel={info:lvInfo,xp};
 /* ===== fx8: anonymous usage stats (opt-out) + owner-only admin page (#admin) ===== */
 (function(){
 if(window.__fx8)return;window.__fx8=1;
-const PROXY='https://study-ai.bassimjaber8.workers.dev';
+const PROXY=window.SA_PROXY||'https://study-ai.bassimjaber8.workers.dev';
 const $=id=>document.getElementById(id);
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
 const on=()=>lsGet('fx.stats','1')!=='0';
@@ -1496,7 +1489,7 @@ setTimeout(()=>{try{const u=saAIUse();lastN=u.n;lastI=u.i}catch(e){}track('open'
 setInterval(flush,5*60*1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
 /* ---- admin page: open with #admin, protected by the ADMIN_KEY secret on the Worker ---- */
-const NAMES={'tl-ex':'امتحان تجريبي','tl-ve':'اشرح لي','tl-mm':'خريطة ذهنية','tl-bd':'قبل النوم','tl-cs':'ورقة غش','tl-nt':'ملازم الغرفة','tl-gl':'أهدافي','ad-ps':'حلّ مسألة','ad-wp':'الخطة الأسبوعية','ad-bq':'اسأل الكتاب','ad-or':'مراجعة بصوتي','ad-mr':'التقرير الشهري','ad-pl':'رابط الأهل','ad-of':'حزم بلا إنترنت','zb-duel':'تحدٍّ','zb-act':'أنشطة الغرفة','zb-notes':'ملازم (زر الغرفة)','dq-go':'اختبار اليوم','ep-go':'خطة امتحان','mb-go':'دفتر الأخطاء','ws-go':'ملخص الأسبوع','du-go':'تحدي الذكاء','fx-th':'قائمة الثيمات','fx-ft':'وضع التركيز',open:'فتح التطبيق'};
+const NAMES={'tl-ex':'امتحان تجريبي','tl-ve':'اشرح لي','tl-mm':'خريطة ذهنية','tl-bd':'قبل النوم','tl-cs':'ورقة مراجعة','tl-nt':'ملازم الغرفة','tl-gl':'أهدافي','ad-ps':'حلّ مسألة','ad-wp':'الخطة الأسبوعية','ad-bq':'اسأل الكتاب','ad-or':'مراجعة بصوتي','ad-mr':'التقرير الشهري','ad-pl':'رابط الأهل','ad-of':'حزم بلا إنترنت','zb-duel':'تحدٍّ','zb-act':'أنشطة الغرفة','zb-notes':'ملازم (زر الغرفة)','dq-go':'اختبار اليوم','ep-go':'خطة امتحان','mb-go':'دفتر الأخطاء','ws-go':'ملخص الأسبوع','du-go':'تحدي الذكاء','fx-th':'قائمة الثيمات','fx-ft':'وضع التركيز',open:'فتح التطبيق'};
 function admin(){
  const d=openModal('<h2>🛠️ لوحة المشرف</h2><p class="muted">أدخل مفتاح المشرف (ADMIN_KEY). لا يُحفظ في التطبيق.</p><input id="ad-k" type="password" dir="ltr" style="width:100%" autocomplete="off"><button class="btn primary" id="ad-go" style="margin-top:8px">دخول</button><div id="ad-o" style="margin-top:12px"></div>',{wide:true});
  const go=async()=>{const o=$('ad-o'),k=$('ad-k').value;o.textContent='…';
@@ -1534,7 +1527,7 @@ function tomorrowIds(){const d=new Date();d.setDate(d.getDate()+1);return classe
 function ttLine(){const a=todayList(),d=new Date();d.setDate(d.getDate()+1);const b=classesOf(dayIdx(d));if(!tt().some(r=>r.some(Boolean)))return '🗓️ أضف جدول حصصك ليظهر هنا حصص اليوم';return (a.length?'📚 حصص اليوم: '+[...new Set(a)].join(' · '):'🎉 لا حصص اليوم')+(b.length?' — غداً: '+[...new Set(b)].join(' · '):'')}
 function ttOpen(){
  const subs=(()=>{try{return subjectsFor(S.profile.grade).map(s=>s.name)}catch(e){return[]}})(),T=tt();
- const d=openModal(`<h2>🗓️ جدول الحصص</h2><p class="muted">اكتب مادة كل حصة (الأحد إلى الخميس). تظهر حصص اليوم والغد في الصفحة الرئيسية، وتُحسب مواد الغد في خطتك الأسبوعية.</p><datalist id="tt-sub">${[...subs,'فنية','رياضة','حاسوب','تربية كردية'].map(x=>`<option value="${esc(x)}">`).join('')}</datalist><div style="overflow-x:auto"><table id="tt-t" style="border-collapse:collapse;min-width:640px;width:100%;text-align:center"><thead><tr><th style="border:1px solid var(--line);padding:4px;font-size:.75rem">اليوم / الحصة</th>${PER.map(p=>`<th style="border:1px solid var(--line);padding:4px;font-size:.78rem;background:color-mix(in srgb,var(--accent,#7c5cff) 12%,transparent)">${p}</th>`).join('')}</tr></thead><tbody>${DAYS.map((n,i)=>`<tr><th style="border:1px solid var(--line);padding:4px;font-size:.85rem;background:color-mix(in srgb,var(--accent,#7c5cff) 12%,transparent)">${n}</th>${PER.map((_,k)=>`<td style="border:1px solid var(--line);padding:0"><input list="tt-sub" data-i="${i}" data-k="${k}" value="${esc(T[i][k])}" style="width:100%;min-width:78px;border:0;background:transparent;text-align:center;font-size:.85rem;padding:9px 3px"></td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="row" style="margin-top:10px;gap:6px;flex-wrap:wrap"><button class="btn primary" id="tt-img">🖼️ حفظ كصورة</button><button class="btn" id="tt-ph">📷 استورد من صورة</button><button class="btn" id="tt-ex">📋 مثال جاهز</button><button class="btn" id="tt-cl">🗑 مسح</button></div><div id="tt-imp" style="margin-top:8px"></div>`,{wide:true});
+ const d=openModal(`<h2>🗓️ جدول الحصص</h2><p class="muted">اكتب مادة كل حصة (الأحد إلى الخميس). تظهر حصص اليوم في الصفحة الرئيسية، وتُحسب مواد الغد في خطتك الأسبوعية.</p><datalist id="tt-sub">${[...subs,'فنية','رياضة','حاسوب','تربية كردية'].map(x=>`<option value="${esc(x)}">`).join('')}</datalist><div style="overflow-x:auto"><table id="tt-t" style="border-collapse:collapse;min-width:640px;width:100%;text-align:center"><thead><tr><th style="border:1px solid var(--line);padding:4px;font-size:.75rem">اليوم / الحصة</th>${PER.map(p=>`<th style="border:1px solid var(--line);padding:4px;font-size:.78rem;background:color-mix(in srgb,var(--accent,#7c5cff) 12%,transparent)">${p}</th>`).join('')}</tr></thead><tbody>${DAYS.map((n,i)=>`<tr><th style="border:1px solid var(--line);padding:4px;font-size:.85rem;background:color-mix(in srgb,var(--accent,#7c5cff) 12%,transparent)">${n}</th>${PER.map((_,k)=>`<td style="border:1px solid var(--line);padding:0"><input list="tt-sub" data-i="${i}" data-k="${k}" value="${esc(T[i][k])}" style="width:100%;min-width:78px;border:0;background:transparent;text-align:center;font-size:.85rem;padding:9px 3px"></td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="row" style="margin-top:10px;gap:6px;flex-wrap:wrap"><button class="btn primary" id="tt-img">🖼️ حفظ كصورة</button><button class="btn" id="tt-ph">📷 استورد من صورة</button><button class="btn" id="tt-ex">📋 مثال جاهز</button><button class="btn" id="tt-cl">🗑 مسح</button></div><div id="tt-imp" style="margin-top:8px"></div>`,{wide:true});
  d.addEventListener('input',e=>{const t=e.target.closest('input[data-i]');if(t){tt()[+t.dataset.i][+t.dataset.k]=t.value.trim();save();refreshLine()}});
  $('tt-ex').onclick=()=>{S.tt=EX.map(r=>r.slice());save();closeModal();ttOpen();refreshLine()};
  $('tt-cl').onclick=()=>{if(confirm('مسح الجدول بالكامل؟')){S.tt=emptyTT();save();closeModal();ttOpen();refreshLine()}};
@@ -1560,11 +1553,6 @@ function ttPng(){
  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='جدول-الحصص.png';document.body.appendChild(a);a.click();a.remove();toast('حُفظ الجدول كصورة')})
 }
 function refreshLine(){const e=$('tt-line');if(e)e.textContent=ttLine()}
-function inject(h,tries){if(!h)return;const grid=h.querySelector('#fx-adv>div');if(!grid){if((tries||0)<50)setTimeout(()=>inject(h,(tries||0)+1),80);return}
- if(h.querySelector('#ad-tt'))return;const b=document.createElement('button');b.className='btn';b.id='ad-tt';b.textContent='🗓️ جدول الحصص';b.onclick=ttOpen;grid.prepend(b);
- const p=document.createElement('p');p.className='muted';p.id='tt-line';p.style.margin='0 0 8px';p.textContent=ttLine();h.querySelector('#fx-adv>h2').after(p)}
-try{const orm=VIEWS.room;VIEWS.room=function(v){const r=orm.apply(this,arguments);const f=()=>{try{inject(document.getElementById('sa-home'))}catch(e){console.warn(e)}};Promise.resolve(r).then(f,f);return r}}catch(e){}
-try{const h=document.getElementById('sa-home');if(h)inject(h)}catch(e){}
 window.fxTT={open:ttOpen,today:todayList,tomorrowIds,line:ttLine,subjId};
 /* ---------- globe picture (kept in this device's storage only; never uploaded or synced) ---------- */
 function loadGlobe(){window.__globeImg=null;if(lsGet('fx.globe','')!=='img')return;const d=lsGet('fx.globeImg','');if(!d)return;const im=new Image();im.onload=()=>{window.__globeImg=im};im.src=d}
@@ -1575,6 +1563,158 @@ window.fxGlobe={
  clear(){try{localStorage.removeItem('fx.globeImg')}catch(e){}lsSet('fx.globe','');window.__globeImg=null;toast('عادت الكرة الأرضية')},
  on:()=>lsGet('fx.globe','')==='img'
 };
+})();
+</script>
+<style>
+/* fx10: the section links must stay inside #nav (they used to spill over the level/streak/stars chips) */
+@media(min-width:861px){#nav{overflow-x:auto;scrollbar-width:none}#nav::-webkit-scrollbar{display:none}
+#hdr.nt1 #nav .nl{display:none}#hdr.nt1 #nav .ns{display:inline}#hdr.nt1 #nav{gap:2px}#hdr.nt1 #nav a{padding:8px 10px;gap:6px;font-size:.88rem}
+#hdr.nt2 .brand-t,#hdr.nt2 .pinfo{display:none}#hdr.nt2 #nav a{padding:8px 8px;gap:4px}
+#hdr.nt3 #nav a:not([aria-current="page"]) span{display:none}#hdr.nt3 #nav a{padding:8px 10px}}
+</style>
+<script>
+/* ===== fx10: header nav fits beside the chips; calendar background without third-party photos ===== */
+(function(){
+if(window.__fx10)return;window.__fx10=1;
+/* ---------- nav fit: compact the section links step by step until they fit; never overlap the chips ---------- */
+function fitNav(){const h=document.getElementById('hdr'),n=document.getElementById('nav');if(!h||!n)return;h.classList.remove('nt1','nt2','nt3');if(innerWidth<861)return;
+ for(const c of ['nt1','nt2','nt3']){if(n.scrollWidth<=n.clientWidth+1)break;h.classList.add(c)}
+ const cur=n.querySelector('a[aria-current="page"]');if(cur&&n.scrollWidth>n.clientWidth+1)cur.scrollIntoView({block:'nearest',inline:'nearest'})}
+let fq=0;const fitSoon=()=>{if(fq)return;fq=requestAnimationFrame(()=>{fq=0;fitNav()})};
+addEventListener('resize',fitSoon);addEventListener('hashchange',fitSoon);
+try{const h=document.getElementById('hdr');if(h)new MutationObserver(fitSoon).observe(h,{childList:true,subtree:true,characterData:true})}catch(e){}
+try{document.fonts&&document.fonts.ready.then(fitSoon)}catch(e){}
+fitSoon();
+/* ---------- calendar: drop the bundled img/cal-*.jpg photos (watermarked, unknown licence); keep the drawn gradient scene from calScene() ---------- */
+const PHOTO=/,\s*url\(\s*["']?[^"')]*img\/cal-[^"')]*["']?\s*\)/g;
+function cleanBg(){const b=document.getElementById('cal-bg');if(!b)return;const s=b.style.backgroundImage||'';if(s.indexOf('img/cal-')>=0)b.style.backgroundImage=s.replace(PHOTO,'');
+ if(!b.__fx10){b.__fx10=1;try{new MutationObserver(cleanBg).observe(b,{attributes:true,attributeFilter:['style']})}catch(e){}}}
+try{new MutationObserver(cleanBg).observe(document.body,{childList:true,subtree:true})}catch(e){}
+cleanBg();
+})();
+</script>
+<style>
+/* fx11: the organizer page: weekly class timetable on top, then the tool sections, then the remaining tabs */
+[role=tab][data-t="week"]{display:none}
+#org-top{display:grid;gap:14px;margin-bottom:18px}
+#org-top h2{font-size:1.1rem;margin:0 0 8px}
+.org-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+#fx-classes{margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.tt11{overflow-x:auto;border-radius:14px}
+.tt11 table{border-collapse:separate;border-spacing:4px;width:100%;min-width:560px;text-align:center}
+.tt11 th{font-size:.82rem;font-weight:600;color:var(--ink2);padding:6px 4px;background:var(--surface2);border-radius:10px;white-space:nowrap}
+.tt11 td{padding:0;border-radius:10px;background:var(--surface2);border-inline-start:4px solid transparent;transition:background .2s}
+.tt11 td input{width:100%;min-width:72px;border:0;background:transparent;text-align:center;font:inherit;font-size:.9rem;font-weight:600;padding:11px 4px;color:var(--ink);border-radius:10px}
+.tt11 td input:focus{outline:2px solid var(--accent);outline-offset:-2px}
+.tt11 tr.today th{background:var(--accent);color:var(--accent-ink,#fff)}
+.tt11 tr.today td{box-shadow:inset 0 0 0 2px var(--accent)}
+.tt11 .tdy{display:block;font-size:.66rem;font-weight:500;opacity:.9}
+.tt11-lg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.tt11-lg label{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 12px;border-radius:999px;background:var(--surface2);font-size:.85rem;cursor:pointer}
+.tt11-lg input[type=color]{width:22px;height:22px;border:0;padding:0;background:none;cursor:pointer;border-radius:50%}
+</style>
+<script>
+/* ===== fx11: organizer page = weekly class timetable (Sun–Thu, N periods, a colour per subject, today highlighted) + the tools that used to sit on the home page;
+   home keeps only a "today's classes" line.
+   Same data as fx9 (S.tt, so the home "حصص اليوم" line keeps working) + S.ttN (periods) + S.ttC (colours); saved with save() on this device. ===== */
+(function(){
+if(window.__fx11)return;window.__fx11=1;
+const DAYS=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس'];
+const ORD=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة'];
+const PAL=['#3b82f6','#f97316','#22c55e','#a855f7','#eab308','#ec4899','#06b6d4','#ef4444','#84cc16','#a16207','#6366f1','#14b8a6'];
+const keyOf=s=>String(s||'').replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/^ال/,'').replace(/\s+/g,' ').trim();
+const N=()=>{const n=+S.ttN;return n>=1&&n<=10?n:6};
+/* rows padded with '' to at least 7 cells: fx9's pop-up (photo import / save as image) reads 7 periods */
+function tt(){if(!Array.isArray(S.tt)||S.tt.length!==5)S.tt=DAYS.map(()=>[]);const w=Math.max(7,N());S.tt=S.tt.map(r=>{r=Array.isArray(r)?r:[];while(r.length<w)r.push('');return r});return S.tt}
+/* a colour the student picked (S.ttC) wins; otherwise each subject gets the first palette colour not yet used in the table, in table order */
+function colorOf(name){const k=keyOf(name);if(!k)return '';const C=S.ttC||{};if(C[k])return C[k];
+ const used=new Set(Object.values(C)),auto={};let p=0;
+ for(const r of tt())for(const v of r.slice(0,N())){const kk=keyOf(v);if(!kk||C[kk]||auto[kk])continue;let tries=0;while(used.has(PAL[p%PAL.length])&&tries++<PAL.length)p++;auto[kk]=PAL[p%PAL.length];used.add(auto[kk]);p++}
+ return auto[k]||PAL[0]}
+const todayIdx=()=>{const g=new Date().getDay();return g<=4?g:-1}; // Sunday=0 … Thursday=4; Fri/Sat = no school
+let sv=0;const saveSoon=()=>{clearTimeout(sv);sv=setTimeout(()=>{try{save()}catch(e){}},400)};
+function paint(td,v){const c=colorOf(v);td.style.background=c?`color-mix(in srgb,${c} 22%,var(--surface2))`:'';td.style.borderInlineStartColor=c||'transparent'}
+function legend(box){const seen=new Map();tt().forEach(r=>r.slice(0,N()).forEach(v=>{const k=keyOf(v);if(k&&!seen.has(k))seen.set(k,v)}));
+ box.innerHTML=seen.size?[...seen].map(([k,v])=>`<label title="غيّر لون ${esc(v)}"><input type="color" data-k="${esc(k)}" value="${colorOf(v)}">${esc(v)}</label>`).join(''):'<span class="muted">اكتب المواد في الجدول، وسيظهر هنا لون كل مادة لتغييره.</span>'}
+function render(body){
+ const T=tt(),n=N(),td0=todayIdx(),subs=(()=>{try{return subjectsFor(S.profile.grade).map(s=>s.name)}catch(e){return[]}})();
+ body.innerHTML=`<section class="card"><div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><div><h2 style="font-size:1.1rem;margin:0">🗓️ جدول الحصص الأسبوعي</h2><p class="muted" style="margin:4px 0 0">اكتب مادة كل حصة. ${td0<0?'اليوم عطلة 🎉':'حصص اليوم مميّزة باللون.'} يُحفظ على جهازك تلقائياً.</p></div>
+  <label class="row" style="align-items:center;gap:6px">عدد الحصص <select id="tt11-n">${[4,5,6,7,8,9,10].map(k=>`<option value="${k}"${k===n?' selected':''}>${k}</option>`).join('')}</select></label></div>
+  <datalist id="tt11-sub">${[...new Set([...subs,'فنية','رياضة','حاسوب'])].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
+  <div class="tt11" style="margin-top:10px"><table><thead><tr><th>اليوم</th>${ORD.slice(0,n).map(p=>`<th>${p}</th>`).join('')}</tr></thead><tbody>
+  ${DAYS.map((d,i)=>`<tr${i===td0?' class="today"':''}><th>${d}${i===td0?'<span class="tdy">اليوم</span>':''}</th>${Array.from({length:n},(_,k)=>`<td><input list="tt11-sub" maxlength="24" data-i="${i}" data-k="${k}" value="${esc(T[i][k]||'')}" aria-label="${d} — الحصة ${ORD[k]}"></td>`).join('')}</tr>`).join('')}
+  </tbody></table></div>
+  <div class="tt11-lg" id="tt11-lg"></div>
+  <div class="row" style="margin-top:12px;gap:6px;flex-wrap:wrap"><button class="btn" id="tt11-more">📷 استيراد من صورة / 🖼️ حفظ كصورة</button><button class="btn" id="tt11-cl">🗑 مسح الجدول</button></div></section>`;
+ body.querySelectorAll('td input').forEach(x=>paint(x.parentElement,x.value));
+ legend(body.querySelector('#tt11-lg'));
+ if(!body.__fx11){body.__fx11=1; /* #plbody is reused by the app across tabs: bind once, act only on our table */
+  body.addEventListener('input',e=>{const x=e.target;if(x.matches('.tt11 td input[data-i]')){const r=tt()[+x.dataset.i];r[+x.dataset.k]=x.value.trim();paint(x.parentElement,x.value);saveSoon()}
+   else if(x.matches('#tt11-lg input[type=color]')){S.ttC=S.ttC||{};S.ttC[x.dataset.k]=x.value;body.querySelectorAll('.tt11 td input').forEach(y=>{if(keyOf(y.value)===x.dataset.k)paint(y.parentElement,y.value)});saveSoon()}});
+  body.addEventListener('change',e=>{if(e.target.matches('.tt11 td input[data-i]')){body.querySelectorAll('.tt11 td input').forEach(y=>paint(y.parentElement,y.value));const lg=body.querySelector('#tt11-lg');if(lg)legend(lg)}})}
+ body.querySelector('#tt11-n').onchange=e=>{const m=+e.target.value;const lost=tt().some(r=>r.slice(m).some(Boolean));if(lost&&!confirm('ستُحذف المواد المكتوبة في الحصص بعد الحصة '+ORD[m-1]+'. متابعة؟')){e.target.value=N();return}tt().forEach(r=>{for(let k=m;k<r.length;k++)r[k]=''});S.ttN=m;tt();save();render(body)};
+ body.querySelector('#tt11-cl').onclick=()=>{if(confirm('مسح جدول الحصص بالكامل؟')){S.tt=DAYS.map(()=>[]);save();render(body)}};
+ body.querySelector('#tt11-more').onclick=()=>{try{fxTT.open()}catch(e){return}watchPopup()};
+}
+/* [button id, label, action] — same ids and same functions as the old home cards, so behaviour (and usage stats) is unchanged */
+const T_=()=>window.fxTools||{},M_=()=>window.fxMore||{};
+const SECTIONS=[
+ ['✨ أدوات الدراسة',[['tl-ex','📝 امتحان تجريبي',e=>T_().examMode(e)],['tl-ve','🔊 اشرح لي',e=>T_().voiceExplain(e)],['tl-mm','🧠 خريطة ذهنية',e=>T_().mindMap(e)],['tl-bd','🌙 قبل النوم',e=>T_().bedtime(e)],['tl-cs','📄 ورقة مراجعة',e=>T_().cheat(e)],['tl-nt','📚 ملازم الغرفة',()=>{const c=T_().state().ctx;T_().notesOpen(c&&c.id?c:(window.__duelCtx?window.__duelCtx():null))}],['mb-go','📕 دفتر أخطائي',()=>window.saOpenMis()]]],
+ ['📅 التخطيط والمتابعة',[['ad-tt','🗓️ جدول الحصص',()=>{window.fxTT.open();watchPopup()}],['ad-wp','📅 خطتي الأسبوعية',()=>M_().weekPlan()],['tl-gl','🏅 أهدافي',e=>T_().goals(e)],['ad-mr','🖼️ تقريري الشهري',e=>M_().monthReport(e)],['ad-pl','🔗 رابط للأهل',e=>M_().parentLink(e)]]],
+ ['🚀 المزيد',[['ad-ps','📷 حلّ مسألة',e=>M_().photoSolve(e)],['ad-bq','📖 اسأل الكتاب',e=>M_().bookQA(e)],['ad-or','🎤 مراجعة بصوتي',e=>M_().oralReview(e)],['ad-of','📴 بلا إنترنت',e=>M_().offline(e)]]]
+];
+/* the fx9 pop-up edits the same table: redraw ours when it closes */
+function watchPopup(){const w=setInterval(()=>{if(!document.getElementById('tt-t')){clearInterval(w);const b=document.getElementById('org-tt');if(b)render(b)}},500)}
+function buildTop(tabs){
+ const top=document.createElement('div');top.id='org-top';
+ top.innerHTML='<div id="org-tt"></div>'+SECTIONS.map(([title,list])=>`<section class="card"><h2>${title}</h2><div class="org-grid">${list.map(([id,label])=>`<button type="button" class="btn" id="${id}">${label}</button>`).join('')}</div></section>`).join('');
+ tabs.before(top);
+ SECTIONS.forEach(([,list])=>list.forEach(([id,,fn])=>{top.querySelector('#'+id).onclick=e=>{try{fn(e)}catch(x){console.warn(x);toast('غير متاح الآن')}}}));
+ render(top.querySelector('#org-tt'));
+ try{window.saToday.mount(top.querySelector('#org-tt'))}catch(e){console.warn(e)}
+}
+/* home: only today's classes (when there are any) with a shortcut to the organizer */
+function homeLine(){const t=document.getElementById('fx-cd');if(!t||document.getElementById('fx-classes')||!window.fxTT)return;const a=fxTT.today();if(!a.length)return;
+ const c=document.createElement('section');c.className='card';c.id='fx-classes';c.innerHTML=`<span><b>📚 حصص اليوم:</b> ${a.map(esc).join(' · ')}</span><button type="button" class="btn">فتح المنظّم</button>`;
+ c.querySelector('button').onclick=()=>{location.hash='#plan'};t.after(c)}
+function check(){homeLine();
+ const week=document.querySelector('[role=tab][data-t="week"]');if(!week||!document.getElementById('plbody'))return;
+ if(!document.getElementById('org-top'))buildTop(week.parentElement);
+ if(week.getAttribute('aria-selected')==='true'){const s=document.querySelector('[role=tab][data-t="study"]');if(s)s.click()}}
+try{new MutationObserver(check).observe(document.getElementById('view')||document.body,{childList:true,subtree:true})}catch(e){}
+check();
+})();
+</script>
+<style>
+/* fx12: "يكتب…" next to the waiting dots in the AI chat */
+.ai-list .am.ai:has(> .search-dots)::after{content:'يكتب…';margin-inline-start:8px;font-size:.85rem;color:var(--muted,#5b6b70)}
+.ai-list .am.ai.sa-live{white-space:pre-wrap}
+</style>
+<script>
+/* ===== fx12: faster AI chat — smaller history, and the answer appears while it is being written.
+   The chat itself lives in app.js (obfuscated), so this wraps fetch for chat requests to the Worker only.
+   A Worker without streaming just returns JSON as before. ===== */
+(function(){
+if(window.__fx12)return;window.__fx12=1;
+const F=window.fetch.bind(window);
+/* keep the last 6 messages; shorten all but the newest one */
+const slim=m=>m.slice(-6).map((x,i,a)=>i===a.length-1?x:{role:x.role,content:String(x.content||'').slice(0,800)});
+function live(text){document.querySelectorAll('.ai-list').forEach(l=>{const b=l.lastElementChild;if(!b||!(b.classList.contains('sa-live')||b.querySelector(':scope>.search-dots')))return;b.classList.add('sa-live');b.textContent=text;l.scrollTop=l.scrollHeight})}
+async function readStream(res){const rd=res.body.getReader(),dec=new TextDecoder();let buf='',text='',error='';
+ for(;;){const {value,done}=await rd.read();buf+=done?dec.decode()+'\n':dec.decode(value,{stream:true});const L=buf.split('\n');buf=L.pop();
+  for(const l of L){if(!l.startsWith('data:'))continue;try{const j=JSON.parse(l.slice(5));if(j.t)text+=j.t;if(j.error)error=j.error}catch(e){}}
+  /* in "hint first" mode the full answer must stay hidden, so keep the dots */
+  if(text&&!S.hint)live(text);
+  if(done)break}
+ return {text,error}}
+window.fetch=async function(u,o){
+ let chat=false;
+ try{if(String(u)===window.SA_PROXY&&o&&typeof o.body==='string'&&typeof AI==='object'&&AI.busy){const b=JSON.parse(o.body);
+   if(Array.isArray(b.messages)&&!b.fast&&!b.audio&&!b.call&&!b.yt){b.messages=slim(b.messages);b.stream=true;o=Object.assign({},o,{body:JSON.stringify(b)});chat=true}}}catch(e){}
+ const res=await F(u,o);
+ if(!chat||!/event-stream/.test(res.headers.get('content-type')||'')||!res.body)return res;
+ const r=await readStream(res);
+ return new Response(JSON.stringify(r.text?{text:r.text}:{error:r.error||'تعذّر الاتصال'}),{status:200,headers:{'content-type':'application/json'}})};
 })();
 </script>
 </body></html>
