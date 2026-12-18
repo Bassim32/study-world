@@ -729,20 +729,20 @@ function todayHtml(){
   const subs=(()=>{try{return subjectsFor(S.profile.grade)}catch(e){return[]}})(),due=rvDue(),tk=epToday(),W=wk();
   const weak=Object.entries(W).filter(([k,v])=>v.all>=5).sort((a,b)=>a[1].ok/a[1].all-b[1].ok/b[1].all)[0];
   const ws=wkStart(),cur=wkMin(ws),g=goalH()*60,pc=Math.min(100,Math.round(cur/g*100));
-  return `<section class="card" id="fx-today" style="margin:0 0 16px;display:grid;gap:12px"><h2 style="margin:0">📌 اليوم</h2>
-  <div><b>🎯 هدف الأسبوع</b> <span class="muted">${Math.floor(cur/60)} من ${goalH()} ساعات (${pc}%)</span><div class="bar" style="margin:6px 0"><i style="width:${pc}%"></i></div></div>
-  <div><b>🔁 مراجعة اليوم (${due.length})</b>${due.length?due.slice(0,5).map(x=>`<div class="row" style="justify-content:space-between;gap:6px;margin:4px 0"><span>${esc(x.t)} <span class="muted">· ${esc(sName(x.s))}</span></span><span><button class="btn primary" data-rvy="${x.id}">✅ راجعت</button> <button class="btn ghost" data-rvn="${x.id}">غداً</button></span></div>`).join(''):'<p class="muted" style="margin:4px 0">لا شيء مستحق. تُضاف الدروس تلقائياً بعد كل جلسة دراسة.</p>'}
-   <div class="row" style="margin-top:4px"><input id="rv-new" placeholder="درس درسته اليوم…" style="flex:1;min-width:130px"><select id="rv-sub">${subs.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select><button class="btn" id="rv-add">➕ أضف للمراجعة</button></div></div>
-  ${tk.length?`<div><b>📅 مهام خطة الامتحان اليوم</b>${tk.slice(0,6).map(o=>`<label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" data-ept="${o.e.id}|${o.i}"> ${esc(sName(o.e.s))}: ${esc(o.x.t)}</label>`).join('')}</div>`:''}
-  <div><b>⚡ اختبار اليوم</b> ${weak?`<span class="muted">· نقطة ضعفك: ${esc(sName(weak[0]))} (${Math.round(weak[1].ok/weak[1].all*100)}%)</span>`:''}<div class="row" style="margin-top:4px"><select id="dq-s">${subs.map(s=>`<option value="${s.id}" ${weak&&weak[0]===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select><button class="btn primary" id="dq-go">ابدأ 5 أسئلة</button></div></div>
-  <details><summary><b>🗓️ خطة امتحان بالفصول</b> ${ep().length?`<span class="muted">(${ep().length})</span>`:''}</summary><div id="ep-b" style="margin-top:8px"></div></details>
-  <div class="row"><button class="btn" id="ws-go">📈 ملخص الأسبوع</button><button class="btn" id="du-go">⚔️ تحدٍّ</button></div></section>`}
+  return `<section class="card" id="fx-today"><h2 class="tc-h">📌 اليوم</h2>
+  <div class="tc-box"><div class="tc-t"><b>🎯 هدف الأسبوع</b> <span class="muted">${Math.floor(cur/60)} من ${goalH()} ساعات (${pc}%)</span></div><div class="bar"><i style="width:${pc}%"></i></div></div>
+  <div class="tc-box"><div class="tc-t"><b>🔁 مراجعة اليوم (${due.length})</b></div>${due.length?due.slice(0,5).map(x=>`<div class="tc-item"><span class="tc-name">${esc(x.t)} <span class="muted">· ${esc(sName(x.s))}</span></span><span class="tc-acts"><button class="btn primary" data-rvy="${x.id}">✅ راجعت</button><button class="btn ghost" data-rvn="${x.id}">غداً</button></span></div>`).join(''):'<p class="muted tc-p">لا شيء مستحق. تُضاف الدروس تلقائياً بعد كل جلسة دراسة.</p>'}
+   <div class="tc-form"><input type="text" id="rv-new" placeholder="درس درسته اليوم…" aria-label="درس درسته اليوم"><select id="rv-sub" aria-label="المادة">${subs.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select><button class="btn tc-add" id="rv-add">➕ أضف</button></div></div>
+  ${tk.length?`<div class="tc-box"><div class="tc-t"><b>📅 مهام خطة الامتحان اليوم</b></div>${tk.slice(0,6).map(o=>`<label class="tc-chk"><input type="checkbox" data-ept="${o.e.id}|${o.i}"> <span>${esc(sName(o.e.s))}: ${esc(o.x.t)}</span></label>`).join('')}</div>`:''}
+  <div class="tc-box"><div class="tc-t"><b>⚡ اختبار اليوم</b> ${weak?`<span class="muted">· نقطة ضعفك: ${esc(sName(weak[0]))} (${Math.round(weak[1].ok/weak[1].all*100)}%)</span>`:''}</div><div class="tc-form"><select id="dq-s" aria-label="المادة">${subs.map(s=>`<option value="${s.id}" ${weak&&weak[0]===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select><button class="btn primary" id="dq-go">ابدأ 5 أسئلة</button></div></div>
+  <details class="tc-box"><summary><b>🗓️ خطة امتحان بالفصول</b> ${ep().length?`<span class="muted">(${ep().length})</span>`:''}</summary><div id="ep-b" style="margin-top:8px"></div></details>
+  <div class="tc-two"><button class="btn" id="ws-go">📈 ملخص الأسبوع</button><button class="btn" id="du-go">⚔️ تحدٍّ</button></div></section>`}
 function epPanel(root){
   const subs=subjectsFor(S.profile.grade);
   root.innerHTML=`${ep().map(e=>{const dn=dd(today(),e.d),done=e.topics.filter(t=>t.done).length;return `<div class="card" style="margin:6px 0"><b>${esc(sName(e.s))}</b> · <span dir="ltr">${e.d}</span> ${dn>=0?`<span class="muted">(بعد ${dn} يوم)</span>`:'<span class="muted">(انتهى)</span>'} <button class="btn ghost" data-epx="${e.id}" style="float:left">🗑</button><div class="bar" style="margin:6px 0"><i style="width:${Math.round(done/e.topics.length*100)}%"></i></div><details><summary class="muted">${done} / ${e.topics.length} فصل</summary>${e.topics.map((t,i)=>`<label class="row" style="gap:8px;margin:3px 0"><input type="checkbox" data-epc="${e.id}|${i}" ${t.done?'checked':''}> <span dir="ltr" class="muted">${t.day.slice(5)}</span> ${esc(t.t)}</label>`).join('')}${e.rev?`<p class="muted">🔁 يوم المراجعة الشاملة: <span dir="ltr">${e.rev.slice(5)}</span></p>`:''}</details></div>`}).join('')}
-   <div class="row" style="gap:6px;flex-wrap:wrap"><select id="ep-s">${subs.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select><input id="ep-d" type="date" min="${today()}" style="width:auto"></div>
-   <textarea id="ep-t" placeholder="اكتب الفصول أو الدروس، سطر لكل فصل" style="width:100%;margin-top:6px;min-height:80px"></textarea>
-   <div class="row"><button class="btn" id="ep-ai">✨ اقترح الفصول</button><button class="btn primary" id="ep-go">أنشئ الخطة</button></div><p class="muted" id="ep-m"></p>`;
+   <div class="tc-form"><select id="ep-s" aria-label="المادة">${subs.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select><input id="ep-d" type="date" min="${today()}" aria-label="تاريخ الامتحان"></div>
+   <textarea id="ep-t" class="tc-ta" placeholder="اكتب الفصول أو الدروس، سطر لكل فصل"></textarea>
+   <div class="tc-two"><button class="btn" id="ep-ai">✨ اقترح الفصول</button><button class="btn primary" id="ep-go">أنشئ الخطة</button></div><p class="muted" id="ep-m"></p>`;
   const $=id=>root.querySelector('#'+id);
   const ex=(()=>{try{return plan().exams.filter(x=>x.d>=today()).sort((a,b)=>a.d.localeCompare(b.d))}catch(e){return[]}})();
   const sync=()=>{const m=ex.find(x=>x.s===$('ep-s').value);if(m&&!$('ep-d').value)$('ep-d').value=m.d};$('ep-s').onchange=sync;sync();
@@ -1690,6 +1690,65 @@ function check(){homeLine();
  if(week.getAttribute('aria-selected')==='true'){const s=document.querySelector('[role=tab][data-t="study"]');if(s)s.click()}}
 try{new MutationObserver(check).observe(document.getElementById('view')||document.body,{childList:true,subtree:true})}catch(e){}
 check();
+})();
+</script>
+<style>
+/* fx14: the "📌 اليوم" card — everything stays inside the card (no horizontal scroll), each part in its own soft box */
+#fx-today{margin:0 0 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0;max-width:100%;box-sizing:border-box}
+#fx-today *{box-sizing:border-box;min-width:0}
+#fx-today .tc-h{margin:0;font-size:1.15rem}
+#fx-today .tc-box{background:var(--surface2,rgba(127,127,127,.08));border-radius:16px;padding:14px;display:grid;gap:10px;max-width:100%}
+#fx-today .tc-t{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+#fx-today .tc-p{margin:0}
+#fx-today .bar{margin:0}
+#fx-today .tc-form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%}
+#fx-today input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),#fx-today select,#fx-today textarea{display:block;width:100%;max-width:100%;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg,#fff);margin:0}
+#fx-today select{text-overflow:ellipsis}
+#fx-today .tc-ta{min-height:96px;resize:vertical}
+#fx-today .tc-form .btn,#fx-today .tc-two .btn{width:100%;min-height:44px;margin:0;padding:10px 14px}
+#fx-today .tc-form .tc-add{min-height:38px;width:auto;justify-self:end;padding:6px 20px;font-size:.92rem}
+#fx-today .tc-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#fx-today .tc-item{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+#fx-today .tc-name{overflow-wrap:anywhere}
+#fx-today .tc-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#fx-today .tc-acts .btn{width:100%;min-height:40px;padding:6px 10px}
+#fx-today .tc-chk{display:flex;gap:8px;align-items:flex-start}
+#fx-today summary{cursor:pointer}
+@media(min-width:560px){#fx-today .tc-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}#fx-today .tc-form .btn{width:auto}#fx-today .tc-form .tc-add{justify-self:auto}#fx-today .tc-item{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
+/* every field in the app stays inside its container */
+.card input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]):not([type=range]),.card select,.card textarea,#dlg-body input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]):not([type=range]),#dlg-body select,#dlg-body textarea{max-width:100%;box-sizing:border-box}
+</style>
+<script>
+/* ===== fx15: change the account e-mail. Firebase "verify and change e-mail": the link goes to the NEW address and the e-mail only changes after it is clicked.
+   Same uid => the student's data and recovery key stay. Uses the Identity Toolkit REST API with the project's own apiKey (no new host: *.googleapis.com is already in the CSP). ===== */
+(function(){
+if(window.__fx15)return;window.__fx15=1;
+let U=null,sub=0;
+function hook(){if(sub)return;try{if(window.Net&&Net.configured&&Net.configured()){Net.init();Net.onAuth(u=>{U=u});sub=1}}catch(e){}}
+const MSG={INVALID_PASSWORD:'كلمة المرور غير صحيحة.',INVALID_LOGIN_CREDENTIALS:'كلمة المرور غير صحيحة.',EMAIL_EXISTS:'هذا الإيميل مستخدم في حساب آخر. استعمل إيميلاً غيره.',INVALID_NEW_EMAIL:'صيغة الإيميل الجديد غير صحيحة.',INVALID_EMAIL:'صيغة الإيميل الجديد غير صحيحة.',TOO_MANY_ATTEMPTS_TRY_LATER:'محاولات كثيرة. انتظر قليلاً ثم أعد المحاولة.',OPERATION_NOT_ALLOWED:'هذه الخدمة غير مفعّلة في إعدادات الخادم.',USER_DISABLED:'هذا الحساب معطّل.'};
+async function idt(m,b){const k=Net.getConfig().apiKey;const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+m+'?key='+encodeURIComponent(k),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok){const c=String((j.error&&j.error.message)||'ERROR').split(' ')[0];const e=new Error(c);e.code=c;throw e}return j}
+const esc2=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function open(){hook();
+ if(!U){openModal('<h2>✉️ الإيميل</h2><p>سجّل الدخول بحسابك أولاً ثم أعد المحاولة.</p><button class="btn" data-close>إغلاق</button>');return}
+ const cur=U.email||'',has=!!cur;
+ const d=openModal('<h2>✉️ '+(has?'تغيير الإيميل':'إضافة إيميل')+'</h2>'+(has?'<p class="muted" style="margin:0 0 8px">الإيميل الحالي: <b dir="ltr">'+esc2(cur)+'</b></p>':'')+'<p class="muted" style="margin:0 0 10px">سنرسل رابط تأكيد إلى الإيميل الجديد. لا يتغير الإيميل إلا بعد الضغط على الرابط. بياناتك ومفتاح الاسترجاع تبقى كما هي.</p><form id="em-f" novalidate style="display:grid;gap:10px"><label>الإيميل الجديد<input type="email" id="em-n" dir="ltr" autocomplete="email" inputmode="email" style="width:100%;margin-top:4px"></label>'+(has?'<label>كلمة المرور الحالية (للتأكد أنك أنت)<input type="password" id="em-p" dir="ltr" autocomplete="current-password" style="width:100%;margin-top:4px"></label>':'')+'<button class="btn primary" id="em-go" type="submit" style="width:100%">أرسل رابط التأكيد</button><p id="em-m" class="muted" role="status" style="margin:0"></p></form><button class="btn" data-close style="width:100%;margin-top:8px">إغلاق</button>');
+ const q=id=>d.querySelector('#'+id),m=q('em-m');
+ d.querySelector('#em-f').onsubmit=async ev=>{ev.preventDefault();const n=q('em-n').value.trim().toLowerCase(),p=q('em-p')?q('em-p').value:'';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(n)){m.textContent='اكتب إيميلاً صحيحاً.';return}
+  if(!has){m.textContent='لا يوجد إيميل مرتبط بهذا الحساب. أنشئ حساباً بإيميل من شاشة الدخول.';return}
+  if(n===cur.toLowerCase()){m.textContent='هذا هو إيميلك الحالي.';return}
+  if(!p){m.textContent='اكتب كلمة المرور الحالية.';return}
+  const b=q('em-go');b.disabled=true;m.textContent='…جارٍ الإرسال';
+  try{const a=await idt('signInWithPassword',{email:cur,password:p,returnSecureToken:true});
+   await idt('sendOobCode',{requestType:'VERIFY_AND_CHANGE_EMAIL',idToken:a.idToken,newEmail:n});
+   d.innerHTML='<h2>📬 تحقّق من بريدك</h2><p>أرسلنا رابط تأكيد إلى <b dir="ltr">'+esc2(n)+'</b>. افتح بريدك واضغط الرابط، وعندها يتغير الإيميل. لن يتغير قبل ذلك.</p><p class="muted">بعد التأكيد سجّل الدخول بالإيميل الجديد وكلمة المرور نفسها. بياناتك ومفتاح الاسترجاع تبقى كما هي. إن لم تجد الرسالة فتفقّد البريد غير المرغوب.</p><button class="btn primary" data-close style="width:100%">تم</button>'
+  }catch(e){m.textContent=MSG[e.code]||'تعذّر الإرسال ('+(e.code||'شبكة')+'). تحقق من الاتصال وأعد المحاولة.';b.disabled=false}}
+}
+/* a button inside the account dialog */
+function inject(){const b=document.getElementById('dlg-body');if(!b||b.querySelector('#fx-em-btn'))return;const h=b.querySelector('h2');if(!h||h.textContent.trim()!=='الحساب'||/سجّل الدخول أولًا/.test(b.textContent))return;hook();
+ const x=document.createElement('button');x.type='button';x.id='fx-em-btn';x.className='btn';x.style.cssText='width:100%;margin-top:12px';x.textContent=(U&&U.email===''?'✉️ إضافة إيميل':'✉️ تغيير الإيميل');x.onclick=open;b.appendChild(x)}
+try{new MutationObserver(inject).observe(document.body,{childList:true,subtree:true})}catch(e){}
+window.fxEmail={open,_set:u=>{U=u}};
 })();
 </script>
 <script>
