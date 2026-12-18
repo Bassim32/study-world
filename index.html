@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
 <!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{r.update();let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl)return;rl=true;location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net; frame-src https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io; frame-src https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 
 /* ---- native feel ---- */
@@ -1689,6 +1689,7 @@ function check(){homeLine();
  if(!document.getElementById('org-top'))buildTop(week.parentElement);
  if(week.getAttribute('aria-selected')==='true'){const s=document.querySelector('[role=tab][data-t="study"]');if(s)s.click()}}
 try{new MutationObserver(check).observe(document.getElementById('view')||document.body,{childList:true,subtree:true})}catch(e){}
+window.fxTTC={color:colorOf,key:keyOf,day:i=>tt()[i].slice(0,N()),subjects:()=>{const s=new Map();tt().forEach(r=>r.slice(0,N()).forEach(v=>{const k=keyOf(v);if(k&&!s.has(k))s.set(k,v)}));return[...s.values()]}}; /* read by the calendar (fx19) */
 check();
 })();
 </script>
@@ -1986,6 +1987,272 @@ window.fetch=async function(u,o){
  if(!chat||!/event-stream/.test(res.headers.get('content-type')||'')||!res.body)return res;
  const r=await readStream(res);
  return new Response(JSON.stringify(r.text?{text:r.text}:{error:r.error||'تعذّر الاتصال'}),{status:200,headers:{'content-type':'application/json'}})};
+})();
+</script>
+<style>
+/* ===== fx19 (v1.59.0): calendar — prayer times, Shia hijri date, occasions, exam bar, recurring events, subject colours, week view, study map, reminders. Glass look, never wider than the screen. ===== */
+#cal-hd{display:none!important}
+.fx19-month>.row:first-child{flex-wrap:nowrap!important;gap:6px}.fx19-month>.row:first-child>div{flex:1;min-width:0;overflow-wrap:anywhere}.fx19-month>.row:first-child small{font-size:.74rem}
+#fx19-top{display:grid;gap:12px;margin-top:12px;min-width:0}
+#fx19-top .card,#fx19-bar,#fx19-wk,#cal-det.fx19-on{box-sizing:border-box;min-width:0;max-width:100%}
+#fx19-top .card{margin:0}
+.fx19-h{font-weight:800;font-size:.95rem;margin:0 0 4px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.fx19-exr{display:grid;grid-template-columns:46px 1fr;gap:10px;align-items:center;padding:6px 0;min-width:0}
+.fx19-exr+.fx19-exr{border-top:1px solid rgba(255,255,255,.16)}
+.fx19-nb{height:46px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:1.15rem;line-height:1;color:#0b1220;background:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 55%,transparent);text-align:center}
+.fx19-nb small{font-size:.58rem;font-weight:700;display:block;margin-top:2px}
+.fx19-ext{min-width:0;overflow-wrap:anywhere}.fx19-ext b{display:block}.fx19-ext small{opacity:.85}
+.fx19-pl{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.fx19-pl b{font-size:1.05rem}.fx19-left{background:rgba(255,255,255,.18);border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:700}
+.fx19-pg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px;text-align:center}
+.fx19-pg>div{border-radius:10px;padding:5px 1px;background:rgba(255,255,255,.1);min-width:0}
+.fx19-pg>div.nx{background:rgba(110,231,183,.28);box-shadow:inset 0 0 0 1px rgba(110,231,183,.7)}
+.fx19-pg small{display:block;font-size:.64rem;opacity:.9;overflow-wrap:anywhere;line-height:1.2}.fx19-pg b{font-size:.78rem;white-space:nowrap}
+.fx19-sub{display:block;font-size:.7rem;opacity:.8;margin-top:6px}
+#fx19-bar{display:flex;gap:6px;margin-top:12px;padding:8px!important}
+#fx19-bar button{flex:1;min-width:0;padding:7px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:inherit;font:inherit;font-size:.85rem;cursor:pointer}
+#fx19-bar button.on{background:rgba(255,255,255,.3);font-weight:800}
+.fx19-dots{position:absolute;top:3px;left:3px;display:flex;gap:2px;max-width:30px;flex-wrap:wrap;pointer-events:none}
+.fx19-dots i{width:5px;height:5px;border-radius:50%;background:var(--c);box-shadow:0 0 3px #000a}
+.fx19-key{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:.72rem;margin-top:8px;opacity:.95}
+.fx19-key i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-inline-end:3px}
+.fx19-key .hm{display:inline-flex;align-items:center;gap:2px}.fx19-key .hm s{display:inline-block;width:14px;height:10px;border-radius:3px}
+#fx19-wk{display:none;margin-top:12px}.fx19-wkmode #fx19-wk{display:block}.fx19-wkmode .fx19-month{display:none!important}
+.fx19-wn{display:flex;justify-content:space-between;align-items:center;gap:6px}.fx19-wn>div{text-align:center;min-width:0}.fx19-wn small{display:block;opacity:.85;font-size:.7rem}
+.fx19-wd{border-radius:12px;background:rgba(255,255,255,.1);padding:8px 10px;margin-top:6px;cursor:pointer;min-width:0}
+.fx19-wd.today{box-shadow:inset 0 0 0 2px #facc15}.fx19-wd.sel{outline:2px solid rgba(255,255,255,.7)}
+.fx19-wh{display:flex;justify-content:space-between;gap:6px;align-items:center}.fx19-wh small{opacity:.85}
+.fx19-wl{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.fx19-chip{display:inline-flex;gap:4px;align-items:center;max-width:100%;padding:2px 8px;border-radius:999px;font-size:.76rem;background:color-mix(in srgb,var(--c) 30%,transparent);border:1px solid var(--c);overflow-wrap:anywhere;min-width:0}
+.fx19-det h2{margin:0 0 6px}.fx19-it{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.16);padding:5px 0;min-width:0}
+.fx19-it>span{min-width:0;overflow-wrap:anywhere}.fx19-it i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-inline-end:6px}.fx19-it small{opacity:.85}
+.fx19-det h3{font-size:.9rem;margin:10px 0 2px}
+.fx19-f{margin-top:10px;display:grid;gap:8px;min-width:0}.fx19-f label{display:block;font-size:.82rem;min-width:0}
+.fx19-f input:not([type=radio]):not([type=checkbox]),.fx19-f select{width:100%;box-sizing:border-box;margin-top:3px}
+.fx19-f input:not([type=radio]):not([type=checkbox]),.fx19-f select,.fx19-it select{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:8px;font:inherit;color-scheme:dark}.fx19-f option,.fx19-it option{color:#111;background:#fff}.fx19-it .btn{padding:4px 12px;font-size:.8rem;flex:none}.fx19-it select{max-width:48%;padding:4px 6px}
+.fx19-two{display:flex;gap:14px}.fx19-two label{display:flex;gap:5px;align-items:center}
+.fx19-wds{display:flex;flex-wrap:wrap;gap:4px}.fx19-wds label{display:inline-flex;align-items:center;gap:3px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 8px;font-size:.76rem}
+.fx19-ex-none{opacity:.9;font-size:.88rem}
+</style>
+<script>
+/* ===== fx19 (v1.59.0): calendar additions. Data: S.plan.cal[date] = [{id,t,s?,tm?,rep?,rm?}], S.plan.exams = [{s,d,tm?,rm?}], S.log = study minutes. Files: hijri.json (month-start corrections), events.json (occasions). ===== */
+(function(){
+if(window.__fx19)return;window.__fx19=1;
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const WD=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const GM=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+const HM=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+const TC={holiday:'#fbbf24',joy:'#4ade80',mourn:'#a78bfa',other:'#38bdf8'};
+const TL={holiday:'عطلة رسمية',joy:'ولادة / مناسبة',mourn:'وفاة / استشهاد',other:'مناسبة'};
+const EXC='#ff5a5a',EVC='#60a5fa';
+const E_=s=>{try{return esc(s)}catch(e){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}};
+const dayNum=(y,m,d)=>Math.floor(Date.UTC(y,m,d)/864e5);
+const keyOfN=n=>{const d=new Date(n*864e5);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())};
+const numOfKey=k=>{const a=String(k).split('-').map(Number);return dayNum(a[0],a[1]-1,a[2])};
+const todayN=()=>{const n=new Date();return dayNum(n.getFullYear(),n.getMonth(),n.getDate())};
+const wdOf=n=>new Date(n*864e5).getUTCDay();
+const dom=n=>new Date(n*864e5).getUTCDate();
+const lsr=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsw=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const P=()=>{try{return plan()}catch(e){return S.plan||(S.plan={})}};
+const calMap=()=>{const p=P();p.cal=p.cal||{};return p.cal};
+const sName=id=>{try{return window.__fx5h.sName(id)||id}catch(e){return id}};
+const f12=min=>{const h=Math.floor(min/60)%24,m=min%60;return (h%12||12)+':'+pad(m)+' '+(h<12?'ص':'م')};
+const tmMin=tm=>{const a=String(tm).split(':');return (+a[0]||0)*60+(+a[1]||0)};
+const loc=()=>{try{return(typeof lsg==='function'?lsg('sat_loc',null):null)||{name:'بغداد',lat:33.3128,lon:44.3615}}catch(e){return{name:'بغداد',lat:33.3128,lon:44.3615}}};
+const BASE='https://bassim32.github.io/study-world/';
+async function getJson(name,ck){
+ for(const u of [name+'?v='+Math.floor(Date.now()/3600000),BASE+name]){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){const j=await r.json();lsw(ck,JSON.stringify(j));return j}}catch(e){}}
+ try{return JSON.parse(lsr(ck)||'null')}catch(e){return null}}
+
+/* ---------- 2) Shia hijri date: the 'islamic-civil' calendar the app already used, with corrections, then each month's start shifted by hijri.json ---------- */
+let HC={};const hm={},hb={};
+const fmt=(()=>{try{return new Intl.DateTimeFormat('en-u-ca-islamic-civil-nu-latn',{timeZone:'UTC',year:'numeric',month:'numeric',day:'numeric'})}catch(e){return new Intl.DateTimeFormat('en-u-ca-islamic-civil-nu-latn',{timeZone:'UTC',year:'numeric',month:'numeric',day:'numeric'})}})();
+function base(n){let r=hb[n];if(r)return r;r={};fmt.formatToParts(new Date(n*864e5+432e5)).forEach(x=>{if(x.type==='year')r.y=parseInt(x.value);if(x.type==='month')r.m=parseInt(x.value);if(x.type==='day')r.d=parseInt(x.value)});return hb[n]=r}
+const corr=(y,m)=>+HC[y+'-'+pad(m)]||0;
+function hijri(n){let r=hm[n];if(r)return r;
+ const b=base(n),s0=n-(b.d-1),nb=base(s0+29);let s1,ny,nm;
+ if(nb.m===b.m){s1=s0+30;const t=base(s1);ny=t.y;nm=t.m}else{s1=s0+29;ny=nb.y;nm=nb.m}
+ const pb=base(s0-1),sp=s0-pb.d,A0=s0+corr(b.y,b.m),A1=s1+corr(ny,nm),Ap=sp+corr(pb.y,pb.m);
+ let y,m,st;if(n>=A1){y=ny;m=nm;st=A1}else if(n>=A0){y=b.y;m=b.m;st=A0}else{y=pb.y;m=pb.m;st=Ap}
+ return hm[n]={y,m,d:Math.max(1,Math.min(30,n-st+1))}}
+const hTxt=n=>{const h=hijri(n);return h.d+' '+HM[h.m-1]+' '+h.y+' هـ'};
+
+/* ---------- 3) occasions (events.json) ---------- */
+let EV={gregorian:[],hijri:[],dates:[]};
+function occ(n){const gm=new Date(n*864e5).getUTCMonth()+1,gd=dom(n),k=keyOfN(n),h=hijri(n),o=[];
+ (EV.gregorian||[]).forEach(e=>{if(+e.m===gm&&+e.d===gd)o.push(e)});(EV.hijri||[]).forEach(e=>{if(+e.m===h.m&&+e.d===h.d)o.push(e)});(EV.dates||[]).forEach(e=>{if(e.date===k)o.push(e)});return o}
+const oc=e=>TC[e.type]||TC.other;
+
+/* ---------- events (recurring, subject colour), exams, study minutes ---------- */
+const ttc=()=>window.fxTTC||null;
+const evColor=e=>{try{if(e.s&&ttc()){const c=ttc().color(e.s);if(c)return c}}catch(x){}return EVC};
+function reps(){const o=[],c=calMap();for(const k in c)(c[k]||[]).forEach(e=>{if(e&&e.rep)o.push({e,s:numOfKey(k)})});return o}
+function evOn(n,R){const k=keyOfN(n),o=[];(calMap()[k]||[]).forEach(e=>o.push({e,k,occ:false}));
+ (R||reps()).forEach(({e,s})=>{if(n<=s)return;const r=e.rep;if(r.until?n>numOfKey(r.until):n>s+400)return;
+  let ok=false;if(r.k==='d')ok=true;else if(r.k==='w')ok=(r.wd&&r.wd.length?r.wd:[wdOf(s)]).includes(wdOf(n));else if(r.k==='m')ok=dom(n)===dom(s);
+  if(ok)o.push({e,k:keyOfN(s),occ:true})});
+ return o.sort((a,b)=>String(a.e.tm||'99').localeCompare(String(b.e.tm||'99')))}
+const examsOn=k=>(P().exams||[]).map((x,i)=>({x,i})).filter(o=>o.x&&o.x.d===k);
+function minMap(){const m={};(S.log||[]).forEach(x=>{if(x&&x.d)m[x.d]=(m[x.d]||0)+(+x.m||0)});return m}
+const heatLevel=m=>!m?0:m<=15?.12:m<=30?.2:m<=60?.3:m<=120?.42:.55;
+const heatOn=()=>lsr('fx19.heat')!=='0';
+function classesOn(n){try{if(wdOf(n)<=4&&ttc())return ttc().day(wdOf(n)).map((v,i)=>({v,i})).filter(o=>o.v)}catch(e){}return[]}
+const cc=v=>{try{return ttc().color(v)||EVC}catch(e){return EVC}};
+
+/* ---------- 1) prayer times (aladhan.com, method 0 = Jaʿfarī; midnight = middle of the night, Jaʿfarī) ---------- */
+const PN=[['Fajr','الفجر'],['Sunrise','الشروق'],['Dhuhr','الظهر'],['Maghrib','المغرب'],['Midnight','منتصف الليل']],PRAY=['Fajr','Dhuhr','Maghrib'];
+const ptc=()=>{try{return JSON.parse(lsr('fx19.ptc')||'{}')}catch(e){return{}}};
+async function ptDay(L,n){const key=(+L.lat).toFixed(2)+','+(+L.lon).toFixed(2)+','+keyOfN(n),c=ptc();if(c[key])return c[key];
+ const d=new Date(n*864e5),dd=pad(d.getUTCDate())+'-'+pad(d.getUTCMonth()+1)+'-'+d.getUTCFullYear();
+ const r=await fetch('https://api.aladhan.com/v1/timings/'+dd+'?latitude='+encodeURIComponent(L.lat)+'&longitude='+encodeURIComponent(L.lon)+'&method=0&midnightMode=1');
+ if(!r.ok)throw new Error('http');const T=(await r.json()).data.timings,o={};
+ PN.forEach(([k])=>{const m=/(\d{1,2}):(\d{2})/.exec(T[k]||'');if(m)o[k]=+m[1]*60+ +m[2]});
+ if(!PRAY.every(k=>o[k]!=null))throw new Error('data');if(o.Midnight!=null&&o.Midnight<o.Maghrib)o.Midnight+=1440;
+ const keys=Object.keys(c);if(keys.length>8)delete c[keys[0]];c[key]=o;lsw('fx19.ptc',JSON.stringify(c));return o}
+const PS={key:'',today:null,tom:null,err:false,busy:false,tomBusy:false};
+const dayMs=n=>{const d=new Date(n*864e5);return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()).getTime()};
+async function loadPrayer(){const L=loc(),n=todayN(),key=L.lat+','+L.lon+','+n;if(PS.busy||(PS.key===key&&(PS.today||PS.err)))return;PS.busy=true;
+ if(PS.key!==key){PS.today=null;PS.tom=null;PS.err=false}PS.key=key;
+ try{PS.today=await ptDay(L,n)}catch(e){PS.err=true}PS.busy=false;renderTop()}
+function nextPrayer(){const n=todayN(),now=Date.now();
+ const look=(T,d)=>{if(!T)return null;for(const k of PRAY){const t=dayMs(d)+T[k]*6e4;if(t>now)return{k,t}}return null};
+ const r=look(PS.today,n);if(r)return r;
+ if(PS.tom==null&&PS.today&&!PS.tomBusy){PS.tomBusy=true;ptDay(loc(),n+1).then(o=>{PS.tom=o;PS.tomBusy=false;renderTop()},()=>{PS.tomBusy=false;PS.tom=false})}
+ return PS.tom?look(PS.tom,n+1):null}
+function left(ms){const m=Math.max(0,Math.round(ms/6e4)),h=Math.floor(m/60);return h?h+' س '+(m%60)+' د':m+' دقيقة'}
+function prayerHtml(){const L=loc();let h='';
+ if(!PS.today)h=PS.err?'<div class="fx19-pl"><span>🕌 تعذّر تحميل أوقات الصلاة (تحتاج اتصالاً بالإنترنت)</span></div>':'<div class="fx19-pl"><span>🕌 جارٍ تحميل أوقات الصلاة…</span></div>';
+ else{const nx=nextPrayer(),nm=k=>(PN.find(p=>p[0]===k)||[])[1],d0=dayMs(todayN());
+  h='<div class="fx19-pl">'+(nx?'<span>🕌 الصلاة القادمة: <b>'+nm(nx.k)+'</b> '+f12(Math.round((nx.t-d0)/6e4)%1440)+'</span><span class="fx19-left">بعد '+left(nx.t-Date.now())+'</span>':'<span>🕌 أوقات الصلاة</span>')+'</div>'
+   +'<div class="fx19-pg">'+PN.map(([k,a])=>'<div class="'+(nx&&nx.k===k&&nx.t-d0<864e5?'nx':'')+'"><small>'+a+'</small><b>'+f12(PS.today[k])+'</b></div>').join('')+'</div>'}
+ return '<section class="card cal-glass" id="fx19-pt">'+h+'<small class="fx19-sub">حسب '+E_(L.name||'بغداد')+' · الطريقة الجعفرية</small></section>'}
+
+/* ---------- 4) exam bar ---------- */
+const exCol=n=>n<=1?'#ff5a5a':n<=3?'#fb923c':n<=7?'#facc15':n<=14?'#4ade80':'#38bdf8';
+function examHtml(){const t=todayN(),L=(P().exams||[]).filter(x=>x&&x.d).map(x=>({x,n:numOfKey(x.d)-t})).filter(o=>o.n>=0).sort((a,b)=>a.n-b.n).slice(0,3);
+ if(!L.length)return '<section class="card cal-glass fx19-ex-none" id="fx19-ex">📝 لا امتحانات قادمة. اضغط على يوم الامتحان في التقويم وأضفه ليظهر هنا العدّاد.</section>';
+ return '<section class="card cal-glass" id="fx19-ex"><div class="fx19-h"><span>📝 الامتحانات القادمة</span></div>'+L.map(({x,n})=>{const xn=numOfKey(x.d);return '<div class="fx19-exr" style="--c:'+exCol(n)+'"><div class="fx19-nb"><span>'+(n?n:'!')+'<small>'+(n?'يوم':'اليوم')+'</small></span></div><div class="fx19-ext"><b>'+E_(sName(x.s))+'</b><small>'+(n===0?'اليوم':n===1?'غداً':'بعد '+n+' أيام')+' · '+WD[wdOf(xn)]+' '+dom(xn)+' '+GM[new Date(xn*864e5).getUTCMonth()]+'</small></div></div>'}).join('')+'</section>'}
+function renderTop(){const t=$('fx19-top');if(!t)return;const h=examHtml()+prayerHtml();if(t.__h!==h){t.__h=h;t.innerHTML=h}}
+
+/* ---------- 9) reminders ---------- */
+const RM=[['','بدون تذكير'],['60','قبل ساعة'],['1440','قبل يوم'],['2880','قبل يومين']];
+const startMs=(n,tm)=>{const m=tmMin(tm||'08:00'),d=new Date(n*864e5);return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),Math.floor(m/60),m%60).getTime()};
+function upcoming(days){const t=todayN(),o=[],R=reps();
+ for(let n=t-1;n<=t+days;n++){
+  evOn(n,R).forEach(({e})=>{if(e.rm)o.push({id:'e'+e.id+'@'+n,st:startMs(n,e.tm),rm:+e.rm,title:e.t,tm:e.tm})});
+  examsOn(keyOfN(n)).forEach(({x})=>{if(x.rm)o.push({id:'x'+(x.id||x.s)+'@'+n,st:startMs(n,x.tm),rm:+x.rm,title:'امتحان '+sName(x.s),tm:x.tm})})}
+ o.forEach(u=>{u.when=u.st-u.rm*6e4});return o}
+const remBody=u=>(u.rm===60?'بعد ساعة':u.rm===1440?'غداً':'بعد يومين')+(u.tm?' · '+f12(tmMin(u.tm)):'');
+const hasAlarm=()=>{try{return !!(window.AndroidNotif&&typeof AndroidNotif.scheduleAt==='function')}catch(e){return false}};
+function notify(title,text){
+ try{if(window.AndroidNotif){AndroidNotif.show(title,text);return}}catch(e){}
+ try{if('Notification' in window&&Notification.permission==='granted'){new Notification(title,{body:text,icon:'icon.png'});return}}catch(e){}
+ try{toast('🔔 '+title+' — '+text,7000)}catch(e){}}
+function askPerm(){try{if(window.AndroidNotif){AndroidNotif.ask();return}}catch(e){}try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
+function syncAndroid(){if(!hasAlarm())return;try{
+ let old=[];try{old=JSON.parse(lsr('fx19.al')||'[]')}catch(e){}old.forEach(i=>{try{AndroidNotif.cancelAt(i)}catch(e){}});
+ const now=Date.now(),L=upcoming(21).filter(u=>u.when>now+5000).sort((a,b)=>a.when-b.when).slice(0,60);
+ L.forEach(u=>AndroidNotif.scheduleAt(u.id,u.when,'تذكير: '+u.title,remBody(u)));lsw('fx19.al',JSON.stringify(L.map(u=>u.id)))}catch(e){console.warn(e)}}
+function tickRem(){if(hasAlarm())return;let f={};try{f=JSON.parse(lsr('fx19.fired')||'{}')}catch(e){}const now=Date.now();let ch=0;
+ upcoming(3).forEach(u=>{const k=u.id+'|'+u.rm;if(f[k]||u.when>now||now>u.st+6e5)return;f[k]=now;ch=1;notify('تذكير: '+u.title,remBody(u))});
+ Object.keys(f).forEach(k=>{if(now-f[k]>6048e5){delete f[k];ch=1}});if(ch)lsw('fx19.fired',JSON.stringify(f))}
+
+/* ---------- state + helpers ---------- */
+let sel=null,wkS=null;const mode=()=>lsr('fx19.mode')==='w'?'w':'m';
+const wkStart=n=>n-((wdOf(n)+1)%7);
+function dotsFor(n,R){const d=[];examsOn(keyOfN(n)).forEach(()=>d.push(EXC));evOn(n,R).forEach(o=>d.push(evColor(o.e)));occ(n).forEach(e=>d.push(oc(e)));return d.slice(0,6)}
+function decorate(g){g.dataset.fx19='1';const R=reps(),mm=minMap(),heat=heatOn();
+ g.querySelectorAll('.cal-d').forEach(b=>{const n=numOfKey(b.dataset.d),sm=b.querySelector('small');if(sm)sm.textContent=hijri(n).d;
+  b.querySelectorAll('.dot,.fx19-dots').forEach(x=>x.remove());
+  const d=dotsFor(n,R);if(d.length){const w=document.createElement('span');w.className='fx19-dots';w.innerHTML=d.map(c=>'<i style="--c:'+c+'"></i>').join('');b.appendChild(w)}
+  const a=heat?heatLevel(mm[b.dataset.d]):0;b.style.background=a?'rgba(110,231,183,'+a+')':'';
+  if(sel!=null)b.classList.toggle('sel',n===sel);
+  const m=mm[b.dataset.d];b.title=m?'درست '+m+' دقيقة':''});
+ const mc=g.closest('section'),h2=mc&&mc.querySelector('h2'),sub=h2&&h2.nextElementSibling,all=g.querySelectorAll('.cal-d');
+ if(sub&&all.length){const a=hijri(numOfKey(all[0].dataset.d)),z=hijri(numOfKey(all[all.length-1].dataset.d)),old=sub.textContent,i=old.indexOf('·');
+  sub.textContent=(a.m===z.m?HM[a.m-1]+' '+a.y:HM[a.m-1]+' – '+HM[z.m-1]+' '+z.y)+' هـ'+(i>=0?' '+old.slice(i):'')}
+ let k=mc&&mc.querySelector('.fx19-key');if(!k&&mc){k=document.createElement('div');k.className='fx19-key';g.after(k)}
+ if(k)k.innerHTML=['holiday','joy','mourn'].map(t=>'<span><i style="--c:'+TC[t]+'"></i>'+TL[t]+'</span>').join('')+(heat?'<span class="hm">دراسة: أقل '+[.12,.2,.3,.42,.55].map(a=>'<s style="background:rgba(110,231,183,'+a+')"></s>').join('')+' أكثر</span>':'')}
+function refresh(){const g=document.querySelector('.cal-g');if(g)decorate(g);renderTop();renderWeek();if(sel!=null)renderDet();syncAndroid()}
+function changed(){try{save()}catch(e){}refresh()}
+
+/* ---------- day panel ---------- */
+const optsEvSub=()=>{let s=[];try{s=ttc()?ttc().subjects():[]}catch(e){}return '<option value="">بدون مادة</option>'+s.map(x=>'<option value="'+E_(x)+'">'+E_(x)+'</option>').join('')};
+const optsExSub=()=>{let s=[];try{s=subjectsFor(S.profile.grade)}catch(e){}return s.map(x=>'<option value="'+E_(x.id)+'">'+E_(x.name)+'</option>').join('')};
+const remSel=(att,v)=>'<select '+att+'>'+RM.map(([k,l])=>'<option value="'+k+'"'+(String(v||'')===k?' selected':'')+'>'+l+'</option>').join('')+'</select>';
+function itemsHtml(n){const k=keyOfN(n);let h='';
+ const o=occ(n);if(o.length)h+='<h3>🗓️ مناسبات</h3>'+o.map(e=>'<div class="fx19-it"><span><i style="--c:'+oc(e)+'"></i>'+E_(e.t)+' <small>('+TL[e.type||'other']+')</small></span></div>').join('');
+ const cl=classesOn(n);if(cl.length)h+='<h3>📚 الحصص</h3><div class="fx19-wl">'+cl.map(c=>'<span class="fx19-chip" style="--c:'+cc(c.v)+'">'+(c.i+1)+' · '+E_(c.v)+'</span>').join('')+'</div>';
+ const ex=examsOn(k);if(ex.length)h+='<h3>📝 امتحانات</h3>'+ex.map(({x,i})=>'<div class="fx19-it" style="flex-wrap:wrap"><span><i style="--c:'+EXC+'"></i><b>'+E_(sName(x.s))+'</b></span>'+remSel('data-x19ex="'+i+'" aria-label="تذكير الامتحان"',x.rm)+'</div>').join('');
+ const ev=evOn(n);h+='<h3>📌 أحداث</h3>'+(ev.length?ev.map(({e,k:sk,occ:oo})=>{const bits=[];if(e.tm)bits.push('🕒 '+f12(tmMin(e.tm)));if(e.s)bits.push(E_(e.s));if(e.rep)bits.push('🔁 '+({d:'يومياً',w:'أسبوعياً',m:'شهرياً'}[e.rep.k]||'')+(e.rep.until?' حتى '+e.rep.until:''));if(e.rm)bits.push('🔔 '+(RM.find(r=>r[0]===String(e.rm))||[])[1]);
+  return '<div class="fx19-it"><span><i style="--c:'+evColor(e)+'"></i><b>'+E_(e.t)+'</b>'+(bits.length?'<br><small>'+bits.join(' · ')+'</small>':'')+'</span><button class="btn" data-x19rm="'+sk+'|'+e.id+'"'+(oo?' data-series="1"':'')+'>حذف</button></div>'}).join(''):'<p class="muted" style="margin:4px 0">لا أحداث في هذا اليوم.</p>');
+ return h}
+function formHtml(n){const wd=wdOf(n),until=keyOfN(n+90);
+ return '<form class="fx19-f" id="fx19-f" autocomplete="off"><div class="fx19-two"><label><input type="radio" name="k" value="ev" checked> حدث</label><label><input type="radio" name="k" value="ex"> امتحان</label></div>'
+ +'<div data-for="ev" class="fx19-f"><label>العنوان<input name="t" maxlength="60" placeholder="اكتب حدثاً أو واجباً"></label><label>المادة (يأخذ الحدث لونها)<select name="s">'+optsEvSub()+'</select></label></div>'
+ +'<div data-for="ex" class="fx19-f" hidden><label>مادة الامتحان<select name="xs">'+optsExSub()+'</select></label></div>'
+ +'<label>الوقت (اختياري)<input type="time" name="tm"></label>'
+ +'<div data-for="ev" class="fx19-f"><label>التكرار<select name="rk"><option value="">لا يتكرر</option><option value="d">يومياً</option><option value="w">أسبوعياً</option><option value="m">شهرياً</option></select></label>'
+ +'<div data-rw hidden><div class="fx19-wds">'+[6,0,1,2,3,4,5].map(i=>'<label><input type="checkbox" name="wd" value="'+i+'"'+(i===wd?' checked':'')+'>'+WD[i].replace('ال','').slice(0,3)+'</label>').join('')+'</div></div>'
+ +'<label data-ru hidden>ينتهي التكرار في<input type="date" name="ru" value="'+until+'"></label></div>'
+ +'<label>ذكّرني<select name="rm">'+RM.map(([k,l])=>'<option value="'+k+'">'+l+'</option>').join('')+'</select></label><small class="muted">بلا وقت يُحسب التذكير من الساعة 8 صباحاً.</small>'
+ +'<button class="btn primary">إضافة</button></form>'}
+function renderDet(){const box=$('cal-det');if(!box||sel==null)return;const n=sel,d=new Date(n*864e5);
+ box.classList.add('fx19-on');
+ box.innerHTML='<div class="fx19-det"><h2>'+d.getUTCDate()+' '+GM[d.getUTCMonth()]+' '+d.getUTCFullYear()+' <small class="muted">— '+hTxt(n)+'</small></h2>'+itemsHtml(n)+formHtml(n)+'</div>';
+ const f=$('fx19-f');if(!f)return;
+ const sync=()=>{const k=f.k.value,r=f.rk.value;f.querySelectorAll('[data-for]').forEach(x=>x.hidden=x.dataset.for!==k);const w=f.querySelector('[data-rw]'),u=f.querySelector('[data-ru]');if(w)w.hidden=k!=='ev'||r!=='w';if(u)u.hidden=k!=='ev'||!r};
+ f.addEventListener('change',sync);sync();
+ f.onsubmit=e=>{e.preventDefault();const k=f.k.value,tm=f.tm.value||'',rm=f.rm.value?+f.rm.value:0,ds=keyOfN(n);
+  if(k==='ex'){const s=f.xs.value;if(!s){toast('اختر مادة الامتحان');return}const x={id:Date.now()+Math.random(),s,d:ds};if(tm)x.tm=tm;if(rm)x.rm=rm;(P().exams=P().exams||[]).push(x)}
+  else{const t=f.t.value.trim();if(!t){toast('اكتب عنوان الحدث');f.t.focus();return}const ev={id:Date.now()+Math.random(),t};if(f.s.value)ev.s=f.s.value;if(tm)ev.tm=tm;if(rm)ev.rm=rm;
+   if(f.rk.value){const rep={k:f.rk.value};if(rep.k==='w')rep.wd=[...f.querySelectorAll('[name=wd]:checked')].map(x=>+x.value);const u=f.ru.value;if(u&&u>=ds)rep.until=u;else{toast('اختر تاريخ انتهاء التكرار بعد يوم الحدث');return}ev.rep=rep}
+   (calMap()[ds]=calMap()[ds]||[]).push(ev)}
+  if(rm)askPerm();changed();toast('تمت الإضافة ✅')}}
+
+/* ---------- 7) week view ---------- */
+function renderWeek(){const w=$('fx19-wk');if(!w)return;if(wkS==null)wkS=wkStart(sel!=null?sel:todayN());const t=todayN(),R=reps(),mm=minMap();
+ const a=wkS,z=wkS+6,da=new Date(a*864e5),dz=new Date(z*864e5);
+ let h='<div class="fx19-wn"><button class="btn" data-w="1" aria-label="الأسبوع التالي">‹</button><div><b>'+da.getUTCDate()+(da.getUTCMonth()!==dz.getUTCMonth()?' '+GM[da.getUTCMonth()]:'')+' – '+dz.getUTCDate()+' '+GM[dz.getUTCMonth()]+' '+dz.getUTCFullYear()+'</b><small>'+hTxt(a)+' ← '+hTxt(z)+'</small></div><button class="btn" data-w="-1" aria-label="الأسبوع السابق">›</button></div><div style="margin-top:6px"><button class="btn" data-w="0">هذا الأسبوع</button></div>';
+ for(let n=a;n<=z;n++){const k=keyOfN(n),chips=[],hj=hijri(n);
+  occ(n).forEach(e=>chips.push('<span class="fx19-chip" style="--c:'+oc(e)+'">'+E_(e.t)+'</span>'));
+  classesOn(n).forEach(c=>chips.push('<span class="fx19-chip" style="--c:'+cc(c.v)+'">'+(c.i+1)+' · '+E_(c.v)+'</span>'));
+  examsOn(k).forEach(({x})=>chips.push('<span class="fx19-chip" style="--c:'+EXC+'">📝 '+E_(sName(x.s))+(x.tm?' · '+f12(tmMin(x.tm)):'')+'</span>'));
+  evOn(n,R).forEach(({e})=>chips.push('<span class="fx19-chip" style="--c:'+evColor(e)+'">'+(e.tm?f12(tmMin(e.tm))+' · ':'')+E_(e.t)+(e.rep?' 🔁':'')+'</span>'));
+  const m=mm[k];
+  h+='<div class="fx19-wd'+(n===t?' today':'')+(n===sel?' sel':'')+'" data-fxd="'+n+'" style="'+(heatOn()&&m?'background:rgba(110,231,183,'+heatLevel(m)+')':'')+'"><div class="fx19-wh"><b>'+WD[wdOf(n)]+' '+dom(n)+' '+GM[new Date(n*864e5).getUTCMonth()]+'</b><small>'+hj.d+' '+HM[hj.m-1]+(m?' · 📖 '+m+' د':'')+'</small></div>'+(chips.length?'<div class="fx19-wl">'+chips.join('')+'</div>':'')+'</div>'}
+ if(w.__h!==h){w.__h=h;w.innerHTML=h}}
+
+/* ---------- wiring ---------- */
+function applyMode(){const w=document.querySelector('.cal-wrap');if(!w)return;w.classList.toggle('fx19-wkmode',mode()==='w');
+ const b=$('fx19-bar');if(b){b.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x.dataset.m===mode()));const hb=b.querySelector('[data-heat]');if(hb)hb.classList.toggle('on',heatOn())}}
+function ensure(){const w=document.querySelector('.cal-wrap'),g=document.querySelector('.cal-g');if(!w||!g)return;
+ if(!$('fx19-top')){const t=document.createElement('div');t.id='fx19-top';const h=w.querySelector('.hello');h?h.after(t):w.prepend(t);renderTop();loadPrayer()}
+ const mc=g.closest('section');mc.classList.add('fx19-month');
+ if(!$('fx19-bar')){const b=document.createElement('section');b.id='fx19-bar';b.className='card cal-glass';b.innerHTML='<button type="button" data-m="m">📅 شهر</button><button type="button" data-m="w">🗓️ أسبوع</button><button type="button" data-heat="1" title="خريطة الدراسة">📖 الدراسة</button>';mc.before(b);
+  const k=document.createElement('section');k.id='fx19-wk';k.className='card cal-glass';mc.after(k);renderWeek()}
+ const h=$('cal-hd');if(h){let n=$('fx19-hd');if(!n){n=h.cloneNode(false);n.id='fx19-hd';h.after(n)}const tx=hTxt(todayN());if(n.textContent!==tx)n.textContent=tx}
+ if(!g.dataset.fx19){if(sel!=null){const all=g.querySelectorAll('.cal-d');if(!all.length||sel<numOfKey(all[0].dataset.d)||sel>numOfKey(all[all.length-1].dataset.d))sel=null}decorate(g);renderTop()}
+ if(sel!=null&&!document.querySelector('#cal-det .fx19-det'))renderDet();
+ applyMode()}
+const root=()=>$('view')||document.body;
+root().addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+ const d=t.closest('.cal-d');if(d&&d.dataset.d){sel=numOfKey(d.dataset.d);setTimeout(()=>{renderDet();document.querySelectorAll('.cal-d').forEach(b=>b.classList.toggle('sel',b.dataset.d===d.dataset.d))},0);return}
+ const m=t.closest('#fx19-bar [data-m]');if(m){lsw('fx19.mode',m.dataset.m);if(m.dataset.m==='w')wkS=wkStart(sel!=null?sel:todayN());renderWeek();applyMode();return}
+ if(t.closest('#fx19-bar [data-heat]')){lsw('fx19.heat',heatOn()?'0':'1');refresh();applyMode();return}
+ const wn=t.closest('[data-w]');if(wn){const v=+wn.dataset.w;wkS=v===0?wkStart(todayN()):wkS+7*v;renderWeek();return}
+ const wd=t.closest('[data-fxd]');if(wd){sel=+wd.dataset.fxd;renderWeek();renderDet();const b=$('cal-det');if(b&&b.scrollIntoView)b.scrollIntoView({behavior:'smooth',block:'nearest'});return}
+ const rm=t.closest('[data-x19rm]');if(rm){const a=rm.dataset.x19rm.split('|'),k=a[0],id=a[1],L=calMap()[k]||[],i=L.findIndex(x=>String(x.id)===id);if(i<0)return;
+  if(rm.dataset.series&&!confirm('هذا حدث متكرر. سيُحذف الحدث وكل تكراراته. متابعة؟'))return;L.splice(i,1);if(!L.length)delete calMap()[k];changed()}
+},true);
+root().addEventListener('change',e=>{const s=e.target.closest&&e.target.closest('[data-x19ex]');if(s){const x=(P().exams||[])[+s.dataset.x19ex];if(!x)return;if(s.value){x.rm=+s.value;askPerm()}else delete x.rm;changed()}});
+let q=0;try{new MutationObserver(()=>{if(q)return;q=setTimeout(()=>{q=0;try{ensure()}catch(e){console.warn(e)}},40)}).observe(root(),{childList:true,subtree:true})}catch(e){}
+Promise.all([getJson('hijri.json','fx19.hj'),getJson('events.json','fx19.ev')]).then(r=>{const h=r[0],v=r[1];if(h&&h.corrections){HC=h.corrections;for(const k in hm)delete hm[k]}if(v)EV=v;try{ensure()}catch(e){}refresh()});
+setInterval(()=>{if(document.hidden)return;try{loadPrayer();renderTop();const n=$('fx19-hd');if(n)n.textContent=hTxt(todayN())}catch(e){}tickRem()},30000);
+setTimeout(()=>{syncAndroid();tickRem()},3000);
+window.fx19={hijri:k=>hijri(numOfKey(k)),occ:k=>occ(numOfKey(k)),upcoming,refresh,state:()=>({sel,HC,EV})};
+ensure();
 })();
 </script>
 </body></html>

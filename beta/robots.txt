@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://bassim32.github.io/study-world/sitemap.xml
