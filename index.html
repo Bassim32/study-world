@@ -1719,36 +1719,71 @@ check();
 .card input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]):not([type=range]),.card select,.card textarea,#dlg-body input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]):not([type=range]),#dlg-body select,#dlg-body textarea{max-width:100%;box-sizing:border-box}
 </style>
 <script>
-/* ===== fx15: change the account e-mail. Firebase "verify and change e-mail": the link goes to the NEW address and the e-mail only changes after it is clicked.
-   Same uid => the student's data and recovery key stay. Uses the Identity Toolkit REST API with the project's own apiKey (no new host: *.googleapis.com is already in the CSP). ===== */
+/* ===== fx15: change the account e-mail from the "حسابي" dialog (#dlg-body with the password form #cn-pwf).
+   Firebase "verify and change e-mail": the link goes to the NEW address and the e-mail only changes after it is clicked; same uid => data and recovery key stay.
+   Identity Toolkit REST API with the project's own apiKey (*.googleapis.com is already in the CSP). The password is checked first (signInWithPassword), then the link is sent. ===== */
 (function(){
 if(window.__fx15)return;window.__fx15=1;
-let U=null,sub=0;
-function hook(){if(sub)return;try{if(window.Net&&Net.configured&&Net.configured()){Net.init();Net.onAuth(u=>{U=u});sub=1}}catch(e){}}
-const MSG={INVALID_PASSWORD:'كلمة المرور غير صحيحة.',INVALID_LOGIN_CREDENTIALS:'كلمة المرور غير صحيحة.',EMAIL_EXISTS:'هذا الإيميل مستخدم في حساب آخر. استعمل إيميلاً غيره.',INVALID_NEW_EMAIL:'صيغة الإيميل الجديد غير صحيحة.',INVALID_EMAIL:'صيغة الإيميل الجديد غير صحيحة.',TOO_MANY_ATTEMPTS_TRY_LATER:'محاولات كثيرة. انتظر قليلاً ثم أعد المحاولة.',OPERATION_NOT_ALLOWED:'هذه الخدمة غير مفعّلة في إعدادات الخادم.',USER_DISABLED:'هذا الحساب معطّل.'};
+const MSG={INVALID_PASSWORD:'كلمة السر غير صحيحة',INVALID_LOGIN_CREDENTIALS:'كلمة السر غير صحيحة',EMAIL_EXISTS:'هذا الإيميل مستخدم في حساب آخر. استعمل إيميلاً غيره.',INVALID_NEW_EMAIL:'الإيميل الجديد غير صالح.',INVALID_EMAIL:'الإيميل الجديد غير صالح.',TOO_MANY_ATTEMPTS_TRY_LATER:'محاولات كثيرة. انتظر قليلاً ثم أعد المحاولة.',OPERATION_NOT_ALLOWED:'هذه الخدمة غير مفعّلة في إعدادات الخادم.',USER_DISABLED:'هذا الحساب معطّل.'};
 async function idt(m,b){const k=Net.getConfig().apiKey;const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+m+'?key='+encodeURIComponent(k),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok){const c=String((j.error&&j.error.message)||'ERROR').split(' ')[0];const e=new Error(c);e.code=c;throw e}return j}
-const esc2=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function open(){hook();
- if(!U){openModal('<h2>✉️ الإيميل</h2><p>سجّل الدخول بحسابك أولاً ثم أعد المحاولة.</p><button class="btn" data-close>إغلاق</button>');return}
- const cur=U.email||'',has=!!cur;
- const d=openModal('<h2>✉️ '+(has?'تغيير الإيميل':'إضافة إيميل')+'</h2>'+(has?'<p class="muted" style="margin:0 0 8px">الإيميل الحالي: <b dir="ltr">'+esc2(cur)+'</b></p>':'')+'<p class="muted" style="margin:0 0 10px">سنرسل رابط تأكيد إلى الإيميل الجديد. لا يتغير الإيميل إلا بعد الضغط على الرابط. بياناتك ومفتاح الاسترجاع تبقى كما هي.</p><form id="em-f" novalidate style="display:grid;gap:10px"><label>الإيميل الجديد<input type="email" id="em-n" dir="ltr" autocomplete="email" inputmode="email" style="width:100%;margin-top:4px"></label>'+(has?'<label>كلمة المرور الحالية (للتأكد أنك أنت)<input type="password" id="em-p" dir="ltr" autocomplete="current-password" style="width:100%;margin-top:4px"></label>':'')+'<button class="btn primary" id="em-go" type="submit" style="width:100%">أرسل رابط التأكيد</button><p id="em-m" class="muted" role="status" style="margin:0"></p></form><button class="btn" data-close style="width:100%;margin-top:8px">إغلاق</button>');
- const q=id=>d.querySelector('#'+id),m=q('em-m');
- d.querySelector('#em-f').onsubmit=async ev=>{ev.preventDefault();const n=q('em-n').value.trim().toLowerCase(),p=q('em-p')?q('em-p').value:'';
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(n)){m.textContent='اكتب إيميلاً صحيحاً.';return}
-  if(!has){m.textContent='لا يوجد إيميل مرتبط بهذا الحساب. أنشئ حساباً بإيميل من شاشة الدخول.';return}
-  if(n===cur.toLowerCase()){m.textContent='هذا هو إيميلك الحالي.';return}
-  if(!p){m.textContent='اكتب كلمة المرور الحالية.';return}
-  const b=q('em-go');b.disabled=true;m.textContent='…جارٍ الإرسال';
+const x=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function curEmail(d){const b=d.querySelector('.muted b[dir=ltr]');return b?b.textContent.trim():''}
+function build(d,pw){
+ const cur=curEmail(d),has=/@/.test(cur),f=document.createElement('form');f.id='fx-emf';f.noValidate=true;
+ f.style.cssText='display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px';
+ f.innerHTML='<b>✉️ '+(has?'تغيير الإيميل':'إضافة إيميل')+'</b><label class="f" for="em-n">الإيميل الجديد</label><input id="em-n" type="email" dir="ltr" autocomplete="email" inputmode="email"><label class="f" for="em-p">كلمة السر الحالية (إلزامي للتأكيد)</label><input id="em-p" type="password" autocomplete="current-password"><div class="row"><button class="btn primary" id="em-go" type="submit">'+(has?'تغيير الإيميل':'إضافة إيميل')+'</button></div><p id="em-m" role="alert" style="min-height:1.3em"></p>';
+ pw.before(f);
+ const q=id=>f.querySelector('#'+id),m=q('em-m');
+ f.onsubmit=async ev=>{ev.preventDefault();const n=q('em-n').value.trim().toLowerCase(),p=q('em-p').value;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(n)){m.textContent='الإيميل الجديد غير صالح.';return}
+  if(!has){m.textContent='هذا الحساب بلا إيميل. أنشئ حساباً بإيميل من شاشة الدخول.';return}
+  if(n===cur.toLowerCase()){m.textContent='هذا هو إيميلك الحالي نفسه.';return}
+  if(!p){m.textContent='اكتب كلمة السر الحالية.';return}
+  const b=q('em-go');b.disabled=true;m.textContent='…جارٍ التحقق';
   try{const a=await idt('signInWithPassword',{email:cur,password:p,returnSecureToken:true});
    await idt('sendOobCode',{requestType:'VERIFY_AND_CHANGE_EMAIL',idToken:a.idToken,newEmail:n});
-   d.innerHTML='<h2>📬 تحقّق من بريدك</h2><p>أرسلنا رابط تأكيد إلى <b dir="ltr">'+esc2(n)+'</b>. افتح بريدك واضغط الرابط، وعندها يتغير الإيميل. لن يتغير قبل ذلك.</p><p class="muted">بعد التأكيد سجّل الدخول بالإيميل الجديد وكلمة المرور نفسها. بياناتك ومفتاح الاسترجاع تبقى كما هي. إن لم تجد الرسالة فتفقّد البريد غير المرغوب.</p><button class="btn primary" data-close style="width:100%">تم</button>'
-  }catch(e){m.textContent=MSG[e.code]||'تعذّر الإرسال ('+(e.code||'شبكة')+'). تحقق من الاتصال وأعد المحاولة.';b.disabled=false}}
-}
-/* a button inside the account dialog */
-function inject(){const b=document.getElementById('dlg-body');if(!b||b.querySelector('#fx-em-btn'))return;const h=b.querySelector('h2');if(!h||h.textContent.trim()!=='الحساب'||/سجّل الدخول أولًا/.test(b.textContent))return;hook();
- const x=document.createElement('button');x.type='button';x.id='fx-em-btn';x.className='btn';x.style.cssText='width:100%;margin-top:12px';x.textContent=(U&&U.email===''?'✉️ إضافة إيميل':'✉️ تغيير الإيميل');x.onclick=open;b.appendChild(x)}
+   q('em-p').value='';m.innerHTML='✅ أرسلنا رابط تأكيد إلى <b dir="ltr">'+x(n)+'</b>. افتحه ليتغير الإيميل. لن يتغير قبل ذلك، وبعده سجّل الدخول بالإيميل الجديد. بياناتك ومفتاح الاسترجاع تبقى كما هي.'
+  }catch(e){m.textContent=MSG[e.code]||'تعذّر الإرسال ('+(e.code||'شبكة')+'). تحقق من الاتصال وأعد المحاولة.'}
+  b.disabled=false}}
+function inject(){const d=document.getElementById('dlg-body'),pw=d&&d.querySelector('#cn-pwf');if(!pw||d.querySelector('#fx-emf'))return;build(d,pw);
+ d.querySelectorAll('small.muted').forEach(s=>{if(/لتغيير البريد نفسه/.test(s.textContent))s.remove()})}
 try{new MutationObserver(inject).observe(document.body,{childList:true,subtree:true})}catch(e){}
-window.fxEmail={open,_set:u=>{U=u}};
+})();
+</script>
+<style>
+/* fx16: every field fills its container (no more fields sticking out of dialogs on phones) */
+input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]):not([type=range]):not([type=button]):not([type=submit]):not([type=reset]):not([type=image]),select,textarea{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+/* calendar weather card: city name + two small icons; the search field opens under the name */
+#cal-wx .cal-ic{min-height:36px;min-width:36px;width:36px;height:36px;padding:0;border-radius:50%;font-size:1rem;line-height:1}
+#cal-wx #cal-loc{min-width:0;overflow-wrap:anywhere}
+#cal-wx #cal-sf{display:block;position:relative;margin:0;max-height:0;opacity:0;overflow:hidden;visibility:hidden;transition:max-height .28s ease,opacity .2s ease,margin .28s ease,visibility 0s linear .28s}
+#cal-wx.sf-open #cal-sf{max-height:64px;opacity:1;margin-top:8px;visibility:visible;transition:max-height .28s ease,opacity .2s ease,margin .28s ease}
+#cal-wx #cal-q{width:100%;min-height:42px;padding-inline-end:48px}
+#cal-wx #cal-sf button{position:absolute;inset-block:3px;inset-inline-end:3px;min-height:0;width:38px;padding:0;border-radius:10px;font-size:1rem}
+@media(prefers-reduced-motion:reduce){#cal-wx #cal-sf,#cal-wx.sf-open #cal-sf{transition:none}}
+</style>
+<script>
+/* ===== fx17: calendar weather card: 📍 (GPS) and 🔍 are small icons beside the city name; 🔍 opens the search field (focused), Enter or the icon inside it searches, it closes after a city is chosen ===== */
+(function(){
+if(window.__fx17)return;window.__fx17=1;
+function setOpen(c,on){c.classList.toggle('sf-open',on);const b=c.querySelector('#cal-sb');if(b){b.textContent=on?'✕':'🔍';b.setAttribute('aria-expanded',on?'true':'false');b.setAttribute('aria-label',on?'إغلاق البحث':'بحث عن مدينة')}
+ const q=c.querySelector('#cal-q');if(on&&q)setTimeout(()=>q.focus(),60);if(!on&&q)q.blur()}
+function enhance(){const c=document.getElementById('cal-wx');if(!c)return;
+ const g=c.querySelector('#cal-gps'),loc=c.querySelector('#cal-loc'),f=c.querySelector('#cal-sf');if(!g||!f)return;
+ if(g.textContent!=='📍'){g.textContent='📍';g.setAttribute('aria-label','موقعي (GPS)');g.title='موقعي (GPS)'}g.classList.add('cal-ic');
+ if(loc&&/^📍\s*/.test(loc.textContent))loc.textContent=loc.textContent.replace(/^📍\s*/,'');
+ const sb0=f.querySelector('button');if(sb0&&sb0.textContent!=='🔍'){sb0.textContent='🔍';sb0.setAttribute('aria-label','بحث');sb0.title='بحث'}
+ const q=f.querySelector('#cal-q');if(q)q.placeholder='اكتب اسم مدينتك أو محافظتك';
+ if(c.__fx17)return;c.__fx17=1;
+ const sb=document.createElement('button');sb.type='button';sb.id='cal-sb';sb.className='btn cal-ic';sb.textContent='🔍';sb.setAttribute('aria-label','بحث عن مدينة');sb.setAttribute('aria-expanded','false');g.after(sb);
+ sb.onclick=()=>setOpen(c,!c.classList.contains('sf-open'));
+ g.addEventListener('click',()=>setOpen(c,false));
+ c.addEventListener('click',e=>{if(e.target.closest('#cal-res button'))setTimeout(()=>setOpen(c,false),150)});
+ c.addEventListener('keydown',e=>{if(e.key==='Escape'&&c.classList.contains('sf-open')){setOpen(c,false);sb.focus()}});
+ f.addEventListener('submit',()=>{const q=f.querySelector('#cal-q');if(q&&!q.value.trim())return});
+}
+try{new MutationObserver(enhance).observe(document.getElementById('view')||document.body,{childList:true,subtree:true})}catch(e){}
+enhance();
 })();
 </script>
 <script>
