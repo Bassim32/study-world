@@ -456,6 +456,134 @@ let cid='';try{cid=localStorage.getItem('sat.cid')||''}catch(e){}
 const r=await fetch(window.SA_PROXY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({system:String(p.system||'').slice(0,6000),messages,cid,fast:!!p.fast,max:p.max||2200})});
 const j=await r.json().catch(()=>({}));if(!r.ok||j.error)return{error:(j.error&&(j.error.message||j.error))||('HTTP '+r.status)};return{text:String(j.text||'')}}catch(e){return{error:String(e.message||e)}}}}}</script>
 <script>
+/* v1.62.0 (Windows app only) © Um Al-bnaeen Basim: webkitSpeechRecognition fails inside Electron ("network"), so the live "المعلم الصغير" / تسميع in assistant.js (which reads window.webkitSpeechRecognition once at load, so this must run before it) never heard anything and retried silently forever.
+   Drop-in replacement with the same surface (start/stop/abort, onresult/onerror/onend, continuous): it listens to the microphone, detects speech by loudness, records each sentence with MediaRecorder and sends it to the AI Worker (Gemini transcribes; no key in the app). Shows a visible "mic is recording" badge and clear Arabic messages. */
+(function(){
+if(!(window.desktop&&window.desktop.checkUpdate))return;
+if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder&&(window.AudioContext||window.webkitAudioContext)))return;
+const TMO=20000;
+let badge=null;
+function showBadge(on,speaking){
+ if(!on){if(badge){badge.remove();badge=null}return}
+ if(!badge){badge=document.createElement('div');badge.setAttribute('role','status');badge.setAttribute('aria-live','polite');
+  badge.style.cssText='position:fixed;inset-inline-start:14px;bottom:86px;z-index:99999;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(20,20,20,.88);color:#fff;font:600 .9rem/1.4 system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35);pointer-events:none;direction:rtl';
+  document.body.appendChild(badge)}
+ badge.innerHTML='<i style="width:12px;height:12px;border-radius:50%;background:'+(speaking?'#ef4444':'#9ca3af')+';'+(speaking?'box-shadow:0 0 0 4px rgba(239,68,68,.35)':'')+'"></i><span>'+(speaking?'🔴 المايك يسجّل صوتك':'🎙️ المايك يستمع… تكلّم')+'</span>'}
+const say=m=>{try{toast(m)}catch(e){}};
+let lastMsg=0;const sayOnce=m=>{const n=Date.now();if(n-lastMsg>8000){lastMsg=n;say(m)}};
+async function transcribe(blob,mime){
+ if(navigator.onLine===false){sayOnce('لا يوجد اتصال بالإنترنت، فلا أستطيع تحويل صوتك إلى نص.');return ''}
+ const data=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(String(f.result).split(',')[1]||'');f.onerror=()=>no(f.error);f.readAsDataURL(blob)});
+ let cid='';try{cid=localStorage.getItem('sat.cid')||''}catch(e){}
+ const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),TMO);
+ try{const r=await fetch(window.SA_PROXY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({cid,audio:{mime,data}}),signal:ac.signal});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===429){sayOnce('طلبات كثيرة على الخادم الآن، انتظر دقيقة ثم تكلّم.');return ''}
+  if(!r.ok||j.error){sayOnce('تعذّر تحويل الصوت إلى نص الآن. حاول مرة ثانية.');return ''}
+  return String(j.text||'').trim()}
+ catch(e){sayOnce(ac.signal.aborted?'تأخّر تحويل الصوت أكثر من 20 ثانية. حاول مرة ثانية.':'تعذّر الوصول إلى الخادم لتحويل الصوت. تأكد من الإنترنت.');return ''}
+ finally{clearTimeout(tm)}}
+class WinSpeechRecognition{
+ constructor(){this.lang='ar';this.continuous=true;this.interimResults=false;this.maxAlternatives=1;this.onstart=this.onresult=this.onerror=this.onend=null;this._on=false}
+ start(){if(this._on){const e=new Error('recognition has already started');e.name='InvalidStateError';throw e}this._on=true;this._run()}
+ stop(){this._finish(false)}
+ abort(){this._finish(true)}
+ _emit(n,ev){try{if(typeof this[n]==='function')this[n](ev)}catch(e){console.warn(e)}}
+ _deliver(text){text=String(text||'').trim();if(text.length<2)return;const alt={transcript:text,confidence:.9};const res=[alt];res.isFinal=true;const list=[res];this._emit('onresult',{resultIndex:0,results:list})}
+ async _run(){
+  let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
+  catch(e){if(!this._on)return;this._on=false;
+   const nf=e&&(e.name==='NotFoundError'||e.name==='OverconstrainedError'),busy=e&&(e.name==='NotReadableError'||e.name==='AbortError');
+   /* assistant.js stops the whole session on "not-allowed" (any other error makes it retry forever), so report it with that code and explain the real reason in a message shown right after */
+   this._emit('onerror',{error:'not-allowed',message:String(e&&e.message||'')});
+   setTimeout(()=>say(nf?'لم أجد ميكروفوناً متصلاً بجهازك. وصّل ميكروفوناً ثم أعد المحاولة.':busy?'لا أستطيع فتح الميكروفون، ربما يستعمله برنامج آخر. أغلقه وحاول مرة ثانية.':'المايكروفون مرفوض. اسمح للتطبيق باستخدامه من إعدادات ويندوز ← الخصوصية ← الميكروفون.'),120);
+   this._emit('onend');return}
+  if(!this._on){stream.getTracks().forEach(t=>t.stop());return}
+  const AC=window.AudioContext||window.webkitAudioContext;let ctx;
+  try{ctx=new AC();if(ctx.state==='suspended')await ctx.resume()}catch(e){}
+  this._stream=stream;this._ctx=ctx;
+  const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||'';
+  const an=ctx.createAnalyser();an.fftSize=1024;ctx.createMediaStreamSource(stream).connect(an);const buf=new Float32Array(an.fftSize);
+  let floor=0,calib=0,speaking=false,lastVoice=0,segStart=0,speechStart=0,voiced=0,mr=null,chunks=[],mime='audio/webm';
+  /* a short rolling recording is always running (renewed every 1.5 s while nobody speaks), so the first syllables said before the loudness check fires are kept */
+  const roll=()=>{try{chunks=[];const mine=chunks;mr=new MediaRecorder(stream,mt?{mimeType:mt}:undefined);mime=(mr.mimeType||mt||'audio/webm').split(';')[0];mr.ondataavailable=e=>{if(e.data&&e.data.size)mine.push(e.data)};mr.start();segStart=Date.now()}catch(e){mr=null}};
+  const drop=()=>{const m=mr;mr=null;if(m&&m.state!=='inactive'){m.onstop=null;try{m.stop()}catch(e){}}};
+  /* keep: 0 = throw the sentence away, 1 = transcribe and deliver while listening, 2 = deliver even though stop() was called */
+  const endSeg=(keep)=>{const m=mr,cs=chunks,vo=voiced,mm=mime;mr=null;speaking=false;voiced=0;if(this._on)showBadge(true,false);if(!m||m.state==='inactive')return;
+   m.onstop=async()=>{if(!keep||vo<350)return;const blob=new Blob(cs,{type:mm});if(blob.size<1500)return;
+    const t=await transcribe(blob,mm);if(t&&(this._on||keep===2))this._deliver(t)};
+   try{m.stop()}catch(e){}};
+  this._tick=setInterval(()=>{
+   an.getFloatTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++)s+=buf[i]*buf[i];const rms=Math.sqrt(s/buf.length),now=Date.now();
+   if(calib<8){floor=Math.max(floor,rms);calib++;return}
+   const thr=Math.max(0.02,Math.min(floor,0.01)*3);
+   if(!mr&&this._on)roll();
+   if(rms>thr){lastVoice=now;if(!speaking){speaking=true;speechStart=now;voiced=60;showBadge(true,true)}else voiced+=60}
+   else if(!speaking&&mr&&now-segStart>1500){drop();roll()}
+   if(speaking&&(now-lastVoice>1000||now-speechStart>25000))endSeg(1)},60);
+  this._flush=abort=>{if(!abort&&speaking&&voiced>=350)endSeg(2);else{drop();speaking=false}};
+  showBadge(true,false);
+  this._emit('onstart');
+ }
+ _finish(abort){
+  const was=this._on;this._on=false;
+  try{if(this._tick){clearInterval(this._tick);this._tick=0}}catch(e){}
+  try{if(this._flush){this._flush(!!abort);this._flush=null}}catch(e){}
+  const st=this._stream,cx=this._ctx;this._stream=this._ctx=null;
+  setTimeout(()=>{try{if(st)st.getTracks().forEach(t=>t.stop())}catch(e){}try{if(cx)cx.close()}catch(e){}},abort?0:50);
+  showBadge(false);
+  if(was)setTimeout(()=>this._emit('onend'),0)}
+}
+window.SpeechRecognition=window.webkitSpeechRecognition=WinSpeechRecognition;
+window.__winSR=true;
+})();
+</script>
+<script>
+/* v1.62.0 © Um Al-bnaeen Basim: Arabic voice for replies when the device has no Arabic voice (the Windows app usually has none, so assistant.js and TeachBack stayed silent). The page's speechSynthesis.speak()/cancel() are wrapped: with an Arabic system voice nothing changes; without one, the text goes to the Worker ({tts:text} -> WAV, Gemini TTS; no key in the app) and plays through Web Audio, firing the utterance's onstart/onend/onerror so callers keep working. Skipped inside the Android app (native AndroidTTS). */
+(function(){
+const ss=window.speechSynthesis;if(!ss||window.__srvTTS||window.AndroidTTS)return;
+const win=!!(window.desktop&&window.desktop.checkUpdate);
+const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+const origSpeak=ss.speak.bind(ss),origCancel=ss.cancel.bind(ss);
+let loaded=false;try{ss.addEventListener('voiceschanged',()=>{loaded=true})}catch(e){}
+const hasAr=()=>{try{const v=ss.getVoices();if(v.length)loaded=true;return v.some(x=>/^ar/i.test(x.lang))}catch(e){return false}};
+/* Windows: no list yet counts as "no Arabic voice" (an empty list is how it looks there); elsewhere wait for the list before deciding */
+const needSrv=u=>/^ar/i.test(String(u.lang||'ar'))&&!hasAr()&&(win||loaded);
+let ctx=null,cur=null,gen=0,warned=0;
+const ac=()=>{if(!ctx)ctx=new AC();return ctx};
+function chunks(t){t=String(t).replace(/[*_`#]/g,'').replace(/\s+/g,' ').trim();const out=[];let rest=t;while(rest&&out.length<4){if(rest.length<=220){out.push(rest);rest='';break}let i=Math.max(rest.lastIndexOf('؟',220),rest.lastIndexOf('.',220),rest.lastIndexOf('،',220),rest.lastIndexOf('!',220),rest.lastIndexOf(' ',220));if(i<60)i=220;out.push(rest.slice(0,i+1).trim());rest=rest.slice(i+1).trim()}return out.filter(Boolean)}
+async function fetchWav(text){
+ let cid='';try{cid=localStorage.getItem('sat.cid')||''}catch(e){}
+ const a=new AbortController(),tm=setTimeout(()=>a.abort(),20000);
+ try{const r=await fetch(window.SA_PROXY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({cid,tts:text}),signal:a.signal});
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.audio)throw new Error(j.error||('http '+r.status));
+  const bin=atob(j.audio),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  return await ac().decodeAudioData(u8.buffer)}
+ finally{clearTimeout(tm)}}
+function stopCur(){if(cur){try{cur.onended=null;cur.stop()}catch(e){}cur=null}}
+function warn(m){const n=Date.now();if(n-warned>15000){warned=n;try{toast(m)}catch(e){}}}
+const call=(u,n,ev)=>{try{if(typeof u[n]==='function')u[n](ev||{})}catch(e){console.warn(e)}};
+async function play(u){
+ const my=++gen;stopCur();
+ const parts=chunks(u.text);if(!parts.length){call(u,'onend');return}
+ let p=fetchWav(parts[0]),started=false,ok=true;
+ for(let i=0;i<parts.length;i++){
+  let buf;try{buf=await p}catch(e){ok=false;if(my===gen){warn(navigator.onLine===false?'لا يوجد اتصال بالإنترنت لقراءة الرد بالصوت.':'تعذّر تشغيل الصوت العربي الآن (الخادم لا يردّ). الرد مكتوب أمامك.');call(u,'onerror',{error:'network'})}break}
+  if(my!==gen)return;
+  if(i+1<parts.length)p=fetchWav(parts[i+1]);
+  try{const c=ac();if(c.state==='suspended')await c.resume();const s=c.createBufferSource();s.buffer=buf;s.connect(c.destination);
+   await new Promise(res=>{cur=s;s.onended=res;if(!started){started=true;call(u,'onstart')}s.start()})}
+  catch(e){ok=false;call(u,'onerror',{error:'audio'});break}
+  if(my!==gen)return}
+ if(my===gen){cur=null;if(ok)call(u,'onend')}}
+ss.speak=function(u){if(u&&u.text!=null&&needSrv(u)){play(u);return}return origSpeak(u)};
+ss.cancel=function(){gen++;stopCur();return origCancel()};
+window.__srvTTS={needed:()=>needSrv({lang:'ar'}),has:hasAr};
+try{ss.getVoices()}catch(e){}
+})();
+</script>
+<script>
 /* Android app: native HTTP bridge so the library can fetch school books like the Windows app does (no CORS limits) */
 (function(){
 if(!window.AndroidNet||!window.desktop)return;
@@ -1853,7 +1981,7 @@ enhance();
 #wx2 .wx-hl{font-size:.95rem;opacity:.92;margin-top:4px}
 #wx2 .wx-card{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:10px 12px;min-width:0}
 #wx2 .wx-ch{font-size:.82rem;opacity:.9;margin:0 2px 8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-#wx2 .wx-hrs{display:flex;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+#wx2 .wx-hrs{display:flex;gap:4px;padding-inline-end:14px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
 #wx2 .wx-hrs::-webkit-scrollbar{display:none}
 #wx2 .wx-h{flex:0 0 56px;display:grid;justify-items:center;gap:3px;font-size:.85rem;padding:4px 0}
 #wx2 .wx-h .i{font-size:1.4rem;line-height:1.2}
@@ -1911,16 +2039,38 @@ async function load(L){const key=L.lat+','+L.lon,c=C[key];if(c&&Date.now()-c.t<6
  const r=await fetch(u);if(!r.ok)throw new Error('http');const d=await r.json();d.__aq=await Promise.race([aq,new Promise(z=>setTimeout(()=>z(null),3500))]);C[key]={t:Date.now(),d};return d}
 const loc=()=>{try{return(typeof lsg==='function'?lsg('sat_loc',null):null)||{name:'بغداد',lat:33.3128,lon:44.3615}}catch(e){return{name:'بغداد',lat:33.3128,lon:44.3615}}};
 function bg(card){let b=card.querySelector('#wx-bg');if(!b){b=document.createElement('div');b.id='wx-bg';b.setAttribute('aria-hidden','true');b.innerHTML='<i class="wx-ph"></i><i class="wx-r1"></i><i class="wx-r2"></i><i class="wx-s1"></i>';card.prepend(b)}return b}
+/* header scene (#cal-bg): app.js draws it from the clock only, so it showed sun/sunset at 2 a.m. in the rain. Redrawn here from the real sky: kind (clear/partly/cloud/rain/storm/fog/snow) + is_day from Open-Meteo; dusk/dawn only within ~40 min of the real sunset/sunrise */
+function phaseOf(c,day,cu,dl){let ph=day?'day':'night';try{const t=Date.parse(cu.time),ss=Date.parse(dl.sunset[0]),sr=Date.parse(dl.sunrise[0]);if(Math.abs(t-ss)<=40*60000)ph='dusk';else if(Math.abs(t-sr)<=30*60000)ph='dawn'}catch(e){}return ph}
+function sceneSvg(c,day,ph){
+ const k=kindOf(c,day).replace(/-(day|night)$/,'');const wet=k==='rain'||k==='storm',grey=wet||k==='cloud'||k==='fog'||k==='snow';
+ const SKY={day:['#4f86c6','#bcd9f2'],night:['#0b1430','#2a3f6b'],dusk:['#3b3f7a','#f2a65a'],dawn:['#4a5a8c','#f6b98a']};
+ let [a,b]=SKY[ph];if(grey){a=ph==='night'?'#10172a':ph==='day'?'#6d7f93':'#4c5568';b=ph==='night'?'#2b3447':ph==='day'?'#b7c3cf':'#8b8c99'}
+ if(wet){a=ph==='night'?'#0c111e':'#4d5a69';b=ph==='night'?'#232b3b':'#8794a2'}
+ let s='<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><rect width="800" height="300" fill="url(#g)"/>';
+ const clear=k==='clear'||k==='partly';
+ if(ph==='night'){if(k==='clear'||k==='partly'){for(let i=0;i<34;i++)s+='<circle cx="'+((i*127+31)%790)+'" cy="'+((i*53+17)%150)+'" r="'+(i%4?1:1.6)+'" fill="#fff" opacity="'+(.45+(i%5)*.1)+'"/>'}
+  if(clear)s+='<circle cx="620" cy="70" r="26" fill="#f4efd6"/><circle cx="632" cy="63" r="23" fill="#0b1430" opacity=".28"/>'}
+ else if(clear)s+='<circle cx="'+(ph==='day'?620:ph==='dusk'?640:160)+'" cy="'+(ph==='day'?70:200)+'" r="'+(ph==='day'?28:34)+'" fill="'+(ph==='day'?'#ffd966':'#ffb347')+'" opacity=".95"/>';
+ const cn=k==='clear'?0:k==='partly'?3:7,cf=ph==='night'?'#8c97ab':grey?'#dfe5ec':'#fff';
+ for(let i=0;i<cn;i++)s+='<ellipse cx="'+(60+i*115)+'" cy="'+(70+(i*37)%60)+'" rx="'+(wet?95:70)+'" ry="'+(wet?26:20)+'" fill="'+(wet&&ph==='night'?'#3b4558':cf)+'" opacity="'+(wet?.9:.75)+'"/>';
+ if(k==='fog')s+='<rect y="90" width="800" height="120" fill="#cfd6de" opacity=".35"/>';
+ const hill=ph==='night'?['#0d1a22','#122633']:grey?['#3f5a4b','#53705e']:['#3d7a4f','#4f9462'];
+ s+='<path d="M0 300V190Q120 150 260 188T540 176T800 186V300z" fill="'+hill[1]+'"/><path d="M0 300V225Q160 190 320 222T640 214T800 224V300z" fill="'+hill[0]+'"/>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice">'+s+'</svg>'}
+let sceneImg='';
+function applyScene(){const b=document.getElementById('cal-bg');if(!b||!sceneImg)return;const want='linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.5)),url("'+sceneImg+'")';if(b.__wxs===want&&b.style.backgroundImage&&b.style.backgroundImage.indexOf('wxscene')>=0)return;b.__wxs=want;b.style.setProperty('background-image',want,'important');
+ if(!b.__wxo){b.__wxo=1;try{new MutationObserver(()=>{if(b.style.backgroundImage.indexOf('wxscene')<0)applyScene()}).observe(b,{attributes:true,attributeFilter:['style']})}catch(e){}}}
 function draw(card,d){
  const cu=d.current,day=!!cu.is_day,code=cu.weather_code,dl=d.daily,H=d.hourly;
+const ph0=phaseOf(code,day,cu,dl);sceneImg='data:image/svg+xml;utf8,'+encodeURIComponent(sceneSvg(code,day,ph0)).replace(/%3Cdefs/,'%3C!--wxscene--%3E%3Cdefs');applyScene();
  const B=bg(card);B.className='k-'+kindOf(code,day);B.querySelector('.wx-ph').style.backgroundImage='url(img/wx/'+phOf(code,day,cu,dl)+'.webp)';
  const ci=Math.max(0,H.time.findIndex(t=>t.slice(0,13)===String(cu.time).slice(0,13)));
  let hrs='';for(let i=ci;i<Math.min(ci+12,H.time.length);i++){const hh=+H.time[i].slice(11,13),pp=H.precipitation_probability[i];
-  hrs+='<div class="wx-h"><span>'+(i===ci?'الآن':f12(hh))+'</span><span class="i">'+icon(H.weather_code[i],!!H.is_day[i])+'</span><b>'+Math.round(H.temperature_2m[i])+'°</b><small>'+(pp>=20?pp+'%':'')+'</small></div>'}
+  hrs+='<div class="wx-h"><span>'+(i===ci?'الآن':f12(hh))+'</span><span class="i">'+(i===ci?icon(code,day):icon(H.weather_code[i],!!H.is_day[i]))+'</span><b>'+Math.round(H.temperature_2m[i])+'°</b><small>'+(pp>=20?pp+'%':'')+'</small></div>'}
  const mn=Math.min(...dl.temperature_2m_min),mx=Math.max(...dl.temperature_2m_max),span=Math.max(1,mx-mn);
  let days='';dl.time.forEach((t,i)=>{const lo=dl.temperature_2m_min[i],hi=dl.temperature_2m_max[i],p=dl.precipitation_probability_max[i],dt=new Date(t+'T12:00:00');
   const a=(lo-mn)/span*100,w=Math.max(6,(hi-lo)/span*100);
-  days+='<div class="wx-dy"><span class="n">'+(i===0?'اليوم':AR[dt.getDay()])+'</span><span>'+icon(dl.weather_code[i],true)+'</span><span class="p">'+(p>=10?'💧'+p+'%':'')+'</span><span class="lo">'+Math.round(lo)+'°</span><span class="wx-bar"><i style="inset-inline-start:'+a.toFixed(1)+'%;width:'+w.toFixed(1)+'%;background:linear-gradient(90deg,'+col(lo)+','+col(hi)+')"></i></span><span class="hi">'+Math.round(hi)+'°</span></div>'});
+  days+='<div class="wx-dy"><span class="n">'+(i===0?'اليوم':AR[dt.getDay()])+'</span><span>'+icon(dl.weather_code[i],i===0?day:true)+'</span><span class="p">'+(p>=10?'💧'+p+'%':'')+'</span><span class="lo">'+Math.round(lo)+'°</span><span class="wx-bar"><i style="inset-inline-start:'+a.toFixed(1)+'%;width:'+w.toFixed(1)+'%;background:linear-gradient(90deg,'+col(lo)+','+col(hi)+')"></i></span><span class="hi">'+Math.round(hi)+'°</span></div>'});
  let w=card.querySelector('#wx2');if(!w){w=document.createElement('div');w.id='wx2';(card.querySelector('#cal-res')||card.lastElementChild).after(w)}
  w.innerHTML='<div class="wx-hero"><div class="wx-t">'+Math.round(cu.temperature_2m)+'°</div><div class="wx-d">'+(DESC[code]||'')+'</div><div class="wx-hl">أعلى '+Math.round(dl.temperature_2m_max[0])+'° · أدنى '+Math.round(dl.temperature_2m_min[0])+'°</div>'+infoLine(cu,d.__aq)+'</div>'
   +'<div class="wx-card"><div class="wx-ch"><span>🕒 كل ساعة</span><span>'+(dl.sunset&&dl.sunset[0]?'🌇 الغروب '+fSun(dl.sunset[0]):'')+'</span></div><div class="wx-hrs" tabindex="0" aria-label="توقعات الساعات">'+hrs+'</div></div>'
@@ -2751,7 +2901,7 @@ const MAXQ=8,GOODQ=5;
 
 /* the "younger student" the learner teaches */
 const PER=[
- {id:'sara',e:'👧',n:'سارة الفضولية',d:'تسأل «ليش؟» و«شلون؟» عن كل شي',p:'أنت «سارة»، طالبة صغيرة في الصف الرابع الابتدائي، فضولية جداً وتحب أن تسأل «ليش؟» و«شلون؟» عن كل شي. نبرتك لطيفة ومتحمسة.'},
+ {id:'sara',e:'👧',n:'أم البنين محور الكون 💫',d:'تسأل «ليش؟» و«شلون؟» عن كل شي',p:'أنت «أم البنين محور الكون»، وهذا اسمك الوحيد: عرّفي نفسك به إذا سُئلتِ عن اسمك. أنتِ طالبة صغيرة في الصف الرابع الابتدائي، فضولية جداً وتحب أن تسأل «ليش؟» و«شلون؟» عن كل شي. نبرتك لطيفة ومتحمسة.'},
  {id:'haider',e:'🤨',n:'حيدر المشاكس',d:'ما يقتنع بسهولة ويطلب مثالاً ودليلاً',p:'أنت «حيدر»، طالب ذكي ومشاكس لا يقتنع بسهولة، تطلب مثالاً أو دليلاً أو تجربة («بس شنو الدليل؟»، «جرّب مثال»). نبرتك مرحة لكن محترمة.'},
  {id:'noor',e:'😅',n:'نور الناسية',d:'تخلط المصطلحات وتطلب تبسيطاً وتشبيهاً',p:'أنت «نور»، طالبة طيبة تنسى بسرعة وتخلط المصطلحات، فتطلب تبسيطاً وتشبيهاً من الحياة اليومية («ممكن تشبّهها بشي أعرفه؟»).'},
  {id:'ali',e:'🧐',n:'علي المدقّق',d:'يلتقط التناقض والتعريف الناقص',p:'أنت «علي»، طالب دقيق تلتقط التناقضات والتعريفات الناقصة والخطوات المقفوزة وتسأل عنها بأدب («قبل شوي قلت كذا، وهسه قلت كذا؟»).'}
@@ -2823,13 +2973,13 @@ async function srcGet(root,px){let g=null;try{if(window.saBook)g=await window.sa
  return async()=>{const sub=(root.querySelector('#'+px+'-sub')||{}).value||'';let bk='';try{if(g)bk=await g()}catch(e){}const t=(root.querySelector('#'+px+'-t')||{}).value||'';return{sub,text:(bk+'\n'+t).trim().slice(0,5000)}}}
 
 /* ---------- voice out (optional) ---------- */
-let speakOn=false;
+let speakOn=true;try{if(localStorage.getItem('tb.speak')==='0')speakOn=false}catch(e){}
 const say=t=>{if(!speakOn||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));u.lang='ar-SA';const v=speechSynthesis.getVoices().find(x=>/^ar/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}};
 const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
 try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){} /* start loading the voice list early */
 const isWin=()=>!!(window.desktop&&window.desktop.checkUpdate);
 /* the Windows app may have no Arabic voice: then the 🔈 button is hidden instead of staying silent */
-const canSpeak=()=>{if(!window.speechSynthesis)return false;if(!isWin())return true;try{return speechSynthesis.getVoices().some(v=>/^ar/i.test(v.lang))}catch(e){return false}};
+const canSpeak=()=>!!window.speechSynthesis; /* no Arabic system voice: the page-level wrapper plays the Worker's Arabic voice instead */
 
 /* ---------- voice in: our own recorder (MediaRecorder) + the Worker's transcription. webkitSpeechRecognition does not work inside Electron (it fails with "network"), so only the Android app keeps its native recogniser (saRec) ---------- */
 const canRec=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
@@ -2898,9 +3048,9 @@ function start(d,st){d.__tb=st;
  <div class="tb-chat" id="tb-chat" role="log" aria-live="polite"></div>
  <p class="muted" id="tb-h" style="margin:2px 0"></p>
  <textarea id="tb-in" rows="3" placeholder="اشرح الدرس كأنك تعلّم طالباً أصغر منك… (اكتب أو اضغط 🎤 وتكلّم)" style="width:100%"></textarea>
- <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">${(window.AndroidSR&&window.saRec)||canRec()?'<button type="button" class="btn" id="tb-mic" aria-label="تكلّم بدل الكتابة" title="تكلّم بدل الكتابة">🎤</button>':''}${canSpeak()?'<button type="button" class="btn" id="tb-spk" aria-pressed="false" title="اسمع أسئلته بالصوت">🔈</button>':''}<button type="button" class="btn primary" id="tb-send">إرسال ➤</button><button type="button" class="btn" id="tb-fin" disabled>🏁 أنهيت التعليم — ولّد البطاقات</button></div>`;
+ <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">${(window.AndroidSR&&window.saRec)||canRec()?'<button type="button" class="btn" id="tb-mic" aria-label="تكلّم بدل الكتابة" title="تكلّم بدل الكتابة">🎤</button>':''}${canSpeak()?'<button type="button" class="btn" id="tb-spk" aria-pressed="'+speakOn+'" title="تشغيل / إيقاف قراءة الردّ بالصوت">'+(speakOn?'🔊 الصوت يعمل':'🔈 الصوت مُوقَف')+'</button>':''}<button type="button" class="btn primary" id="tb-send">إرسال ➤</button><button type="button" class="btn" id="tb-fin" disabled>🏁 أنهيت التعليم — ولّد البطاقات</button></div>`;
  const paint=()=>{const c=$('tb-chat');if(!c||d.__tb!==st)return;
-  c.innerHTML=st.msgs.map(m=>m.r==='me'?`<div class="tb-m me">${lines(m.t)}</div>`:`<div class="tb-m ai"><small>${st.per.e} ${esc(st.per.n)}</small>${lines(m.t)}</div>`).join('')+(st.busy?`<div class="tb-m ai"><small>${st.per.e} ${esc(st.per.n)}</small><span id="tb-live">${st.live?lines(st.live):`<i class="tb-dots">${esc(st.per.n.split(" ")[0])} تفكر…</i>`}</span></div>`:'');
+  c.innerHTML=st.msgs.map(m=>m.r==='me'?`<div class="tb-m me">${lines(m.t)}</div>`:`<div class="tb-m ai"><small>${st.per.e} ${esc(st.per.n)}</small>${lines(m.t)}</div>`).join('')+(st.busy?`<div class="tb-m ai"><small>${st.per.e} ${esc(st.per.n)}</small><span id="tb-live">${st.live?lines(st.live):`<i class="tb-dots">${esc(st.per.n.replace(/\s*💫\s*$/,""))} تفكر…</i>`}</span></div>`:'');
   c.scrollTop=c.scrollHeight;
   $('tb-pg').style.width=Math.min(100,Math.round(st.asked/GOODQ*100))+'%';
   $('tb-fin').disabled=st.busy||st.asked<1;
@@ -2909,7 +3059,7 @@ function start(d,st){d.__tb=st;
   $('tb-send').textContent=st.err?'🔁 حاول مرة ثانية':'إرسال ➤'};
  const note=m=>{st.note=m;st.warn=!!m&&!/^(🔴|أحوّل|…)/.test(m);st.err='';paint()};
  paint();
- const sp=$('tb-spk');if(sp)sp.onclick=()=>{speakOn=!speakOn;sp.setAttribute('aria-pressed',speakOn);sp.textContent=speakOn?'🔊':'🔈';if(!speakOn)hush()};
+ const sp=$('tb-spk');if(sp)sp.onclick=()=>{speakOn=!speakOn;try{localStorage.setItem('tb.speak',speakOn?'1':'0')}catch(e){}sp.setAttribute('aria-pressed',speakOn);sp.textContent=speakOn?'🔊 الصوت يعمل':'🔈 الصوت مُوقَف';if(!speakOn)hush()};
  const mic=$('tb-mic');if(mic){const add=t=>{const ta=$('tb-in');ta.value=(ta.value+' '+t).trim();st.note='';paint()};
   if(window.AndroidSR&&window.saRec)mic.onclick=()=>{try{saRec(mic,'🎤',add)}catch(e){note('الميكروفون غير متاح هنا، اكتب شرحك.')}};
   else{const rt=recorder(mic,add,note);mic.onclick=()=>{if(SRC&&!isWin()&&!srBad&&!(mic.classList.contains('rec')&&!mic.__sr))webSpeech(mic,add,note,rt);else rt()}}}
