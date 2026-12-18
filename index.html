@@ -1974,8 +1974,8 @@ load();fix();
 if(window.__fx12)return;window.__fx12=1;
 const F=window.fetch.bind(window);
 /* keep the last 6 messages; shorten all but the newest one */
-const slim=m=>m.slice(-6).map((x,i,a)=>i===a.length-1?x:{role:x.role,content:String(x.content||'').slice(0,800)});
-function live(text){document.querySelectorAll('.ai-list').forEach(l=>{const b=l.lastElementChild;if(!b||!(b.classList.contains('sa-live')||b.querySelector(':scope>.search-dots')))return;b.classList.add('sa-live');b.textContent=text;l.scrollTop=l.scrollHeight})}
+const slim=m=>m.slice(-8).map((x,i,a)=>i===a.length-1?x:{role:x.role,content:String(x.content||'').slice(0,800)});
+function live(text){document.querySelectorAll('.ai-list').forEach(l=>{const b=l.lastElementChild;if(!b||!(b.classList.contains('sa-live')||b.querySelector(':scope>.search-dots')))return;b.classList.add('sa-live');if(window.fxMd)b.innerHTML=window.fxMd(text);else b.textContent=text;l.scrollTop=l.scrollHeight})}
 async function readStream(res){const rd=res.body.getReader(),dec=new TextDecoder();let buf='',text='',error='';
  for(;;){const {value,done}=await rd.read();buf+=done?dec.decode()+'\n':dec.decode(value,{stream:true});const L=buf.split('\n');buf=L.pop();
   for(const l of L){if(!l.startsWith('data:'))continue;try{const j=JSON.parse(l.slice(5));if(j.t)text+=j.t;if(j.error)error=j.error}catch(e){}}
@@ -2495,6 +2495,234 @@ async function repairLib(){try{
  if(n)try{toast('صُحّح ربط '+n+' كتاب بمادته الصحيحة')}catch(e){}}catch(e){}}
 setTimeout(repairLib,2500);
 window.fx21={canon,mig,repairLib};
+})();
+</script>
+<style>
+/* ===== fx22 (v1.61.0): assistant stays on topic, readable markdown + equations, explanation videos ===== */
+#fx22-bar{display:flex;gap:8px;align-items:center;margin:8px 0 2px;min-width:0}
+#fx22-bar .vid{flex:none;white-space:nowrap}
+#fx22-bar .pin{display:inline-flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;padding-block:4px;padding-inline:12px 5px;border-radius:999px;background:var(--accent-soft,#e3f2f3);font-size:.9rem;font-weight:700}
+#fx22-bar .pin span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#fx22-bar .pin button{border:0;background:rgba(0,0,0,.1);color:inherit;border-radius:50%;width:24px;height:24px;line-height:1;cursor:pointer;flex:none;font:inherit;font-size:.8rem}
+#fx22-bar .vid{margin-inline-start:auto;padding:5px 9px;font-size:.82rem}
+.fx-md{white-space:normal;overflow-wrap:anywhere;line-height:1.85}
+.fx-md>*:first-child{margin-top:0}.fx-md>*:last-child{margin-bottom:0}
+.fx-md p{margin:.4em 0}.fx-md h4,.fx-md h5,.fx-md h6{margin:.8em 0 .3em;font-size:1.02rem}
+.fx-md ul,.fx-md ol{margin:.4em 0;padding-inline-start:1.4em}.fx-md li{margin:.15em 0}
+.fx-md blockquote{margin:.5em 0;padding:2px 12px;border-inline-start:3px solid var(--accent,#0e7c86);opacity:.9}
+.fx-md pre{direction:ltr;text-align:left;overflow:auto;background:rgba(0,0,0,.07);padding:8px 10px;border-radius:10px;font-size:.88rem}
+.fx-md code{direction:ltr;unicode-bidi:isolate;background:rgba(0,0,0,.07);padding:0 5px;border-radius:5px;font-size:.92em}.fx-md pre code{background:none;padding:0}
+.fx-md table{border-collapse:collapse;display:block;max-width:100%;overflow:auto;margin:.5em 0}.fx-md th,.fx-md td{border:1px solid rgba(0,0,0,.2);padding:4px 9px}.fx-md th{background:rgba(0,0,0,.06)}
+.fx-md hr{border:0;border-top:1px solid rgba(0,0,0,.2);margin:.8em 0}
+.fx-m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'Cambria Math','STIX Two Math',Cambria,'Times New Roman',serif;font-size:1.05em;white-space:normal}
+.fx-mb{direction:ltr;text-align:center;margin:.5em 0;overflow-x:auto;font-family:'Cambria Math','STIX Two Math',Cambria,'Times New Roman',serif;font-size:1.15em}
+.fx-m sup,.fx-mb sup,.fx-m sub,.fx-mb sub{font-size:.72em;line-height:0}
+.fx-fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.25}
+.fx-fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}.fx-fr>span:last-child{padding:0 .2em}
+.fx-sq{white-space:nowrap}.fx-sqi{border-top:1px solid currentColor;padding:0 .1em}
+.fxv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin-top:10px}
+.fxv-card{display:flex;flex-direction:column;gap:4px;text-align:start;padding:0 0 8px;border:1px solid rgba(0,0,0,.12);border-radius:12px;background:var(--card,#fff);color:inherit;font:inherit;cursor:pointer;overflow:hidden;min-width:0}
+.fxv-card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#cfd8dc;display:block}
+.fxv-card b{font-size:.84rem;line-height:1.45;padding:0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fxv-card small{padding:0 8px;opacity:.75;font-size:.74rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fxv-card.on{outline:3px solid var(--accent,#0e7c86)}
+#fxv-play iframe{display:block;width:min(100%,calc(44vh*16/9));aspect-ratio:16/9;border:0;border-radius:12px;margin:10px auto 0;background:#000}
+#fxv-play .row{margin-top:6px}
+</style>
+<script>
+(function(){
+if(window.__fx22)return;window.__fx22=1;
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nrm=s=>String(s||'').replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase();
+
+/* ---------- (2) equations + markdown, offline ---------- */
+const SYM={times:'×',cdot:'·',div:'÷',pm:'±',mp:'∓',leq:'≤',le:'≤',geq:'≥',ge:'≥',neq:'≠',ne:'≠',approx:'≈',sim:'∼',equiv:'≡',infty:'∞',to:'→',rightarrow:'→',Rightarrow:'⇒',leftarrow:'←',Leftarrow:'⇐',leftrightarrow:'↔',Leftrightarrow:'⇔',implies:'⇒',circ:'°',degree:'°',angle:'∠',triangle:'△',parallel:'∥',perp:'⊥',in:'∈',notin:'∉',subset:'⊂',cup:'∪',cap:'∩',emptyset:'∅',forall:'∀',exists:'∃',therefore:'∴',because:'∵',ldots:'…',dots:'…',cdots:'⋯',sum:'∑',prod:'∏',int:'∫',partial:'∂',nabla:'∇',propto:'∝',
+alpha:'α',beta:'β',gamma:'γ',delta:'δ',epsilon:'ε',varepsilon:'ε',zeta:'ζ',eta:'η',theta:'θ',lambda:'λ',mu:'μ',nu:'ν',xi:'ξ',pi:'π',rho:'ρ',sigma:'σ',tau:'τ',phi:'φ',varphi:'φ',chi:'χ',psi:'ψ',omega:'ω',Gamma:'Γ',Delta:'Δ',Theta:'Θ',Lambda:'Λ',Xi:'Ξ',Pi:'Π',Sigma:'Σ',Phi:'Φ',Psi:'Ψ',Omega:'Ω',ohm:'Ω',
+sin:'sin',cos:'cos',tan:'tan',cot:'cot',sec:'sec',csc:'csc',log:'log',ln:'ln',exp:'exp',lim:'lim',min:'min',max:'max',det:'det'};
+const SPACE={quad:'&emsp;',qquad:'&emsp;&emsp;',',':'&thinsp;',';':'&ensp;',':':'&ensp;',' ':'&nbsp;','!':''};
+function tex(s){let i=0;
+ function grp(){while(s[i]===' ')i++;
+  if(s[i]==='{'){let d=1,j=i+1;while(j<s.length&&d){if(s[j]==='{')d++;else if(s[j]==='}')d--;j++}const inner=s.slice(i+1,d?j:j-1);i=j;return tex(inner)}
+  if(s[i]==='\\'){const m=/^\\([a-zA-Z]+|.)/.exec(s.slice(i));if(!m){i++;return ''}i+=m[0].length;return cmd(m[1])}
+  return i<s.length?E(s[i++]):''}
+ function cmd(n){
+  if(n==='frac'||n==='dfrac'||n==='tfrac'){const a=grp(),b=grp();return '<span class="fx-fr"><span>'+a+'</span><span>'+b+'</span></span>'}
+  if(n==='sqrt'){let idx='';if(s[i]==='['){const j=s.indexOf(']',i);if(j>0){idx='<sup>'+E(s.slice(i+1,j))+'</sup>';i=j+1}}const r=grp();return idx+'<span class="fx-sq">√<span class="fx-sqi">'+r+'</span></span>'}
+  if(/^(text|mathrm|mathit|operatorname|textrm|rm|mbox)$/.test(n))return grp();
+  if(/^(mathbf|textbf|boldsymbol|bf|mathbb)$/.test(n))return '<b>'+grp()+'</b>';
+  if(n==='left'||n==='right'){while(s[i]===' ')i++;if(s[i]==='.'){i++;return ''}if(s[i]==='\\'){const m=/^\\([a-zA-Z]+|.)/.exec(s.slice(i));i+=m[0].length;return cmd(m[1])}return E(s[i++]||'')}
+  if(n==='vec')return grp()+'⃗';
+  if(n==='hat')return grp()+'̂';
+  if(n==='bar'||n==='overline')return '<span style="text-decoration:overline">'+grp()+'</span>';
+  if(n==='\\')return '<br>';
+  if(n in SPACE)return SPACE[n];
+  if(n in SYM)return SYM[n];
+  if(n==='{'||n==='}'||n==='%'||n==='$'||n==='#'||n==='&'||n==='_')return E(n);
+  if(n==='|')return '‖';
+  if(n==='begin'||n==='end'){grp();return ''}
+  return /^[a-zA-Z]+$/.test(n)?E(n):E(n)}
+ let out='';
+ while(i<s.length){const c=s[i];
+  if(c==='\\'){const m=/^\\([a-zA-Z]+|.)/.exec(s.slice(i));if(!m){i++;continue}i+=m[0].length;out+=cmd(m[1])}
+  else if(c==='^'){i++;out+='<sup>'+grp()+'</sup>'}
+  else if(c==='_'){i++;out+='<sub>'+grp()+'</sub>'}
+  else if(c==='{'){out+=grp()}
+  else if(c==='}'){i++}
+  else{out+=E(c);i++}}
+ return out}
+const inl=s=>'<span class="fx-m" dir="ltr">'+tex(s.trim())+'</span>';
+function inline(t){
+ return t.replace(/\*\*(?=\S)([^*\n]+?)(?<=\S)\*\*/g,'<strong>$1</strong>').replace(/__(?=\S)([^_\n]+?)(?<=\S)__/g,'<strong>$1</strong>')
+  .replace(/(?<![\w*])\*(?=[^\s*])([^*\n]+?)(?<=[^\s*])\*(?![\w*])/g,'<em>$1</em>')}
+function md(src){
+ const st=[];const P=h=>{st.push(h);return '\u0001'+(st.length-1)+'\u0002'};
+ let t=String(src==null?'':src).replace(/\r/g,'');
+ t=t.replace(/```[a-zA-Z]*\n?([\s\S]*?)```/g,(m,c)=>P('<pre dir="ltr"><code>'+E(c.replace(/\n$/,''))+'</code></pre>'));
+ t=t.replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]/g,(m,a,b)=>P('<div class="fx-mb" dir="ltr">'+tex((a||b).trim())+'</div>'));
+ t=t.replace(/\\\(([\s\S]+?)\\\)/g,(m,a)=>P(inl(a)));
+ t=t.replace(/(?<![\\$\w])\$(?![\s$])([^$\n]+?)(?<![\s\\])\$(?![\d$])/g,(m,a)=>P(inl(a)));
+ t=t.replace(/\\\$/g,'$').replace(/\\([a-zA-Z]+)/g,(m,n)=>SYM[n]!=null?SYM[n]:m);
+ t=t.replace(/`([^`\n]+)`/g,(m,c)=>P('<code dir="ltr">'+E(c)+'</code>'));
+ const L=E(t).split('\n');let h='',i=0;
+ const para=[];const flush=()=>{if(para.length){h+='<p>'+inline(para.join('<br>'))+'</p>';para.length=0}};
+ while(i<L.length){const l=L[i];let m;
+  if(!l.trim()){flush();i++;continue}
+  if((m=/^\s*(#{1,6})\s+(.*)$/.exec(l))){flush();h+='<h4>'+inline(m[2])+'</h4>';i++;continue}
+  if(/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)){flush();h+='<hr>';i++;continue}
+  if(/^\s*[-*•]\s+/.test(l)){flush();h+='<ul>';while(i<L.length&&(m=/^\s*[-*•]\s+(.*)$/.exec(L[i]))){h+='<li>'+inline(m[1])+'</li>';i++}h+='</ul>';continue}
+  if((m=/^\s*(\d+)[.)]\s+(.*)$/.exec(l))){flush();h+='<ol start="'+m[1]+'">';while(i<L.length&&(m=/^\s*\d+[.)]\s+(.*)$/.exec(L[i]))){h+='<li>'+inline(m[1])+'</li>';i++}h+='</ol>';continue}
+  if(/^\s*&gt;\s?/.test(l)){flush();const q=[];while(i<L.length&&/^\s*&gt;\s?/.test(L[i])){q.push(L[i].replace(/^\s*&gt;\s?/,''));i++}h+='<blockquote>'+inline(q.join('<br>'))+'</blockquote>';continue}
+  if(/^\s*\|.*\|\s*$/.test(l)&&i+1<L.length&&/^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(L[i+1])){flush();
+   const cells=r=>r.trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim());
+   h+='<table><thead><tr>'+cells(l).map(c=>'<th>'+inline(c)+'</th>').join('')+'</tr></thead><tbody>';i+=2;
+   while(i<L.length&&/^\s*\|.*\|\s*$/.test(L[i])){h+='<tr>'+cells(L[i]).map(c=>'<td>'+inline(c)+'</td>').join('')+'</tr>';i++}h+='</tbody></table>';continue}
+  para.push(l.trim());i++}
+ flush();
+ return h.replace(/\u0001(\d+)\u0002/g,(m,n)=>st[+n]||'')}
+window.fxMd=src=>'<div class="fx-md">'+md(src)+'</div>';
+window.fxTex=tex;
+window.fx22={md,tex,get isFollow(){return isFollow},get cleanTopic(){return cleanTopic}};
+
+/* render the answer bubbles of the AI chat: loose text nodes -> markdown (the hint box / buttons stay as they are) */
+let rt=0;
+function scan(){
+ try{if(typeof AI==="object"&&AI&&AI.busy)return;
+  document.querySelectorAll('.ai-list .am.ai').forEach(b=>{
+   const nodes=[...b.childNodes].filter(n=>n.nodeType===3&&n.nodeValue.trim());
+   if(!nodes.length)return;
+   const d=document.createElement('div');d.className='fx-md';d.innerHTML=md(nodes.map(n=>n.nodeValue).join(''));
+   b.insertBefore(d,nodes[0]);nodes.forEach(n=>n.remove());b.classList.remove('sa-live')})}catch(e){}}
+
+/* ---------- (1) stay on the current topic ---------- */
+const CUE=new Set(nrm('اريد ابي ابغي بدي ودي شرح اشرح اشرحه اشرحها وضح وضحه توضيح اكثر زياده اكمل كمل تابع تفصيل بالتفصيل تفاصيل مثال مثالا امثله ثاني ثانيه تاني اخر اخري فهمت مافهمت فهمني افهم لم لا ما مو ماني فاهم مب ابسط بسط اسهل بطريقه اعد اعيد كرر عيد لخص اختصر تمرين تدريب مشابه لي لنا لو سمحت فضلك رجاء شكرا نعم ايوه اي ليش لماذا كيف شنو شو ايش هذا هذه هذي ذلك ذاك الموضوع الدرس عنه عنها عن في هو هي و ثم بعد طيب ok اوكي تمام الجواب جوابي الحل حلي النتيجه يساوي صح خطا صحيح هل ممكن يعني اعطني اعطيني اكتب مره الخطوه الثانيه الثاني الثالثه الاولي الاخيره الفكره النقطه الجزء السطر'.replace(/\s+/g,' ')).split(' '));
+const STRONG=new Set(nrm('اكثر مثال مثالا امثله ثاني تاني اخر اخري فهمت مافهمت بسط ابسط اعد اعيد كرر وضح توضيح تفصيل تفاصيل زياده كمل اكمل تابع').split(' '));
+const toks=t=>nrm(t).split(/[\s،,.؟?!:;()«»"'\-—]+/).filter(Boolean);
+const contentOf=t=>toks(t).filter(w=>w.length>=2&&!CUE.has(w));
+function isFollow(t){const k=toks(t);if(!k.length)return false;const c=contentOf(t);
+ if(k.length<=8&&c.length===0)return true;
+ if(k.length<=6&&c.length<=1&&k.some(w=>STRONG.has(w)))return true;
+ if(k.length<=8&&/\d/.test(t)&&c.length<=2)return true;
+ return false}
+function cleanTopic(q){let s=String(q).replace(/[؟?!.]+$/,'').trim();
+ for(let n=0;n<3;n++)s=s.replace(/^(?:اشرح|اشرحي|وضح|لخص|لخّص|أعطني|اعطني|اعطيني|أريد|اريد|علمني|فهمني|ما\s+هو|ما\s+هي|ماهو|ماهي|ما\s+الفرق\s+بين|ما|كيف|لماذا|هل|شنو|شلون)(?:\s+لي|\s+لنا)?(?:\s+مثالا?ً?\s+على|\s+مثالًا\s+على)?\s+/,'');
+ return s.slice(0,48).trim()||String(q).slice(0,48)}
+const subs=()=>{try{return subjectsFor(S.profile.grade)||[]}catch(e){return[]}};
+function guessSubject(q){const n=nrm(q);let best=null;
+ for(const s of subs()){const nm=nrm(s.name);if(nm.length>2&&n.includes(nm))return s;
+  try{for(const l of (SUBJECTS[s.id].lessons||[])){const lt=nrm(l.title||l.t||'');if(lt.length>3&&n.includes(lt))best=s}}catch(e){}}
+ return best}
+let T=null,seq=0,scope=null,scopeT=0,pend=null;
+window.fxTopic=()=>T;
+function setScope(){scope=T&&T.subjId?{subjId:T.subjId,query:T.topic}:T?{query:T.topic}:null;clearTimeout(scopeT);scopeT=setTimeout(()=>{scope=null},30000)}
+function newTopic(q){if(!contentOf(q).length)return;const g=guessSubject(q);T={topic:cleanTopic(q),subjId:g?g.id:'',subjName:g?g.name:''};const my=++seq;bar();refine(q,my)}
+async function refine(q,my){
+ try{const list=subs().map(s=>s.name);if(!list.length)return;
+  const cid=localStorage.getItem('sat.cid')||'';
+  const r=await fetch(window.SA_PROXY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fast:true,max:90,cid,system:'أنت مصنّف لأسئلة طلاب المدارس العراقية. مواد الطالب: '+list.join('، ')+'. من سؤال الطالب أجب JSON فقط بلا شرح: {"subject":"اسم مادة واحدة من القائمة تماماً أو فارغ إن لم تتأكد","topic":"عنوان الموضوع بكلمتين إلى أربع كلمات"}',messages:[{role:'user',content:String(q).slice(0,300)}]})}).then(x=>x.json());
+  if(my!==seq||!r||!r.text)return;const m=String(r.text).match(/\{[\s\S]*\}/);if(!m)return;const j=JSON.parse(m[0]);
+  const sub=subs().find(s=>j.subject&&(s.name===j.subject||j.subject.includes(s.name)));
+  if(sub){T.subjId=sub.id;T.subjName=sub.name}
+  if(j.topic&&String(j.topic).trim().length>=2&&String(j.topic).length<=48)T.topic=String(j.topic).trim();
+  bar()}catch(e){}}
+function prep(ta){const v=ta.value.trim();if(!v||ta.dataset.fxd===v)return;
+ if(T&&isFollow(v)){const nv=(T.subjName?T.subjName+': ':'')+T.topic+' — '+v;setScope();pend={nv,v};ta.dataset.fxd=nv;ta.value=nv}
+ else{newTopic(v);scope=null}}
+document.addEventListener('submit',e=>{const f=e.target;if(f&&f.matches&&f.matches('.ai-form')){const ta=f.querySelector('textarea');if(ta)prep(ta)}},true);
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&!e.shiftKey&&t&&t.matches&&t.matches('.ai-form textarea'))prep(t)},true);
+document.addEventListener('click',e=>{const t=e.target&&e.target.closest&&e.target.closest('.ai-form button,.sugs .chip[data-sug]');if(!t)return;
+ if(t.dataset&&t.dataset.sug){newTopic(t.dataset.sug);scope=null;return}
+ const ta=t.closest('.ai-form').querySelector('textarea');if(ta)prep(ta)},true);
+document.addEventListener('input',e=>{if(e.target&&e.target.dataset&&e.target.dataset.fxd)delete e.target.dataset.fxd},true);
+function restore(){if(!pend)return;
+ document.querySelectorAll('.ai-list .am.me').forEach(b=>{if(b.textContent===pend.nv)b.textContent=pend.v});
+ try{(AI.msgs||[]).forEach(m=>{if(m&&m.role!=='assistant'&&m.text===pend.nv)m.text=pend.v})}catch(e){}}
+
+/* library search (the assistant's own PDF lookup) sees only the current subject's books while a follow-up is being answered */
+const _fAll=window.fAll;
+if(typeof _fAll==='function')window.fAll=async function(){const r=await _fAll.apply(this,arguments);
+ if(scope&&scope.subjId&&Array.isArray(r))return r.filter(x=>String(x.key||'').split('|')[2]===scope.subjId);return r};
+
+const F0=window.fetch.bind(window);
+const NOTE=/\s*لم تضف أي ملف PDF[^\n]*$/;
+window.fetch=function(u,o){
+ try{const url=String(u);
+  if(scope&&/wikipedia\.org\/w\/api\.php/.test(url)&&/[?&]gsrsearch=/.test(url)){u=url.replace(/([?&]gsrsearch=)[^&]*/,'$1'+encodeURIComponent((T&&T.subjName&&scope.query.indexOf(T.subjName)<0?scope.query+' '+T.subjName:scope.query)))}
+  else if(url===window.SA_PROXY&&o&&typeof o.body==='string'&&typeof AI==="object"&&AI&&AI.busy){const b=JSON.parse(o.body);
+   if(Array.isArray(b.messages)&&!b.fast&&!b.audio&&!b.call&&!b.yt){
+    b.messages=b.messages.map(m=>m.role==='assistant'?{role:m.role,content:String(m.content||'').replace(NOTE,'')}:m);
+    let add='\nاكتب المعادلات بالرموز العادية (مثل: V = I × R، Ω، ÷، ²، √) ولا تستخدم LaTeX ولا علامة الدولار ولا الشرطة المعكوسة.';
+    if(T)add='\nالموضوع الحالي للمحادثة: «'+T.topic+'»'+(T.subjName?' في مادة «'+T.subjName+'»':'')+'. رسائل الطالب القصيرة مثل «اريد شرح اكثر» أو «ما فهمت» أو «مثال ثاني» هي متابعة لهذا الموضوع نفسه فقط: وسّع الشرح أو بسّطه أو أعطِ مثالاً جديداً عنه، ولا تنتقل لموضوع آخر ولا تعتمد على مصدر لا علاقة له به، إلا إذا طلب الطالب بوضوح موضوعاً جديداً.'+add;
+    b.system=String(b.system||'')+add;o=Object.assign({},o,{body:JSON.stringify(b)});scope=null;clearTimeout(scopeT)}}}catch(e){}
+ return F0(u,o)};
+
+/* ---------- the bar: current topic + videos button ---------- */
+function bar(){const ai=document.querySelector('.ai');if(!ai)return;
+ let b=document.getElementById('fx22-bar');
+ if(!b){b=document.createElement('div');b.id='fx22-bar';const ls=ai.querySelector('.ai-list');if(!ls)return;ls.parentNode.insertBefore(b,ls)}
+ const sig=T?T.subjName+'|'+T.topic:'';if(b.dataset.s===sig&&b.firstChild)return;b.dataset.s=sig;
+ b.innerHTML=(T?'<div class="pin" role="status"><span>📌 '+E((T.subjName?T.subjName+' — ':'')+T.topic)+'</span><button type="button" id="fx22-x" aria-label="إنهاء الموضوع" title="إنهاء الموضوع">✕</button></div>':'')+'<button type="button" class="btn vid" id="fx22-v">🎬 فيديوهات</button>';
+ const x=b.querySelector('#fx22-x');if(x)x.onclick=()=>{T=null;scope=null;seq++;bar()};
+ b.querySelector('#fx22-v').onclick=()=>videos(T?{topic:T.topic,subjId:T.subjId,subjName:T.subjName}:{})}
+
+/* ---------- (3) explanation videos ---------- */
+const BAD=/غناء|اغني|اغاني|كليب|مسلسل|فيلم|مقلب|تحشيش|رقص|حفل|اهداف|مباراة|بث مباشر|لعبه|لعبة|ببجي|فري فاير|gameplay|trailer|official video/i;
+const IQ=/عراق|iraq|وزاري|الوزاري|بغداد/i;
+async function ytSearch(q){const key='fx22.yt.'+q;
+ try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.t<432e5)return c.items}catch(e){}
+ const cid=localStorage.getItem('sat.cid')||'';
+ const r=await fetch(window.SA_PROXY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({yt:q,cid})}).then(x=>x.json());
+ if(r&&r.error)throw new Error(r.error);
+ const items=((r&&r.items)||[]).filter(i=>i&&i.id&&!BAD.test(i.title+' '+i.ch));
+ items.forEach((x,k)=>x.k=k);items.sort((a,b)=>(IQ.test(b.title+' '+b.ch)?1:0)-(IQ.test(a.title+' '+a.ch)?1:0)||a.k-b.k);
+ const out=items.slice(0,6);try{if(out.length)localStorage.setItem(key,JSON.stringify({t:Date.now(),items:out}))}catch(e){}
+ return out}
+async function videos(c){
+ c=c||{};const sn=c.subjName||(c.subjId&&SUBJECTS[c.subjId]?SUBJECTS[c.subjId].name:'');
+ let gname='';try{gname=gradeName(c.grade||S.profile.grade)}catch(e){}
+ const q=[c.topic,sn,gname,'شرح المنهج العراقي'].filter(Boolean).join(' ');
+ const d=openModal('<h2>🎬 فيديوهات الشرح</h2><p class="muted">'+E([sn,c.topic,gname].filter(Boolean).join(' — ')||'اكتب موضوعاً في المساعد ثم افتح الفيديوهات')+'</p><div id="fxv-play"></div><div id="fxv-box" class="fxv-grid"><p class="muted">جارٍ البحث في يوتيوب…</p></div><p class="muted" style="font-size:.78rem;margin-top:10px">نتائج تعليمية فقط (بحث آمن). تُشغَّل داخل التطبيق.</p>',{wide:true});
+ const box=document.getElementById('fxv-box');if(!box)return;
+ const alt=()=>{box.style.display='block';box.innerHTML='<p>تعذّر جلب الفيديوهات الآن.</p><button class="btn primary" id="fxv-web" type="button">افتح البحث في يوتيوب</button>';const w=document.getElementById('fxv-web');if(w)w.onclick=()=>window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank','noopener')};
+ try{const items=await ytSearch(q);if(!document.getElementById('fxv-box'))return;
+  if(!items.length)return alt();
+  box.innerHTML=items.map(i=>'<button type="button" class="fxv-card" data-id="'+E(i.id)+'"><img loading="lazy" alt="" src="'+E(i.thumb)+'"><b>'+E(i.title)+'</b><small>'+E(i.ch)+'</small></button>').join('');
+  box.onclick=e=>{const k=e.target.closest('.fxv-card');if(!k)return;
+   box.querySelectorAll('.fxv-card').forEach(x=>x.classList.toggle('on',x===k));
+   const p=document.getElementById('fxv-play');
+   p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(k.dataset.id)+'?rel=0&modestbranding=1&autoplay=1&hl=ar" title="فيديو الشرح" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="row" style="justify-content:center"><button type="button" class="btn" id="fxv-yt">افتح في يوتيوب</button></div>';
+   document.getElementById('fxv-yt').onclick=()=>window.open('https://www.youtube.com/watch?v='+encodeURIComponent(k.dataset.id),'_blank','noopener');
+   p.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+ catch(e){alt()}}
+window.fxVideos=videos;
+
+/* button on the subject page of the library */
+function libBtn(){const r=document.getElementById('mf-kind');if(!r||document.getElementById('fx22-vl'))return;
+ const row=r.parentElement;if(!row)return;const b=document.createElement('button');b.type='button';b.className='btn';b.id='fx22-vl';b.textContent='🎬 فيديوهات';
+ b.onclick=()=>{let t='';try{t=(document.querySelector('.subj.on b,.subj.on')||{}).innerText||''}catch(e){}videos({subjId:LIB.subj,subjName:(SUBJECTS[LIB.subj]||{}).name||'',grade:LIB.grade})};row.appendChild(b)}
+
+const tick=()=>{clearTimeout(rt);rt=setTimeout(()=>{if(T&&typeof AI==="object"&&AI&&AI.msgs&&!AI.msgs.length)T=null;bar();restore();scan();libBtn()},90)};
+try{new MutationObserver(tick).observe(document.body,{childList:true,subtree:true})}catch(e){}
+tick();
 })();
 </script>
 </body></html>
