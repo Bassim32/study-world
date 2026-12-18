@@ -1944,17 +1944,29 @@ enhance();
 })();
 </script>
 <script>
-/* ===== fx13: the version shown in settings is read, not hard-coded: app.getVersion() in the Windows app (window.appInfo), version.json on the web/Android ===== */
+/* ===== fx13: the version shown in settings is the version baked into this page (WEB_VER) on web/Android, app.getVersion() in the Windows app (window.appInfo).
+   app.js keeps a stale hard-coded APP_VER, so the "check for update" button is intercepted here and compared numerically with the real installed version (v1.60.1) ===== */
 (function(){
 if(window.__fx13)return;window.__fx13=1;
-let V=null,tried=false;
+const WEB_VER='1.60.1';
+let V=WEB_VER,tried=false;
+const num=s=>String(s||'').replace(/^v/i,'').split('.').map(n=>parseInt(n,10)||0);
+function newer(a,b){const x=num(a),y=num(b);for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false}
 function load(){if(tried)return;tried=true;
- const done=v=>{if(v&&/^\d+\.\d+\.\d+/.test(String(v))){V=String(v).replace(/^v/i,'');fix()}};
- try{if(window.appInfo&&appInfo.version){appInfo.version().then(done).catch(()=>{});return}}catch(e){}
- try{fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(j=>done(j&&j.v)).catch(()=>{})}catch(e){}}
-function fix(){if(!V)return;document.querySelectorAll('p.muted').forEach(p=>{if(/^v\d+\.\d+\.\d+$/.test(p.textContent.trim())&&p.textContent.trim()!=='v'+V)p.textContent='v'+V})}
+ try{if(window.appInfo&&appInfo.version){appInfo.version().then(v=>{if(v&&/^\d+\.\d+\.\d+/.test(String(v))){V=String(v).replace(/^v/i,'');fix()}}).catch(()=>{})}}catch(e){}}
+function fix(){document.querySelectorAll('p.muted').forEach(p=>{if(/^v\d+\.\d+\.\d+$/.test(p.textContent.trim())&&p.textContent.trim()!=='v'+V)p.textContent='v'+V});
+ document.querySelectorAll('span[dir="ltr"]').forEach(s=>{const t=s.textContent;if(/^\[web v\d/.test(t)&&t.indexOf('web v'+V+' ')<0)s.textContent=t.replace(/web v[\d.]+/,'web v'+V)})}
+document.addEventListener('click',async e=>{const b=e.target&&e.target.closest&&e.target.closest('#pf-webupd');if(!b)return;
+ const m=document.getElementById('pf-updmsg');e.stopImmediatePropagation();e.preventDefault();
+ if(m)m.textContent='جارٍ الفحص…';
+ let latest='';try{latest=((await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json()).v)||''}catch(x){}
+ if(!latest){if(m)m.textContent='تعذّر الفحص، تأكد من الاتصال';return}
+ if(!newer(latest,V)){if(m)m.textContent='أنت على آخر إصدار (v'+V+')';return}
+ if(m)m.textContent='يوجد تحديث '+latest+' — جارٍ التنزيل…';
+ try{if(navigator.serviceWorker){for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}if(window.caches){for(const k of await caches.keys())await caches.delete(k)}}catch(x){}
+ setTimeout(()=>location.reload(),500)},true);
 try{new MutationObserver(()=>{load();fix()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
-load();
+load();fix();
 })();
 </script>
 <style>
@@ -2292,8 +2304,9 @@ const toks=t=>(nz(t).match(/[a-z0-9]{2,}|[؀-ۿ]{2,}/g)||[]).map(w=>w.replace(/^
 const ALIAS={islamic:['اسلامية','اسلام'],arab:['عربي'],eng:['انكليزي','انجليزي'],kurd:['كردية','كردي'],sport:['رياضة'],art:['فنية'],bio:['احياء'],chem:['كيمياء'],physics:['فيزياء'],comp:['حاسوب','كمبيوتر'],voc:['مهنية'],moral:['اخلاق'],social:['اجتماعيات'],soc:['اجتماع'],hist:['تاريخ'],geo:['جغرافية'],econ:['اقتصاد'],french:['فرنسي'],math:['رياضيات'],pmath:['رياضيات'],sci:['علوم'],read:['قراءة'],act_eng:['نشاط انكليزي'],act_sci:['نشاط علوم']};
 function shortName(s){const a=ALIAS[s.id];return a&&a[0]}
 function opts(){const L=gradeList(),seen=new Set(),out=[];
- const add=(v,l)=>{const k=nz(v);if(!v||seen.has(k))return;seen.add(k);out.push(`<option value="${esc(v)}"${l?` label="${esc(l)}"`:''}>`)};
- L.forEach(s=>{const a=ALIAS[s.id];if(a&&a[0]&&nz(a[0])!==nz(s.name))add(a[0],s.name);add(s.name)});
+ /* v1.60.1: the official name only, once per subject (no short alias beside it) */
+ const add=v=>{const k=nz(v).replace(/^ال/,'');if(!v||seen.has(k))return;seen.add(k);out.push(`<option value="${esc(v)}">`)};
+ L.forEach(s=>add(s.name));
  return out.join('')}
 function idOf(text){const t=nz(text).replace(/^ال/,'').trim();if(!t)return null;
  for(const s of gradeList()){if(nz(s.name).replace(/^ال/,'')===t)return s.id;if((ALIAS[s.id]||[]).some(a=>nz(a)===t))return s.id}return null}
@@ -2444,6 +2457,52 @@ function photoSolve(){
 }
 window.fxMore=window.fxMore||{};window.fxMore.photoSolve=photoSolve;
 window.fx20={opts,idOf,refresh:refreshLists,gradeNow,countryNow,rank,toks,nz,pick,state:()=>({grade:gradeNow(),country:countryNow()})};
+})();
+</script>
+<script>
+/* ===== fx21 (v1.60.1) © Um Al-bnaeen Basim. 1) timetable: one official name per subject — a short form the student writes
+   ("اسلامية", "عربي"…) becomes the official name (التربية الإسلامية…) when they leave the cell, and the existing tables are converted
+   without clearing them; 2) library: auto-downloaded books filed under the wrong subject (the name inside the file says another subject)
+   are moved to the right subject, or removed so the right one downloads again. ===== */
+(function(){
+if(window.__fx21)return;window.__fx21=1;
+const nz=t=>String(t||'').normalize('NFKC').replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/انكليز/g,'انجليز').replace(/\s+/g,' ').trim();
+const kk=t=>nz(t).replace(/^ال/,'').replace(/ ال/g,' ');
+const SHORT={islamic:['اسلامية','اسلام','دين','تربية اسلامية'],arab:['عربي','عربية','لغة عربية'],eng:['انكليزي','انجليزي','انكليزية','انجليزية','لغة انكليزية','لغة انجليزية'],kurd:['كردية','كردي','لغة كردية'],sport:['رياضة','رياضية','تربية رياضية','بدنية'],art:['فنية','رسم','تربية فنية'],bio:['احياء'],chem:['كيمياء'],physics:['فيزياء'],comp:['حاسوب','كمبيوتر','حاسبات'],voc:['مهنية','تربية مهنية'],moral:['اخلاق','تربية اخلاقية'],social:['اجتماعيات'],soc:['اجتماع','علم اجتماع'],hist:['تاريخ'],geo:['جغرافية','جغرافيا'],econ:['اقتصاد'],french:['فرنسي','فرنسية','لغة فرنسية'],math:['رياضيات'],pmath:['رياضيات'],sci:['علوم'],read:['قراءة'],act_eng:['نشاط انكليزي','نشاط انجليزي'],act_sci:['نشاط علوم']};
+const grades=()=>{const g=[];try{if(S.profile&&S.profile.grade)g.push(S.profile.grade)}catch(e){}try{if(LIB&&LIB.grade&&!g.includes(LIB.grade))g.push(LIB.grade)}catch(e){}return g};
+function official(id){for(const g of grades()){try{const s=subjectsFor(g).find(x=>x.id===id);if(s)return s.name}catch(e){}}try{return SUBJECTS[id].name}catch(e){return null}}
+let MAP=null;
+function map(){if(MAP)return MAP;MAP=new Map();const ids=[];grades().forEach(g=>{try{subjectsFor(g).forEach(s=>ids.includes(s.id)||ids.push(s.id))}catch(e){}});try{Object.keys(SUBJECTS).forEach(i=>ids.includes(i)||ids.push(i))}catch(e){}
+ ids.forEach(id=>{const off=official(id);if(!off)return;const names=[off,...(SHORT[id]||[])];const o=nz(off).replace(/^(التربيه|اللغه) /,'');names.push(o);names.forEach(n=>{const k=kk(n);if(k&&!MAP.has(k))MAP.set(k,{id,name:off})})});return MAP}
+/* the official name for what the student wrote, or null if it is not a known subject (then it stays as written) */
+function canon(text){const k=kk(text);if(!k)return null;const m=map().get(k);return m?m.name:null}
+const keyOf=s=>String(s||'').replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/^ال/,'').replace(/\s+/g,' ').trim();
+const SEL='.tt11 td input[data-i],#tt-t input[data-i]';
+function mig(){if(!S||!Array.isArray(S.tt))return false;let ch=false;MAP=null;
+ S.tt=S.tt.map(r=>Array.isArray(r)?r.map(v=>{const c=v&&canon(v);if(c&&c!==v){ch=true;S.ttC=S.ttC||{};const o=keyOf(v),n=keyOf(c);if(S.ttC[o]&&!S.ttC[n])S.ttC[n]=S.ttC[o];return c}return v}):r);
+ if(ch){try{save()}catch(e){}
+  const a=document.activeElement;if(!(a&&a.matches&&a.matches(SEL)))document.querySelectorAll(SEL).forEach(i=>{const c=canon(i.value);if(c&&c!==i.value){i.value=c;i.dispatchEvent(new Event('change',{bubbles:true}))}})}
+ return ch}
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.matches||!t.matches('input[list="tt11-sub"],input[list="tt-sub"]'))return;
+ const c=canon(t.value);if(c&&c!==t.value.trim()){t.value=c;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))}});
+setTimeout(mig,1200);
+setInterval(()=>{const a=document.activeElement;if(document.hidden||(a&&a.matches&&a.matches(SEL)))return;mig()},4000);
+/* ---------- library: put auto-downloaded books back under the subject their name says ---------- */
+async function repairLib(){try{
+ const all=await fAll(),subs=SUBJECTS;let n=0;
+ for(const r of all){if(!r||!r.auto||!r.key)continue;
+  const m=String(r.name||'').match(/^كتاب (.+) — (.+)\.pdf$/);if(!m)continue;
+  const p=String(r.key).split('|');const sid=p[2],gid=p[1];if(!subs[sid])continue;
+  if(m[1]===subs[sid].name&&m[2]===gradeName(gid))continue;
+  const ids=Object.keys(subs).filter(i=>subs[i].name===m[1]);
+  const to=m[2]===gradeName(gid)&&ids.length===1?p[0]+'|'+gid+'|'+ids[0]:null;
+  const had=to&&all.some(x=>x!==r&&x.key===to&&x.kind==='book');
+  try{localStorage.removeItem('sat.auto.'+r.key);localStorage.removeItem('sat.autofail.'+r.key)}catch(e){}
+  if(to&&!had){const c={...r};delete c.id;c.key=to;await fAdd(c);try{localStorage.setItem('sat.auto.'+to,String(Date.now()))}catch(e){}}
+  await fDel(r.id);n++}
+ if(n)try{toast('صُحّح ربط '+n+' كتاب بمادته الصحيحة')}catch(e){}}catch(e){}}
+setTimeout(repairLib,2500);
+window.fx21={canon,mig,repairLib};
 })();
 </script>
 </body></html>
