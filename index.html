@@ -1727,13 +1727,34 @@ if(window.__fx15)return;window.__fx15=1;
 const MSG={INVALID_PASSWORD:'كلمة السر غير صحيحة',INVALID_LOGIN_CREDENTIALS:'كلمة السر غير صحيحة',EMAIL_EXISTS:'هذا الإيميل مستخدم في حساب آخر. استعمل إيميلاً غيره.',INVALID_NEW_EMAIL:'الإيميل الجديد غير صالح.',INVALID_EMAIL:'الإيميل الجديد غير صالح.',TOO_MANY_ATTEMPTS_TRY_LATER:'محاولات كثيرة. انتظر قليلاً ثم أعد المحاولة.',OPERATION_NOT_ALLOWED:'هذه الخدمة غير مفعّلة في إعدادات الخادم.',USER_DISABLED:'هذا الحساب معطّل.'};
 async function idt(m,b){const k=Net.getConfig().apiKey;const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+m+'?key='+encodeURIComponent(k),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok){const c=String((j.error&&j.error.message)||'ERROR').split(' ')[0];const e=new Error(c);e.code=c;throw e}return j}
 const x=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PK='fx.emchg';
+const pend=()=>{try{const v=JSON.parse(localStorage.getItem(PK)||'null');return v&&v.new?v:null}catch(e){return null}};
+const setPend=v=>{try{v?localStorage.setItem(PK,JSON.stringify(v)):localStorage.removeItem(PK)}catch(e){}};
+/* The SDK's cached user keeps the OLD e-mail until it is reloaded, and Firebase revokes the refresh token when the e-mail changes.
+   While a change is pending we look at the stored refresh token (same place the SDK keeps it): a revoked token, or a server-side e-mail equal to the new one, means the link was used. */
+function readAuth(){return new Promise(res=>{try{const q=indexedDB.open('firebaseLocalStorageDb');q.onerror=()=>res(null);q.onsuccess=()=>{try{const db=q.result;if(!db.objectStoreNames.contains('firebaseLocalStorage')){res(null);return}const g=db.transaction('firebaseLocalStorage').objectStore('firebaseLocalStorage').getAll();g.onsuccess=()=>{const it=(g.result||[]).find(i=>/^firebase:authUser:/.test(i.fbase_key||''));res(it&&it.value&&it.value.stsTokenManager?{key:String(it.fbase_key).split(':')[2],rt:it.value.stsTokenManager.refreshToken,uid:it.value.uid}:null)};g.onerror=()=>res(null)}catch(e){res(null)}}}catch(e){res(null)}})}
+let chk=0;
+async function checkPending(){const p=pend();if(!p||chk)return;chk=1;
+ try{const a=await readAuth();if(!a||!a.rt)return;const key=Net.getConfig().apiKey;let changed=false;
+  const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(key),{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.rt)});const j=await r.json().catch(()=>({}));
+  if(!r.ok){const c=String((j.error&&j.error.message)||'');if(/TOKEN_EXPIRED|USER_NOT_FOUND|USER_DISABLED|INVALID_REFRESH_TOKEN/.test(c))changed=true}
+  else if(j.id_token){const l=await idt('lookup',{idToken:j.id_token});const em=String((l.users&&l.users[0]&&l.users[0].email)||'').toLowerCase();if(em&&em===p.new.toLowerCase())changed=true}
+  if(changed)done(p)}catch(e){}finally{chk=0}}
+function done(p){setPend(null);try{Net.signOut()}catch(e){}
+ setTimeout(()=>{try{openModal('<h2>✅ تم تغيير الإيميل</h2><p>أصبح إيميل حسابك <b dir="ltr">'+x(p.new)+'</b>. سجّل الدخول من جديد بالإيميل الجديد وكلمة السر نفسها. بياناتك ومفتاح الاسترجاع كما هي.</p><button class="btn primary" data-close style="width:100%">تم</button>')}catch(e){alert('تم تغيير الإيميل، سجّل الدخول من جديد')}},500)}
+function pendNote(f,q){const p=pend();if(!p)return;const mins=Math.max(0,Math.round((Date.now()-p.at)/60000)),old=mins>=60;
+ const n=document.createElement('div');n.className='muted';n.style.cssText='border:1px dashed var(--line);border-radius:10px;padding:8px 12px;display:grid;gap:6px';
+ n.innerHTML='<span>⏳ بانتظار تأكيد الرابط المرسل إلى <b dir="ltr">'+x(p.new)+'</b> (قبل '+(mins<1?'لحظات':mins+' دقيقة')+'). '+(old?'قد تكون صلاحية الرابط انتهت. ':'')+'إن فشل الرابط أو انتهت صلاحيته اضغط «أعد الإرسال».</span><span class="row"><button type="button" class="btn" id="em-re">أعد الإرسال</button><button type="button" class="btn" id="em-chk">تحقّق الآن</button></span>';
+ f.querySelector('b').after(n);
+ n.querySelector('#em-re').onclick=()=>{q('em-n').value=p.new;q('em-p').focus();f.querySelector('#em-m').textContent='اكتب كلمة السر الحالية ثم اضغط «تغيير الإيميل» لإرسال رابط جديد.'};
+ n.querySelector('#em-chk').onclick=async()=>{f.querySelector('#em-m').textContent='…أتحقق';await checkPending();if(pend())f.querySelector('#em-m').textContent='لم يُؤكَّد الرابط بعد.'}}
 function curEmail(d){const b=d.querySelector('.muted b[dir=ltr]');return b?b.textContent.trim():''}
 function build(d,pw){
  const cur=curEmail(d),has=/@/.test(cur),f=document.createElement('form');f.id='fx-emf';f.noValidate=true;
  f.style.cssText='display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px';
  f.innerHTML='<b>✉️ '+(has?'تغيير الإيميل':'إضافة إيميل')+'</b><label class="f" for="em-n">الإيميل الجديد</label><input id="em-n" type="email" dir="ltr" autocomplete="email" inputmode="email"><label class="f" for="em-p">كلمة السر الحالية (إلزامي للتأكيد)</label><input id="em-p" type="password" autocomplete="current-password"><div class="row"><button class="btn primary" id="em-go" type="submit">'+(has?'تغيير الإيميل':'إضافة إيميل')+'</button></div><p id="em-m" role="alert" style="min-height:1.3em"></p>';
  pw.before(f);
- const q=id=>f.querySelector('#'+id),m=q('em-m');
+ const q=id=>f.querySelector('#'+id),m=q('em-m');pendNote(f,q);
  f.onsubmit=async ev=>{ev.preventDefault();const n=q('em-n').value.trim().toLowerCase(),p=q('em-p').value;
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(n)){m.textContent='الإيميل الجديد غير صالح.';return}
   if(!has){m.textContent='هذا الحساب بلا إيميل. أنشئ حساباً بإيميل من شاشة الدخول.';return}
@@ -1742,11 +1763,13 @@ function build(d,pw){
   const b=q('em-go');b.disabled=true;m.textContent='…جارٍ التحقق';
   try{const a=await idt('signInWithPassword',{email:cur,password:p,returnSecureToken:true});
    await idt('sendOobCode',{requestType:'VERIFY_AND_CHANGE_EMAIL',idToken:a.idToken,newEmail:n});
-   q('em-p').value='';m.innerHTML='✅ أرسلنا رابط تأكيد إلى <b dir="ltr">'+x(n)+'</b>. افتحه ليتغير الإيميل. لن يتغير قبل ذلك، وبعده سجّل الدخول بالإيميل الجديد. بياناتك ومفتاح الاسترجاع تبقى كما هي.'
+   setPend({uid:(window.__fxU&&__fxU.uid)||'',old:cur,new:n,at:Date.now()});q('em-p').value='';m.innerHTML='✅ أرسلنا رابط تأكيد إلى <b dir="ltr">'+x(n)+'</b>. افتحه ليتغير الإيميل. لن يتغير قبل ذلك، وبعده سجّل الدخول بالإيميل الجديد. بياناتك ومفتاح الاسترجاع تبقى كما هي.'
   }catch(e){m.textContent=MSG[e.code]||'تعذّر الإرسال ('+(e.code||'شبكة')+'). تحقق من الاتصال وأعد المحاولة.'}
   b.disabled=false}}
 function inject(){const d=document.getElementById('dlg-body'),pw=d&&d.querySelector('#cn-pwf');if(!pw||d.querySelector('#fx-emf'))return;build(d,pw);
  d.querySelectorAll('small.muted').forEach(s=>{if(/لتغيير البريد نفسه/.test(s.textContent))s.remove()})}
+try{document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkPending()});addEventListener('focus',checkPending);setInterval(()=>{if(!document.hidden)checkPending()},30000);setTimeout(checkPending,4000)}catch(e){}
+window.fxEmailCheck=checkPending;
 try{new MutationObserver(inject).observe(document.body,{childList:true,subtree:true})}catch(e){}
 })();
 </script>
@@ -1783,6 +1806,139 @@ function enhance(){const c=document.getElementById('cal-wx');if(!c)return;
  f.addEventListener('submit',()=>{const q=f.querySelector('#cal-q');if(q&&!q.value.trim())return});
 }
 try{new MutationObserver(enhance).observe(document.getElementById('view')||document.body,{childList:true,subtree:true})}catch(e){}
+enhance();
+})();
+</script>
+<style>
+/* fx18: modern weather card — animated scene (pure CSS, no images/video), big thin temperature, hourly strip (scrolls inside its card), 7-day list with range bars */
+#cal-wx.wx2-on{position:relative;overflow:hidden;isolation:isolate;border:0;background:#4a6a8e!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#fff;border-radius:22px;padding:14px;display:grid;gap:12px;min-width:0;max-width:100%;box-sizing:border-box}
+#cal-wx.wx2-on>*:not(#wx-bg){position:relative;z-index:1;min-width:0}
+#cal-wx.wx2-on #cal-now,#cal-wx.wx2-on #cal-7{display:none}
+#cal-wx.wx2-on #cal-loc{font-size:1.15rem;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+#cal-wx.wx2-on .cal-ic{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.35);color:#fff}
+#cal-wx.wx2-on #cal-sf{margin:0}
+#cal-wx.wx2-on.sf-open #cal-sf{margin-top:0}
+#cal-wx.wx2-on #cal-res{margin:0}
+#wx-bg{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,#2f80d7,#5aa9ea 55%,#9fd0f2)}
+#wx-bg>i{position:absolute;display:none;will-change:transform}
+#wx-bg.k-clear-day{background:linear-gradient(180deg,#2a7bd4,#58a7ea 55%,#a4d3f3)}
+#wx-bg.k-partly-day{background:linear-gradient(180deg,#3b82cf,#6aa9e0 55%,#aacbe6)}
+#wx-bg.k-cloud-day{background:linear-gradient(180deg,#5f7a99,#8aa0b8 55%,#b5c4d3)}
+#wx-bg.k-rain-day{background:linear-gradient(180deg,#3d4f66,#5a6d84 55%,#7d8da0)}
+#wx-bg.k-clear-night{background:linear-gradient(180deg,#0a1330,#1b2c5a 60%,#34426f)}
+#wx-bg.k-partly-night{background:linear-gradient(180deg,#0d1735,#202f5a 60%,#38466f)}
+#wx-bg.k-cloud-night{background:linear-gradient(180deg,#19213a,#2a3550 60%,#434e68)}
+#wx-bg.k-rain-night{background:linear-gradient(180deg,#0e141d,#1b2534 60%,#2c3748)}
+#wx-bg.k-fog{background:linear-gradient(180deg,#76838c,#a2adb4 55%,#c5ccd1)}
+#wx-bg.k-snow{background:linear-gradient(180deg,#667b92,#93a5b8 55%,#c2cfdb)}
+#wx-bg.k-storm{background:linear-gradient(180deg,#1c222d,#364050 60%,#525d70)}
+/* sun */
+#wx-bg .wx-sun{width:150px;height:150px;top:-44px;left:calc(50% - 75px);border-radius:50%;background:radial-gradient(circle,#fffbe0 0,#ffe27a 28%,rgba(255,210,90,.45) 52%,rgba(255,200,80,0) 72%);animation:wxPulse 7s ease-in-out infinite alternate}
+#wx-bg .wx-sun::after{content:"";position:absolute;inset:-30px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,236,150,.22) 0 6deg,transparent 6deg 24deg);-webkit-mask:radial-gradient(circle,transparent 30%,#000 45%,transparent 70%);mask:radial-gradient(circle,transparent 30%,#000 45%,transparent 70%);animation:wxSpin 90s linear infinite}
+.k-clear-day .wx-sun,.k-partly-day .wx-sun{display:block!important}
+/* moon + stars */
+#wx-bg .wx-moon{width:58px;height:58px;top:8px;left:calc(50% - 29px);border-radius:50%;background:radial-gradient(circle at 70% 32%,transparent 0 50%,#f6f1d8 52%);box-shadow:0 0 34px rgba(255,250,215,.35)}
+.k-clear-night .wx-moon,.k-partly-night .wx-moon{display:block!important}
+#wx-bg .wx-stars{inset:0;background-image:radial-gradient(1.4px 1.4px at 22px 34px,#fff,transparent),radial-gradient(1.2px 1.2px at 80px 90px,#fff,transparent),radial-gradient(1.6px 1.6px at 140px 28px,#fff,transparent),radial-gradient(1.2px 1.2px at 190px 120px,#fff,transparent),radial-gradient(1px 1px at 250px 60px,#fff,transparent),radial-gradient(1.4px 1.4px at 300px 150px,#fff,transparent);background-size:340px 190px;animation:wxTwinkle 5s ease-in-out infinite alternate}
+.k-clear-night .wx-stars,.k-partly-night .wx-stars,.k-cloud-night .wx-stars{display:block!important}
+.k-cloud-night .wx-stars{opacity:.35}
+/* clouds */
+#wx-bg .wx-c{height:40px;width:130px;border-radius:40px;top:92px;left:0;background:rgba(255,255,255,.5);animation:wxDrift 70s linear infinite}
+#wx-bg .wx-c::before,#wx-bg .wx-c::after{content:"";position:absolute;border-radius:50%;background:inherit}
+#wx-bg .wx-c::before{width:52px;height:52px;top:-22px;left:18px}
+#wx-bg .wx-c::after{width:40px;height:40px;top:-15px;left:66px}
+#wx-bg .wx-c2{top:230px;width:160px;height:44px;opacity:.7;animation-duration:105s;animation-delay:-40s}
+#wx-bg .wx-c3{top:150px;width:110px;height:34px;opacity:.6;animation-duration:140s;animation-delay:-90s}
+.k-partly-day .wx-c1,.k-partly-night .wx-c1,.k-clear-day .wx-c3{display:block!important}
+.k-cloud-day .wx-c,.k-cloud-night .wx-c,.k-rain-day .wx-c,.k-rain-night .wx-c,.k-storm .wx-c,.k-snow .wx-c{display:block!important}
+.k-cloud-day .wx-c{background:rgba(255,255,255,.55)}
+.k-rain-day .wx-c,.k-storm .wx-c,.k-snow .wx-c{background:rgba(205,214,226,.38)}
+.k-cloud-night .wx-c,.k-rain-night .wx-c,.k-partly-night .wx-c{background:rgba(150,165,205,.3)}
+.k-storm .wx-c{background:rgba(120,130,150,.55)}
+/* rain / snow */
+#wx-bg .wx-r1,#wx-bg .wx-r2{left:0;right:0;top:-120px;height:calc(100% + 120px);opacity:.55}
+#wx-bg .wx-r1{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='120'%3E%3Cg stroke='%23d6e6ff' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M10 4l-3 16M38 40l-3 16M52 78l-3 16M24 96l-3 16'/%3E%3C/g%3E%3C/svg%3E");animation:wxRain .75s linear infinite}
+#wx-bg .wx-r2{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='180'%3E%3Cg stroke='%23c4d8f5' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M16 20l-3 14M60 70l-3 14M30 120l-3 14M76 150l-3 14'/%3E%3C/g%3E%3C/svg%3E");opacity:.4;animation:wxRain2 1.1s linear infinite}
+.k-rain-day .wx-r1,.k-rain-night .wx-r1,.k-rain-day .wx-r2,.k-rain-night .wx-r2,.k-storm .wx-r1,.k-storm .wx-r2{display:block!important}
+#wx-bg .wx-s1{left:0;right:0;top:-120px;height:calc(100% + 120px);opacity:.8;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='120'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='12' cy='14' r='2'/%3E%3Ccircle cx='52' cy='40' r='2.6'/%3E%3Ccircle cx='30' cy='76' r='1.8'/%3E%3Ccircle cx='68' cy='100' r='2.2'/%3E%3C/g%3E%3C/svg%3E");animation:wxSnow 6s linear infinite}
+.k-snow .wx-s1{display:block!important}
+#wx-bg .wx-f1,#wx-bg .wx-f2{left:-30%;width:160%;height:70px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);border-radius:50%;animation:wxFog 26s ease-in-out infinite alternate}
+#wx-bg .wx-f1{top:40px}#wx-bg .wx-f2{top:130px;height:90px;animation-duration:38s;animation-direction:alternate-reverse;opacity:.8}
+.k-fog .wx-f1,.k-fog .wx-f2{display:block!important}
+@keyframes wxDrift{from{transform:translateX(-200px)}to{transform:translateX(130vw)}}
+@keyframes wxRain{to{transform:translate(-14px,120px)}}
+@keyframes wxRain2{to{transform:translate(-10px,180px)}}
+@keyframes wxSnow{to{transform:translate(-20px,120px)}}
+@keyframes wxFog{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
+@keyframes wxPulse{from{transform:scale(.96);opacity:.9}to{transform:scale(1.06);opacity:1}}
+@keyframes wxSpin{to{transform:rotate(360deg)}}
+@keyframes wxTwinkle{from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#wx-bg *,#wx-bg *::after{animation:none!important}}
+/* content */
+#wx2{display:grid;gap:12px;min-width:0;max-width:620px;width:100%;margin-inline:auto}
+#wx2 .wx-hero{text-align:center;padding:6px 0 2px;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+#wx2 .wx-t{font-size:4.6rem;font-weight:200;line-height:1;letter-spacing:-2px;direction:ltr;display:inline-block}
+#wx2 .wx-d{font-size:1.1rem;margin-top:2px}
+#wx2 .wx-hl{font-size:.95rem;opacity:.92;margin-top:4px}
+#wx2 .wx-card{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:10px 12px;min-width:0}
+#wx2 .wx-ch{font-size:.82rem;opacity:.9;margin:0 2px 8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#wx2 .wx-hrs{display:flex;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+#wx2 .wx-hrs::-webkit-scrollbar{display:none}
+#wx2 .wx-h{flex:0 0 56px;display:grid;justify-items:center;gap:3px;font-size:.85rem;padding:4px 0}
+#wx2 .wx-h .i{font-size:1.4rem;line-height:1.2}
+#wx2 .wx-h b{font-weight:500;direction:ltr}
+#wx2 .wx-h small{font-size:.7rem;color:#9fd2ff;min-height:.9rem}
+#wx2 .wx-dy{display:grid;grid-template-columns:3.6em 1.7em 2.6em 2.1em minmax(0,1fr) 2.1em;align-items:center;gap:6px;padding:7px 0;border-top:1px solid rgba(255,255,255,.15);font-size:.95rem}
+#wx2 .wx-dy:first-of-type{border-top:0}
+#wx2 .wx-dy .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wx2 .wx-dy .p{font-size:.72rem;color:#9fd2ff}
+#wx2 .wx-dy .lo,#wx2 .wx-dy .hi{direction:ltr;text-align:center}
+#wx2 .wx-dy .lo{opacity:.75}
+#wx2 .wx-bar{position:relative;height:5px;border-radius:5px;background:rgba(255,255,255,.22);min-width:0}
+#wx2 .wx-bar i{position:absolute;top:0;bottom:0;border-radius:5px}
+#wx2 .wx-err{text-align:center;opacity:.9;padding:8px}
+</style>
+<script>
+/* ===== fx18: weather card data + drawing (open-meteo forecast: current, 12 hours, 7 days). The app's own search / GPS / city buttons keep working; we redraw when the stored city (sat_loc) changes. ===== */
+(function(){
+if(window.__fx18)return;window.__fx18=1;
+const AR=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const DESC={0:'صافٍ',1:'صافٍ في الغالب',2:'غائم جزئياً',3:'غائم',45:'ضباب',48:'ضباب كثيف',51:'رذاذ خفيف',53:'رذاذ',55:'رذاذ كثيف',56:'رذاذ متجمد',57:'رذاذ متجمد',61:'مطر خفيف',63:'مطر',65:'مطر غزير',66:'مطر متجمد',67:'مطر متجمد',71:'ثلج خفيف',73:'ثلج',75:'ثلج كثيف',77:'حبيبات ثلج',80:'زخات مطر',81:'زخات مطر',82:'زخات مطر غزيرة',85:'زخات ثلج',86:'زخات ثلج كثيفة',95:'عاصفة رعدية',96:'عاصفة رعدية وبرد',99:'عاصفة رعدية وبرد'};
+const isRain=c=>(c>=51&&c<=67)||(c>=80&&c<=82),isSnow=c=>[71,73,75,77,85,86].includes(c);
+function kindOf(c,day){const s=day?'day':'night';if(c>=95)return'storm';if(isSnow(c))return'snow';if(isRain(c))return'rain-'+s;if(c===45||c===48)return'fog';if(c===3)return'cloud-'+s;if(c===2)return'partly-'+s;return'clear-'+s}
+function icon(c,day){if(c>=95)return'⛈️';if(isSnow(c))return'🌨️';if(c===45||c===48)return'🌫️';if(isRain(c))return(c>=80&&c<=82&&day)||(c>=51&&c<=55&&day)?'🌦️':'🌧️';if(c===3)return'☁️';if(c===2)return day?'⛅':'☁️';return day?'☀️':'🌙'}
+const f12=h=>(h%12||12)+(h<12?' ص':' م');
+const fSun=s=>{const m=/T(\d\d):(\d\d)/.exec(s||'');if(!m)return'';const h=+m[1];return (h%12||12)+':'+m[2]+(h<12?' ص':' م')};
+const HS=[[-5,215],[10,172],[20,56],[30,34],[40,8]];const col=t=>{let h=HS[HS.length-1][1];if(t<=HS[0][0])h=HS[0][1];else for(let i=1;i<HS.length;i++)if(t<=HS[i][0]){const a=HS[i-1],b=HS[i];h=a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]);break}return 'hsl('+Math.round(h)+',90%,58%)'}; // cold blue -> green -> yellow -> orange
+const C={};
+async function load(L){const key=L.lat+','+L.lon,c=C[key];if(c&&Date.now()-c.t<600000)return c.d;
+ const u='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(L.lat)+'&longitude='+encodeURIComponent(L.lon)+'&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&forecast_days=7';
+ const r=await fetch(u);if(!r.ok)throw new Error('http');const d=await r.json();C[key]={t:Date.now(),d};return d}
+const loc=()=>{try{return(typeof lsg==='function'?lsg('sat_loc',null):null)||{name:'بغداد',lat:33.3128,lon:44.3615}}catch(e){return{name:'بغداد',lat:33.3128,lon:44.3615}}};
+function bg(card){let b=card.querySelector('#wx-bg');if(!b){b=document.createElement('div');b.id='wx-bg';b.setAttribute('aria-hidden','true');b.innerHTML='<i class="wx-sun"></i><i class="wx-moon"></i><i class="wx-stars"></i><i class="wx-c wx-c1"></i><i class="wx-c wx-c2"></i><i class="wx-c wx-c3"></i><i class="wx-r1"></i><i class="wx-r2"></i><i class="wx-s1"></i><i class="wx-f1"></i><i class="wx-f2"></i>';card.prepend(b)}return b}
+function draw(card,d){
+ const cu=d.current,day=!!cu.is_day,code=cu.weather_code,dl=d.daily,H=d.hourly;
+ bg(card).className='k-'+kindOf(code,day);
+ const ci=Math.max(0,H.time.findIndex(t=>t.slice(0,13)===String(cu.time).slice(0,13)));
+ let hrs='';for(let i=ci;i<Math.min(ci+12,H.time.length);i++){const hh=+H.time[i].slice(11,13),pp=H.precipitation_probability[i];
+  hrs+='<div class="wx-h"><span>'+(i===ci?'الآن':f12(hh))+'</span><span class="i">'+icon(H.weather_code[i],!!H.is_day[i])+'</span><b>'+Math.round(H.temperature_2m[i])+'°</b><small>'+(pp>=20?pp+'%':'')+'</small></div>'}
+ const mn=Math.min(...dl.temperature_2m_min),mx=Math.max(...dl.temperature_2m_max),span=Math.max(1,mx-mn);
+ let days='';dl.time.forEach((t,i)=>{const lo=dl.temperature_2m_min[i],hi=dl.temperature_2m_max[i],p=dl.precipitation_probability_max[i],dt=new Date(t+'T12:00:00');
+  const a=(lo-mn)/span*100,w=Math.max(6,(hi-lo)/span*100);
+  days+='<div class="wx-dy"><span class="n">'+(i===0?'اليوم':AR[dt.getDay()])+'</span><span>'+icon(dl.weather_code[i],true)+'</span><span class="p">'+(p>=10?'💧'+p+'%':'')+'</span><span class="lo">'+Math.round(lo)+'°</span><span class="wx-bar"><i style="inset-inline-start:'+a.toFixed(1)+'%;width:'+w.toFixed(1)+'%;background:linear-gradient(90deg,'+col(lo)+','+col(hi)+')"></i></span><span class="hi">'+Math.round(hi)+'°</span></div>'});
+ let w=card.querySelector('#wx2');if(!w){w=document.createElement('div');w.id='wx2';(card.querySelector('#cal-res')||card.lastElementChild).after(w)}
+ w.innerHTML='<div class="wx-hero"><div class="wx-t">'+Math.round(cu.temperature_2m)+'°</div><div class="wx-d">'+(DESC[code]||'')+'</div><div class="wx-hl">أعلى '+Math.round(dl.temperature_2m_max[0])+'° · أدنى '+Math.round(dl.temperature_2m_min[0])+'°</div></div>'
+  +'<div class="wx-card"><div class="wx-ch"><span>🕒 كل ساعة</span><span>'+(dl.sunset&&dl.sunset[0]?'🌇 الغروب '+fSun(dl.sunset[0]):'')+'</span></div><div class="wx-hrs" tabindex="0" aria-label="توقعات الساعات">'+hrs+'</div></div>'
+  +'<div class="wx-card"><div class="wx-ch"><span>📅 7 أيام</span></div>'+days+'</div>';
+ card.classList.add('wx2-on')}
+let busy=0,shown='';
+async function enhance(){const card=document.getElementById('cal-wx');if(!card||busy)return;const L=loc(),key=L.lat+','+L.lon;
+ if(card.querySelector('#wx2')&&shown===key)return;
+ busy=1;try{const d=await load(L);const c2=document.getElementById('cal-wx');if(c2){draw(c2,d);shown=key}}catch(e){window.__wxErr=e;/* on failure the app's own card stays as it is */}finally{busy=0}}
+let q=0;const soon=()=>{if(q)return;q=setTimeout(()=>{q=0;enhance()},60)};
+try{new MutationObserver(soon).observe(document.getElementById('view')||document.body,{childList:true,subtree:true})}catch(e){}
+setInterval(()=>{if(!document.hidden){delete C[loc().lat+','+loc().lon];shown='';enhance()}},900000);
+window.fxWx2={refresh:()=>{for(const k in C)delete C[k];shown='';enhance()}};
 enhance();
 })();
 </script>
