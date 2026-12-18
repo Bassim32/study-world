@@ -1596,7 +1596,11 @@ cleanBg();
 <style>
 /* fx11: the organizer page: weekly class timetable on top, then the tool sections, then the remaining tabs */
 [role=tab][data-t="week"]{display:none}
-#org-top{display:grid;gap:14px;margin-bottom:18px}
+#org-top{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:18px;max-width:100%}
+#org-top>*,#org-top .card{min-width:0;max-width:100%;box-sizing:border-box}
+#org-top .tt11-lg{min-width:0}
+#view{overflow-x:clip}
+@media(max-width:420px){#hdr .hright{gap:4px}#fx-hd{gap:4px}#hdr .hright .chip,#hdr .hright .pill{padding:6px 8px;font-size:.8rem;gap:3px}}
 #org-top h2{font-size:1.1rem;margin:0 0 8px}
 .org-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
 #fx-classes{margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
@@ -1606,6 +1610,9 @@ cleanBg();
 .tt11 td{padding:0;border-radius:10px;background:var(--surface2);border-inline-start:4px solid transparent;transition:background .2s}
 .tt11 td input{width:100%;min-width:72px;border:0;background:transparent;text-align:center;font:inherit;font-size:.9rem;font-weight:600;padding:11px 4px;color:var(--ink);border-radius:10px}
 .tt11 td input:focus{outline:2px solid var(--accent);outline-offset:-2px}
+.tt11{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.tt11 tbody th{position:sticky;inset-inline-start:0;z-index:1;box-shadow:0 0 0 4px var(--surface,#fff)}
+@media(max-width:480px){.tt11 table{min-width:500px}.tt11 td input{min-width:64px;font-size:.85rem}}
 .tt11 tr.today th{background:var(--accent);color:var(--accent-ink,#fff)}
 .tt11 tr.today td{box-shadow:inset 0 0 0 2px var(--accent)}
 .tt11 .tdy{display:block;font-size:.66rem;font-weight:500;opacity:.9}
@@ -1683,6 +1690,20 @@ function check(){homeLine();
  if(week.getAttribute('aria-selected')==='true'){const s=document.querySelector('[role=tab][data-t="study"]');if(s)s.click()}}
 try{new MutationObserver(check).observe(document.getElementById('view')||document.body,{childList:true,subtree:true})}catch(e){}
 check();
+})();
+</script>
+<script>
+/* ===== fx13: the version shown in settings is read, not hard-coded: app.getVersion() in the Windows app (window.appInfo), version.json on the web/Android ===== */
+(function(){
+if(window.__fx13)return;window.__fx13=1;
+let V=null,tried=false;
+function load(){if(tried)return;tried=true;
+ const done=v=>{if(v&&/^\d+\.\d+\.\d+/.test(String(v))){V=String(v).replace(/^v/i,'');fix()}};
+ try{if(window.appInfo&&appInfo.version){appInfo.version().then(done).catch(()=>{});return}}catch(e){}
+ try{fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(j=>done(j&&j.v)).catch(()=>{})}catch(e){}}
+function fix(){if(!V)return;document.querySelectorAll('p.muted').forEach(p=>{if(/^v\d+\.\d+\.\d+$/.test(p.textContent.trim())&&p.textContent.trim()!=='v'+V)p.textContent='v'+V})}
+try{new MutationObserver(()=>{load();fix()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+load();
 })();
 </script>
 <style>
