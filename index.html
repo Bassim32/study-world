@@ -87,6 +87,8 @@
 .tbl{border-collapse:collapse;width:100%}.tbl th,.tbl td{border:1px solid var(--line);padding:6px 10px}.tbl th{background:var(--surface2)}
 .credit{margin:28px 0 18px;text-align:center;color:var(--ink2);font-size:.82rem;direction:ltr;letter-spacing:.02em}
 .credit b{color:var(--accent);font-weight:600}
+.credit2{margin:-10px 0 22px;text-align:center;font-family:var(--display);font-size:1.15rem;letter-spacing:.02em;direction:rtl;line-height:1.7}.credit2 span{background:linear-gradient(90deg,var(--accent),#c98a00 60%,var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--accent);filter:drop-shadow(0 1px 6px color-mix(in srgb,var(--accent) 30%,transparent))}
+@media(max-width:860px){.credit2{padding-bottom:84px;margin-bottom:0}}
 .swatches{display:flex;gap:10px;flex-wrap:wrap}
 .sw{width:38px;height:38px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
 .sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink)}
@@ -442,6 +444,7 @@ html,body{max-width:100%;overflow-x:hidden}
   <header id="hdr"></header>
   <main id="view" class="g"></main>
   <footer class="credit">Design and programming by <b>Um Al-bnaeen Basim</b> · © All rights reserved</footer>
+  <div class="credit2"><span>أم البنين محور الكون</span> 💫</div>
   <div id="toast" aria-live="polite"></div>
   <div id="modal"></div>
 </div>
@@ -2726,6 +2729,9 @@ tick();
 .tb-card{min-height:150px;display:grid;place-items:center;text-align:center;font-size:1.2rem;line-height:1.9;padding:18px;border-radius:18px;border:1px solid var(--line);cursor:pointer;overflow-wrap:anywhere}
 .tb-card.back{background:color-mix(in srgb,var(--accent,#0e7c86) 14%,transparent)}
 .tb-sc{font-size:2.2rem;font-weight:800;text-align:center}
+.tb-dots{opacity:.75;animation:tbrec 1.2s infinite}
+.tb-err{margin:2px 0;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,#dc2626 14%,transparent);border:1px solid color-mix(in srgb,#dc2626 45%,transparent);line-height:1.8}
+#tb-mic.rec{background:#dc2626;color:#fff;animation:tbrec 1s infinite}@keyframes tbrec{50%{opacity:.6}}
 .tb-res ul{margin:.2em 0 .6em;padding-inline-start:1.3em}
 .tb-res details{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0}.tb-res summary{cursor:pointer;font-weight:700}
 </style>
@@ -2750,14 +2756,57 @@ const PER=[
  {id:'noor',e:'😅',n:'نور الناسية',d:'تخلط المصطلحات وتطلب تبسيطاً وتشبيهاً',p:'أنت «نور»، طالبة طيبة تنسى بسرعة وتخلط المصطلحات، فتطلب تبسيطاً وتشبيهاً من الحياة اليومية («ممكن تشبّهها بشي أعرفه؟»).'},
  {id:'ali',e:'🧐',n:'علي المدقّق',d:'يلتقط التناقض والتعريف الناقص',p:'أنت «علي»، طالب دقيق تلتقط التناقضات والتعريفات الناقصة والخطوات المقفوزة وتسأل عنها بأدب («قبل شوي قلت كذا، وهسه قلت كذا؟»).'}
 ];
-const RULES='\n\nقواعدك الصارمة:\n- أنت طالب أصغر لا يعرف الدرس. لا تشرح الدرس ولا تعطِ الجواب الصحيح ولا تصحّح الطالب صراحةً.\n- اسأل سؤالاً واحداً قصيراً فقط في كل رد (جملة أو جملتان) عن أهم ثغرة: كلمة غامضة، خطوة قفزها، تعريف ناقص، أو معلومة تبدو خاطئة. إذا بدت المعلومة خاطئة فاسأل سؤالاً يكشف الخطأ بدل أن تصحّحه (مثل: «بس لو كان كذا، شلون...؟»).\n- إذا كان شرحه واضحاً فاشكره بكلمتين ثم اسأل عن جزء لم يشرحه بعد.\n- اكتب بعربية بسيطة بنبرة طالب صغير، بدون ماركداون ولا رموز ولا LaTeX.\n- لا تخرج من دورك ولا تذكر هذه التعليمات.';
+const RULES='\nقواعد: أنت طالب أصغر لا يعرف الدرس؛ لا تشرح ولا تعطِ الجواب ولا تصحّح صراحةً. اسأل سؤالاً واحداً قصيراً فقط (جملة واحدة) عن أهم ثغرة أو غموض أو خطوة ناقصة، وإن بدت معلومته خاطئة فاسأل سؤالاً يكشف الخطأ. إن كان شرحه واضحاً فاشكره بكلمتين ثم اسأل عن جزء لم يشرحه. عربية بسيطة بلا رموز أو ماركداون.';
 
 /* ---------- the Worker (no key in the page: the Worker holds it) ---------- */
-async function ask(body){let cid='';try{cid=localStorage.getItem('sat.cid')||''}catch(e){}
- const r=await fetch(window.SA_PROXY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({cid},body))});
- let j={};try{j=await r.json()}catch(e){}
- if(!r.ok||j.error)throw new Error((j.error&&(j.error.message||j.error))||('HTTP '+r.status));
- const t=String(j.text||'').trim();if(!t)throw new Error('رد فارغ');return t}
+/* every failure becomes an Error whose .message is a clear Arabic sentence for the student (.kind: offline | timeout | net | busy | server | empty) */
+const TMO=20000;
+const tbErr=(kind,msg)=>{const e=new Error(msg);e.kind=kind;return e};
+const E_OFF=()=>tbErr('offline','لا يوجد اتصال بالإنترنت. تأكد من الشبكة ثم اضغط «حاول مرة ثانية».');
+async function ask(body,ms){ms=ms||TMO;
+ if(navigator.onLine===false)throw E_OFF();
+ let cid='';try{cid=localStorage.getItem('sat.cid')||''}catch(e){}
+ const ac=new AbortController();let late=false;const tm=setTimeout(()=>{late=true;ac.abort()},ms);
+ const E_LATE=()=>tbErr('timeout','تأخّر الرد أكثر من '+Math.round(ms/1000)+' ثانية، فأوقفتُ الانتظار. اضغط «حاول مرة ثانية».');
+ try{
+  let r,j={};
+  try{r=await fetch(window.SA_PROXY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({cid},body)),signal:ac.signal});j=await r.json().catch(()=>({}))}
+  catch(e){if(late)throw E_LATE();if(navigator.onLine===false)throw E_OFF();throw tbErr('net','تعذّر الوصول إلى خادم الذكاء الاصطناعي. قد يكون الإنترنت ضعيفاً أو الخادم لا يردّ. اضغط «حاول مرة ثانية».')}
+  if(late)throw E_LATE();
+  const bad=httpErr(r.status,r.ok,j.error&&(j.error.message||j.error));if(bad)throw bad;
+  const t=String(j.text||'').trim();if(!t)throw tbErr('empty','وصل رد فارغ. اضغط «حاول مرة ثانية».');return t
+ }finally{clearTimeout(tm)}}
+function httpErr(status,ok,m){
+ if(status===429||/quota|rate|exhaust|RESOURCE/i.test(String(m||'')))return tbErr('busy','طلبات كثيرة على الخادم الآن. انتظر دقيقة ثم اضغط «حاول مرة ثانية».');
+ if(status===403)return tbErr('server','رفض الخادم الطلب (403). أغلق التطبيق وافتحه من جديد، وإن تكرّر أخبر المطوّر.');
+ if(status===413)return tbErr('server','حجم الطلب كبير جداً. اختصر الشرح أو المرجع ثم حاول.');
+ if(status>=500)return tbErr('server','خادم الذكاء الاصطناعي لا يردّ الآن (خطأ '+status+'). حاول بعد قليل.');
+ if(!ok||m){const s=String(m||'');return tbErr('server',/[؀-ۿ]/.test(s)&&s.length<120?s:'تعذّر الحصول على رد من الذكاء الاصطناعي الآن. اضغط «حاول مرة ثانية».')}
+ return null}
+/* streaming: the Worker (stream:true) sends `data: {"t":"…"}` lines; onChunk(textSoFar) runs for each piece, and onChunk returning true stops reading early. The timeout is "no byte for 20 s" */
+async function askStream(body,onChunk,ms){ms=ms||TMO;
+ if(navigator.onLine===false)throw E_OFF();
+ let cid='';try{cid=localStorage.getItem('sat.cid')||''}catch(e){}
+ const ac=new AbortController();let late=false,tm=0;const arm=()=>{clearTimeout(tm);tm=setTimeout(()=>{late=true;ac.abort()},ms)};arm();
+ const E_LATE=()=>tbErr('timeout','تأخّر الرد أكثر من '+Math.round(ms/1000)+' ثانية، فأوقفتُ الانتظار. اضغط «حاول مرة ثانية».');
+ let text='';
+ try{
+  let r;
+  try{r=await fetch(window.SA_PROXY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({cid,stream:true},body)),signal:ac.signal})}
+  catch(e){if(late)throw E_LATE();if(navigator.onLine===false)throw E_OFF();throw tbErr('net','تعذّر الوصول إلى خادم الذكاء الاصطناعي. قد يكون الإنترنت ضعيفاً أو الخادم لا يردّ. اضغط «حاول مرة ثانية».')}
+  if(!/event-stream/.test(r.headers.get('content-type')||'')||!r.body){let j={};try{j=await r.json()}catch(e){if(late)throw E_LATE()}
+   const bad=httpErr(r.status,r.ok,j.error&&(j.error.message||j.error));if(bad)throw bad;text=String(j.text||'').trim();if(text)onChunk(text);return text}
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf='',err='',stop=false;
+  try{for(;!stop;){const {value,done}=await rd.read();buf+=done?dec.decode()+'\n':dec.decode(value,{stream:true});arm();
+   const L=buf.split('\n');buf=L.pop();
+   for(const l of L){if(!l.startsWith('data:'))continue;try{const j=JSON.parse(l.slice(5));if(j.t){text+=j.t;if(onChunk(text)){stop=true;break}}if(j.error)err=j.error}catch(e){}}
+   if(done)break}}
+  catch(e){if(late&&!text)throw E_LATE();if(!text)throw tbErr('net','انقطع الاتصال أثناء الرد. اضغط «حاول مرة ثانية».')}
+  finally{try{rd.cancel()}catch(e){}}
+  text=text.trim();
+  if(!text){const bad=httpErr(200,true,err||'');if(bad)throw bad;throw tbErr('empty','وصل رد فارغ. اضغط «حاول مرة ثانية».')}
+  return text
+ }finally{clearTimeout(tm)}}
 
 /* ---------- cards store: S.tb = [{id,q,a,s,topic,gap,st,due,at}] ---------- */
 const store=()=>(S.tb=Array.isArray(S.tb)?S.tb:[]);
@@ -2777,6 +2826,58 @@ async function srcGet(root,px){let g=null;try{if(window.saBook)g=await window.sa
 let speakOn=false;
 const say=t=>{if(!speakOn||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));u.lang='ar-SA';const v=speechSynthesis.getVoices().find(x=>/^ar/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}};
 const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
+try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){} /* start loading the voice list early */
+const isWin=()=>!!(window.desktop&&window.desktop.checkUpdate);
+/* the Windows app may have no Arabic voice: then the 🔈 button is hidden instead of staying silent */
+const canSpeak=()=>{if(!window.speechSynthesis)return false;if(!isWin())return true;try{return speechSynthesis.getVoices().some(v=>/^ar/i.test(v.lang))}catch(e){return false}};
+
+/* ---------- voice in: our own recorder (MediaRecorder) + the Worker's transcription. webkitSpeechRecognition does not work inside Electron (it fails with "network"), so only the Android app keeps its native recogniser (saRec) ---------- */
+const canRec=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+const micErr=e=>{const n=e&&e.name;
+ if(n==='NotAllowedError'||n==='SecurityError')return 'المايكروفون مرفوض. اسمح للتطبيق باستخدامه (إعدادات ويندوز ← الخصوصية ← الميكروفون، أو إذن الموقع في المتصفح) ثم حاول، أو اكتب شرحك.';
+ if(n==='NotFoundError'||n==='OverconstrainedError')return 'لم أجد ميكروفوناً متصلاً بجهازك. وصّل ميكروفوناً أو اكتب شرحك.';
+ if(n==='NotReadableError'||n==='AbortError')return 'لا أستطيع فتح الميكروفون، ربما يستعمله برنامج آخر. أغلقه وحاول، أو اكتب شرحك.';
+ return 'تعذّر تشغيل الميكروفون. اكتب شرحك بدلاً من ذلك.'};
+const b64=blob=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(String(f.result).split(',')[1]||'');f.onerror=()=>no(f.error);f.readAsDataURL(blob)});
+function recorder(btn,onText,note){
+ const LAB='🎤';let mr=null,chunks=[],stream=null,tick=0,cap=0,t0=0;
+ const free=()=>{clearInterval(tick);clearTimeout(cap);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;btn.classList.remove('rec')};
+ const toggle=async()=>{
+  if(mr&&mr.state==='recording'){mr.stop();return}
+  if(navigator.onLine===false){note(E_OFF().message.replace('اضغط «حاول مرة ثانية»','أو اكتب شرحك (التفريغ الصوتي يحتاج الإنترنت)'));return}
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){free();note(micErr(e));return}
+  const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||'';
+  try{mr=new MediaRecorder(stream,mt?{mimeType:mt}:undefined)}catch(e){free();note(micErr(e));return}
+  chunks=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  mr.onerror=()=>{free();btn.textContent=LAB;note('حدث خطأ أثناء التسجيل. حاول مرة ثانية أو اكتب شرحك.')};
+  mr.onstop=async()=>{const mime=(mr.mimeType||mt||'audio/webm').split(';')[0],dur=Date.now()-t0;free();
+   const blob=new Blob(chunks,{type:mime});chunks=[];
+   if(!document.body.contains(btn))return;
+   if(dur<800||blob.size<1500){btn.textContent=LAB;note('لم أسمع صوتاً كافياً. قرّب الميكروفون وتكلّم ثم اضغط إيقاف.');return}
+   btn.disabled=true;btn.textContent='…أفرّغ';note('أحوّل صوتك إلى نص…');
+   try{const t=await ask({audio:{mime,data:await b64(blob)}},TMO);if(document.body.contains(btn)){onText(t);note('')}}
+   catch(e){if(document.body.contains(btn))note(e.kind==='server'||e.kind==='empty'?'لم أفهم الصوت. تكلّم بوضوح وقرّب الميكروفون، أو اكتب شرحك.':e.message)}
+   btn.disabled=false;btn.textContent=LAB};
+  t0=Date.now();mr.start();btn.classList.add('rec');note('🔴 المايك يسجّل الآن… تكلّم ثم اضغط «أوقف وأرسل».');
+  const upd=()=>{if(!document.body.contains(btn)){try{mr.onstop=null;mr.stop()}catch(e){}free();return}const s=Math.round((Date.now()-t0)/1000);btn.textContent='🔴 ⏹ أوقف وأرسل '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};upd();tick=setInterval(upd,500);
+  cap=setTimeout(()=>{if(mr&&mr.state==='recording')mr.stop()},60000)};
+ return toggle}
+/* web browsers: try the browser's own recogniser first; if it is missing or fails (Brave, Firefox, Electron…) fall back to the recorder above and remember it */
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;let srBad=false;
+function webSpeech(btn,onText,note,fallback){
+ if(btn.__sr){try{btn.__sr.stop()}catch(e){}return}
+ let r;try{r=new SRC()}catch(e){srBad=true;fallback();return}
+ r.lang='ar-IQ';r.continuous=true;r.interimResults=false;let txt='',fell=false,shown=false,cap=0;btn.__sr=r;
+ const end=()=>{clearTimeout(cap);btn.__sr=null;btn.classList.remove('rec');btn.textContent='🎤'};
+ r.onstart=()=>{btn.classList.add('rec');btn.textContent='🔴 ⏹ أوقف وأرسل';note('🔴 المايك يسجّل الآن… تكلّم ثم اضغط «أوقف وأرسل».');cap=setTimeout(()=>{try{r.stop()}catch(e){}},60000)};
+ r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)txt+=' '+e.results[i][0].transcript};
+ r.onerror=e=>{const k=e&&e.error;if(k==='aborted')return;
+  if(k==='not-allowed'){shown=true;note(micErr({name:'NotAllowedError'}));return}
+  if(k==='audio-capture'){shown=true;note(micErr({name:'NotFoundError'}));return}
+  if(k==='no-speech'){shown=true;note('لم أسمع كلاماً. قرّب الميكروفون وتكلّم بوضوح.');return}
+  fell=true;srBad=true;end();fallback()}; /* network / service-not-allowed / language-not-supported: this browser cannot recognise speech */
+ r.onend=()=>{if(fell)return;end();if(txt.trim()){onText(txt.trim());note('')}else if(!shown)note('لم أسمع كلاماً. قرّب الميكروفون وتكلّم بوضوح.')};
+ try{r.start()}catch(e){srBad=true;end();fallback()}}
 
 /* ---------- 1) setup ---------- */
 function open(){
@@ -2797,38 +2898,50 @@ function start(d,st){d.__tb=st;
  <div class="tb-chat" id="tb-chat" role="log" aria-live="polite"></div>
  <p class="muted" id="tb-h" style="margin:2px 0"></p>
  <textarea id="tb-in" rows="3" placeholder="اشرح الدرس كأنك تعلّم طالباً أصغر منك… (اكتب أو اضغط 🎤 وتكلّم)" style="width:100%"></textarea>
- <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">${window.saRec?'<button type="button" class="btn" id="tb-mic" aria-label="تكلّم">🎤</button>':''}${window.speechSynthesis?'<button type="button" class="btn" id="tb-spk" aria-pressed="false" title="اسمع أسئلته بالصوت">🔈</button>':''}<button type="button" class="btn primary" id="tb-send">إرسال ➤</button><button type="button" class="btn" id="tb-fin" disabled>🏁 أنهيت التعليم — ولّد البطاقات</button></div>`;
+ <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">${(window.AndroidSR&&window.saRec)||canRec()?'<button type="button" class="btn" id="tb-mic" aria-label="تكلّم بدل الكتابة" title="تكلّم بدل الكتابة">🎤</button>':''}${canSpeak()?'<button type="button" class="btn" id="tb-spk" aria-pressed="false" title="اسمع أسئلته بالصوت">🔈</button>':''}<button type="button" class="btn primary" id="tb-send">إرسال ➤</button><button type="button" class="btn" id="tb-fin" disabled>🏁 أنهيت التعليم — ولّد البطاقات</button></div>`;
  const paint=()=>{const c=$('tb-chat');if(!c||d.__tb!==st)return;
-  c.innerHTML=st.msgs.map(m=>m.r==='me'?`<div class="tb-m me">${lines(m.t)}</div>`:`<div class="tb-m ai"><small>${st.per.e} ${esc(st.per.n)}</small>${lines(m.t)}</div>`).join('')+(st.busy?`<div class="tb-m ai"><small>${st.per.e} ${esc(st.per.n)}</small>…يفكّر</div>`:'');
+  c.innerHTML=st.msgs.map(m=>m.r==='me'?`<div class="tb-m me">${lines(m.t)}</div>`:`<div class="tb-m ai"><small>${st.per.e} ${esc(st.per.n)}</small>${lines(m.t)}</div>`).join('')+(st.busy?`<div class="tb-m ai"><small>${st.per.e} ${esc(st.per.n)}</small><span id="tb-live">${st.live?lines(st.live):`<i class="tb-dots">${esc(st.per.n.split(" ")[0])} تفكر…</i>`}</span></div>`:'');
   c.scrollTop=c.scrollHeight;
   $('tb-pg').style.width=Math.min(100,Math.round(st.asked/GOODQ*100))+'%';
   $('tb-fin').disabled=st.busy||st.asked<1;
-  $('tb-h').textContent=!st.msgs.length?'ابدأ بشرح الدرس بكلماتك أنت.':st.asked>=GOODQ?'أجبت عن أسئلة كافية 👏 تقدر تنهي الآن أو تكمل.':st.asked>=MAXQ?'':'أجب عن سؤاله، وبعد '+(GOODQ-st.asked)+' أسئلة تقريباً أنهِ التعليم.'};
+  const h=$('tb-h');h.textContent=st.err||st.note||(!st.msgs.length?'ابدأ بشرح الدرس بكلماتك أنت.':st.asked>=GOODQ?'أجبت عن أسئلة كافية 👏 تقدر تنهي الآن أو تكمل.':st.asked>=MAXQ?'':'أجب عن سؤاله، وبعد '+(GOODQ-st.asked===1?'سؤال واحد':GOODQ-st.asked===2?'سؤالين':(GOODQ-st.asked)+' أسئلة')+' تقريباً أنهِ التعليم.');
+  h.className=st.err||(st.note&&st.warn)?'tb-err':'muted';h.setAttribute('role',st.err?'alert':'status');
+  $('tb-send').textContent=st.err?'🔁 حاول مرة ثانية':'إرسال ➤'};
+ const note=m=>{st.note=m;st.warn=!!m&&!/^(🔴|أحوّل|…)/.test(m);st.err='';paint()};
  paint();
  const sp=$('tb-spk');if(sp)sp.onclick=()=>{speakOn=!speakOn;sp.setAttribute('aria-pressed',speakOn);sp.textContent=speakOn?'🔊':'🔈';if(!speakOn)hush()};
- const mic=$('tb-mic');if(mic)mic.onclick=()=>{try{saRec(mic,'🎤',t=>{$('tb-in').value=($('tb-in').value+' '+t).trim()})}catch(e){toast('الميكروفون غير متاح هنا، اكتب شرحك')}};
+ const mic=$('tb-mic');if(mic){const add=t=>{const ta=$('tb-in');ta.value=(ta.value+' '+t).trim();st.note='';paint()};
+  if(window.AndroidSR&&window.saRec)mic.onclick=()=>{try{saRec(mic,'🎤',add)}catch(e){note('الميكروفون غير متاح هنا، اكتب شرحك.')}};
+  else{const rt=recorder(mic,add,note);mic.onclick=()=>{if(SRC&&!isWin()&&!srBad&&!(mic.classList.contains('rec')&&!mic.__sr))webSpeech(mic,add,note,rt);else rt()}}}
  const send=async()=>{if(st.busy||d.__tb!==st)return;const ta=$('tb-in'),t=ta.value.trim();
-  if(!st.msgs.length&&t.length<20){$('tb-h').textContent='اشرح بجملتين على الأقل ليسأل عن شيء.';return}
-  if(!t)return;if(st.asked>=MAXQ+2){$('tb-h').textContent='اكتفينا من الأسئلة، اضغط «أنهيت التعليم».';return}
-  hush();st.msgs.push({r:'me',t:t.slice(0,2000)});ta.value='';st.busy=true;paint();
-  try{const a=await turn(st);if(d.__tb!==st)return;st.msgs.push({r:'ai',t:a});st.asked++;say(a)}
-  catch(e){if(d.__tb!==st)return;st.msgs.pop();ta.value=t;$('tb-h').textContent='تعذّر الاتصال الآن، أعد الإرسال. ('+String(e.message||e).slice(0,60)+')'}
+  if(!st.msgs.length&&t.length<20){note('اشرح بجملتين على الأقل ليسأل عن شيء.');return}
+  if(!t){if(st.err)note('اكتب ردّك أولاً ثم اضغط إرسال.');return}
+  if(st.asked>=MAXQ+2){note('اكتفينا من الأسئلة، اضغط «أنهيت التعليم».');return}
+  hush();st.live='';st.err='';st.note='';st.msgs.push({r:'me',t:t.slice(0,2000)});ta.value='';st.busy=true;paint();
+  try{const a=await turn(st,t=>{st.live=t;const n=$('tb-live');if(n){n.innerHTML=lines(t);const c=$('tb-chat');if(c)c.scrollTop=c.scrollHeight}});if(d.__tb!==st)return;st.msgs.push({r:'ai',t:a});st.asked++;say(a)}
+  catch(e){if(d.__tb!==st)return;st.msgs.pop();ta.value=t;st.err=e.message||'تعذّر إكمال الطلب. اضغط «حاول مرة ثانية».'}
   st.busy=false;paint();if(d.__tb===st)ta.focus()};
  $('tb-send').onclick=send;
  $('tb-in').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();send()}});
  $('tb-fin').onclick=()=>{if(st.busy)return;hush();finish(d,st)}}
-/* one question from the younger student; history is always an odd run ending with the learner's message, starting with it too */
-async function turn(st){
- const first=st.msgs.length>7?'\n\nبداية شرح الطالب (للتذكير): '+st.msgs[0].t.slice(0,1200):'';
- const system=st.per.p+'\n\nالطالب الذي يعلّمك هو '+gradeTxt()+' ويشرح لك درس «'+st.topic+'»'+(st.subName?' في مادة '+st.subName:'')+'.'+(st.ref?'\n\nمرجع سرّي لك وحدك لتعرف أين أخطأ أو نسي (لا تنقل منه ولا تذكره):\n'+st.ref.slice(0,3500):'')+first+RULES;
- const tail=st.msgs.slice(-7);
- return (await ask({system,messages:tail.map(m=>({role:m.r==='me'?'user':'assistant',content:m.t})),fast:true,max:200})).replace(/[*_#`]/g,'')}
-
+/* one question from the younger student. Only the last 3 messages are sent (learner, student, learner: always starts and ends with the learner) plus a short summary of what came before; the answer streams in and stops at the first question mark */
+async function turn(st,onLive){
+ const sn=st.subName?' (المادة المختارة في التطبيق: '+st.subName+'، وقد لا تكون دقيقة؛ اعتمد الموضوع أولاً)':'';
+ let sum='';if(st.msgs.length>3){const qs=st.msgs.slice(0,-3).filter(m=>m.r==='ai').slice(-4).map(m=>m.t.slice(0,70));
+  sum='\nملخص ما سبق: بدأ الطالب بشرح «'+st.msgs[0].t.slice(0,250)+'»'+(qs.length?' وسألتَه: '+qs.join(' | ')+' (لا تكرّر هذه الأسئلة)':'')+'.'}
+ const head=st.per.p+RULES+'\nالطالب '+gradeTxt()+' يشرح لك «'+st.topic+'»'+sn+'.'+sum;
+ const room=Math.max(0,3800-head.length-70);
+ const system=head+(st.ref&&room>200?'\nمرجع سرّي لك لتعرف أين أخطأ أو نسي (لا تذكره): '+st.ref.slice(0,room):'');
+ const tail=st.msgs.slice(-3);
+ const clean=t=>t.replace(/[*_#`]/g,'');
+ const cut=t=>{const m=/[؟?]/.exec(t);return m&&m.index>8?t.slice(0,m.index+1):t};
+ const full=await askStream({system,messages:tail.map(m=>({role:m.r==='me'?'user':'assistant',content:m.t}))},t=>{const c=cut(clean(t));onLive&&onLive(c);return c.length<t.length||c.length>400},TMO);
+ return cut(clean(full)).trim()}
 /* ---------- 3) the end: gaps + review cards ---------- */
 async function finish(d,st){
  d.innerHTML=`<h2>🏁 أراجع شرحك…</h2><p class="muted">أقارن ما شرحته بالدرس وأستخرج الثغرات وأصنع البطاقات.</p>`;
  const tr=st.msgs.map(m=>(m.r==='me'?'الطالب المعلّم: ':st.per.n+' (الطالب الأصغر): ')+m.t).join('\n').slice(-7000);
- const system='أنت معلم عراقي خبير ومنصف. طالب '+gradeTxt()+' شرح لطالب أصغر درس «'+st.topic+'»'+(st.subName?' في مادة '+st.subName:'')+'. هذه المحادثة بينهما. قيّم فهم الطالب المعلّم (صحة وكمال) واستخرج ثغراته، ثم صمّم بطاقات مراجعة.'
+ const system='أنت معلم عراقي خبير ومنصف. طالب '+gradeTxt()+' شرح لطالب أصغر درس «'+st.topic+'»'+(st.subName?' (المادة المختارة في التطبيق: '+st.subName+'، وقد لا تكون دقيقة؛ اعتمد الموضوع أولاً)':'')+'. هذه المحادثة بينهما. قيّم فهم الطالب المعلّم (صحة وكمال) واستخرج ثغراته، ثم صمّم بطاقات مراجعة.'
   +(st.ref?'\n\nمرجع الدرس:\n'+st.ref.slice(0,6000):'')
   +'\n\nأجب JSON فقط بهذا الشكل: {"score":0-100,"good":["ما شرحه صحيحاً"],"gaps":["ما نسيه أو أخطأ فيه أو شرحه بغموض، مكتوباً بصيغة صحيحة"],"cards":[{"q":"سؤال مراجعة قصير","a":"جواب صحيح مختصر","gap":true}]}\nالقواعد: good حتى 4 عناصر وgaps حتى 5 عناصر، كل عنصر جملة قصيرة. cards من 5 إلى 8 بطاقات، تبدأ بالثغرات (gap:true) ثم أهم نقاط الدرس (gap:false). الجواب في كل بطاقة صحيح علمياً في حدود 25 كلمة، ولا تكرّر خطأ الطالب أبداً. بالعربية.';
  let R=null,err='';
