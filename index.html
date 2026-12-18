@@ -2520,14 +2520,6 @@ window.fx21={canon,mig,repairLib};
 .fx-fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.25}
 .fx-fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}.fx-fr>span:last-child{padding:0 .2em}
 .fx-sq{white-space:nowrap}.fx-sqi{border-top:1px solid currentColor;padding:0 .1em}
-.fxv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin-top:10px}
-.fxv-card{display:flex;flex-direction:column;gap:4px;text-align:start;padding:0 0 8px;border:1px solid rgba(0,0,0,.12);border-radius:12px;background:var(--card,#fff);color:inherit;font:inherit;cursor:pointer;overflow:hidden;min-width:0}
-.fxv-card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#cfd8dc;display:block}
-.fxv-card b{font-size:.84rem;line-height:1.45;padding:0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.fxv-card small{padding:0 8px;opacity:.75;font-size:.74rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fxv-card.on{outline:3px solid var(--accent,#0e7c86)}
-#fxv-play iframe{display:block;width:min(100%,calc(44vh*16/9));aspect-ratio:16/9;border:0;border-radius:12px;margin:10px auto 0;background:#000}
-#fxv-play .row{margin-top:6px}
 </style>
 <script>
 (function(){
@@ -2684,36 +2676,12 @@ function bar(){const ai=document.querySelector('.ai');if(!ai)return;
  const x=b.querySelector('#fx22-x');if(x)x.onclick=()=>{T=null;scope=null;seq++;bar()};
  b.querySelector('#fx22-v').onclick=()=>videos(T?{topic:T.topic,subjId:T.subjId,subjName:T.subjName}:{})}
 
-/* ---------- (3) explanation videos ---------- */
-const BAD=/غناء|اغني|اغاني|كليب|مسلسل|فيلم|مقلب|تحشيش|رقص|حفل|اهداف|مباراة|بث مباشر|لعبه|لعبة|ببجي|فري فاير|gameplay|trailer|official video/i;
-const IQ=/عراق|iraq|وزاري|الوزاري|بغداد/i;
-async function ytSearch(q){const key='fx22.yt.'+q;
- try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.t<432e5)return c.items}catch(e){}
- const cid=localStorage.getItem('sat.cid')||'';
- const r=await fetch(window.SA_PROXY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({yt:q,cid})}).then(x=>x.json());
- if(r&&r.error)throw new Error(r.error);
- const items=((r&&r.items)||[]).filter(i=>i&&i.id&&!BAD.test(i.title+' '+i.ch));
- items.forEach((x,k)=>x.k=k);items.sort((a,b)=>(IQ.test(b.title+' '+b.ch)?1:0)-(IQ.test(a.title+' '+a.ch)?1:0)||a.k-b.k);
- const out=items.slice(0,6);try{if(out.length)localStorage.setItem(key,JSON.stringify({t:Date.now(),items:out}))}catch(e){}
- return out}
-async function videos(c){
+/* ---------- (3) explanation videos: opens the YouTube search directly (YouTube app on Android, browser on Windows); no API key, no Worker ---------- */
+function videos(c){
  c=c||{};const sn=c.subjName||(c.subjId&&SUBJECTS[c.subjId]?SUBJECTS[c.subjId].name:'');
  let gname='';try{gname=gradeName(c.grade||S.profile.grade)}catch(e){}
- const q=[c.topic,sn,gname,'شرح المنهج العراقي'].filter(Boolean).join(' ');
- const d=openModal('<h2>🎬 فيديوهات الشرح</h2><p class="muted">'+E([sn,c.topic,gname].filter(Boolean).join(' — ')||'اكتب موضوعاً في المساعد ثم افتح الفيديوهات')+'</p><div id="fxv-play"></div><div id="fxv-box" class="fxv-grid"><p class="muted">جارٍ البحث في يوتيوب…</p></div><p class="muted" style="font-size:.78rem;margin-top:10px">نتائج تعليمية فقط (بحث آمن). تُشغَّل داخل التطبيق.</p>',{wide:true});
- const box=document.getElementById('fxv-box');if(!box)return;
- const alt=()=>{box.style.display='block';box.innerHTML='<p>تعذّر جلب الفيديوهات الآن.</p><button class="btn primary" id="fxv-web" type="button">افتح البحث في يوتيوب</button>';const w=document.getElementById('fxv-web');if(w)w.onclick=()=>window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank','noopener')};
- try{const items=await ytSearch(q);if(!document.getElementById('fxv-box'))return;
-  if(!items.length)return alt();
-  box.innerHTML=items.map(i=>'<button type="button" class="fxv-card" data-id="'+E(i.id)+'"><img loading="lazy" alt="" src="'+E(i.thumb)+'"><b>'+E(i.title)+'</b><small>'+E(i.ch)+'</small></button>').join('');
-  box.onclick=e=>{const k=e.target.closest('.fxv-card');if(!k)return;
-   box.querySelectorAll('.fxv-card').forEach(x=>x.classList.toggle('on',x===k));
-   const p=document.getElementById('fxv-play');
-   p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(k.dataset.id)+'?rel=0&modestbranding=1&autoplay=1&hl=ar" title="فيديو الشرح" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="row" style="justify-content:center"><button type="button" class="btn" id="fxv-yt">افتح في يوتيوب</button></div>';
-   document.getElementById('fxv-yt').onclick=()=>window.open('https://www.youtube.com/watch?v='+encodeURIComponent(k.dataset.id),'_blank','noopener');
-   p.scrollIntoView({block:'nearest',behavior:'smooth'})}}
- catch(e){alt()}}
-window.fxVideos=videos;
+ const q=['شرح',c.topic,sn,gname,'منهج عراقي'].filter(Boolean).join(' ');
+ window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank','noopener')}
 
 /* button on the subject page of the library */
 function libBtn(){const r=document.getElementById('mf-kind');if(!r||document.getElementById('fx22-vl'))return;
