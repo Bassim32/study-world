@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.63.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.64.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -2548,7 +2548,7 @@ function photoSolve(){
  <div class="ps-src"><button class="btn" id="ps-cam">📷 كاميرا</button><button class="btn" id="ps-gal">🖼️ معرض</button><button class="btn" id="ps-pdf">📄 PDF</button></div>
  <input id="ps-fc" type="file" accept="image/*" capture="environment" hidden><input id="ps-fg" type="file" accept="image/*" hidden><input id="ps-fp" type="file" accept="application/pdf,.pdf" hidden>
  <div id="ps-pb" class="ps-tools" style="display:none"><span>صفحة</span><input id="ps-pn" type="number" min="1" value="1" style="width:70px"><span id="ps-pt" class="muted"></span></div>
- <div id="ps-cw" style="display:none"><div class="ps-w" id="ps-w"><canvas id="ps-cv" width="4" height="4"></canvas><div class="ps-sel" id="ps-sel"></div></div>
+ <div id="ps-cw" style="display:none"><div class="ps-zb" id="ps-zb"><button class="btn" data-a="m" aria-label="تصغير">−</button><span class="fz-pct" id="ps-zp">100%</span><button class="btn" data-a="p" aria-label="تكبير">＋</button><button class="btn" data-a="f" aria-label="ملاءمة عرض الصفحة">↔ عرض</button></div><div class="ps-w" id="ps-w"><canvas id="ps-cv" width="4" height="4"></canvas><div class="ps-sel" id="ps-sel"></div></div>
   <div class="ps-tools"><span class="muted" style="flex:1 1 100%">اسحب على السؤال فقط لقصّه (اختياري).</span><button class="btn" id="ps-rot">↻ تدوير</button><button class="btn" id="ps-rst">إلغاء القص</button></div></div>
  <label for="ps-s" style="font-weight:700">المادة</label>
  <select id="ps-s" style="width:100%">${subs.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select>
@@ -2569,7 +2569,7 @@ function photoSolve(){
  /* crop box */
  const toC=e=>{const r=cv.getBoundingClientRect();return{x:Math.max(0,Math.min(cv.width,(e.clientX-r.left)*cv.width/r.width)),y:Math.max(0,Math.min(cv.height,(e.clientY-r.top)*cv.height/r.height))}};
  function drawSel(){const r=cv.getBoundingClientRect(),wr=w.getBoundingClientRect();if(!box){sel.style.display='none';return}const k=r.width/cv.width;
-  Object.assign(sel.style,{display:'block',left:(r.left-wr.left+box.x*k)+'px',top:(r.top-wr.top+box.y*k)+'px',width:box.w*k+'px',height:box.h*k+'px'})}
+  Object.assign(sel.style,{display:'block',left:(r.left-wr.left+w.scrollLeft+box.x*k)+'px',top:(r.top-wr.top+w.scrollTop+box.y*k)+'px',width:box.w*k+'px',height:box.h*k+'px'})}
  let st=null;
  w.onpointerdown=e=>{if(!have)return;e.preventDefault();try{w.setPointerCapture(e.pointerId)}catch(x){}st=toC(e);box=null;drawSel()};
  w.onpointermove=e=>{if(!st)return;const p=toC(e);box={x:Math.min(st.x,p.x),y:Math.min(st.y,p.y),w:Math.abs(p.x-st.x),h:Math.abs(p.y-st.y)};drawSel()};
@@ -2577,15 +2577,21 @@ function photoSolve(){
  w.onpointerup=up;w.onpointercancel=up;
  $('ps-rst').onclick=()=>{box=null;drawSel()};
  $('ps-rot').onclick=()=>{if(!have)return;const c=document.createElement('canvas');c.width=cv.height;c.height=cv.width;const x=c.getContext('2d');x.translate(c.width,0);x.rotate(Math.PI/2);x.drawImage(cv,0,0);cv.width=c.width;cv.height=c.height;cx.drawImage(c,0,0);box=null;drawSel()};
- const ready=()=>{have=true;box=null;$('ps-cw').style.display='block';$('ps-go').disabled=false;$('ps-o').innerHTML='';drawSel()};
+ const ready=()=>{have=true;box=null;cv.style.width=(zc.z*100)+'%';$('ps-zp').textContent=Math.round(zc.z*100)+'%';$('ps-cw').style.display='block';$('ps-go').disabled=false;$('ps-o').innerHTML='';drawSel()};
  async function loadImg(f){try{const bm=await createImageBitmap(f),k=Math.min(1,2200/Math.max(bm.width,bm.height));cv.width=Math.round(bm.width*k);cv.height=Math.round(bm.height*k);cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(bm,0,0,cv.width,cv.height);pdf=null;$('ps-pb').style.display='none';ready()}catch(e){toast('تعذّرت قراءة الصورة')}}
- async function showPage(n){const pg=await pdf.getPage(n),v1=pg.getViewport({scale:1}),v=pg.getViewport({scale:Math.min(3,2000/Math.max(v1.width,v1.height))});cv.width=Math.round(v.width);cv.height=Math.round(v.height);cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);await pg.render({canvasContext:cx,viewport:v}).promise;ready()}
+ async function showPage(n){const pg=await pdf.getPage(n),v1=pg.getViewport({scale:1}),v=pg.getViewport({scale:Math.min(3,3200/Math.max(v1.width,v1.height))});cv.width=Math.round(v.width);cv.height=Math.round(v.height);cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);await pg.render({canvasContext:cx,viewport:v}).promise;ready()}
  async function loadPdf(f){try{const lib=await loadPdfJs();pdf=await lib.getDocument({data:await f.arrayBuffer()}).promise;$('ps-pn').max=pdf.numPages;$('ps-pn').value=1;$('ps-pt').textContent='من '+pdf.numPages;$('ps-pb').style.display='flex';await showPage(1)}catch(e){toast('تعذّرت قراءة ملف PDF')}}
  $('ps-pn').onchange=()=>{if(!pdf)return;const n=Math.max(1,Math.min(pdf.numPages,+$('ps-pn').value||1));$('ps-pn').value=n;showPage(n).catch(()=>toast('تعذّر عرض الصفحة'))};
  $('ps-cam').onclick=()=>$('ps-fc').click();$('ps-gal').onclick=()=>$('ps-fg').click();$('ps-pdf').onclick=()=>$('ps-fp').click();
  [$('ps-fc'),$('ps-fg')].forEach(i=>i.onchange=()=>{const f=i.files[0];i.value='';if(f)loadImg(f)});
  $('ps-fp').onchange=()=>{const f=$('ps-fp').files[0];$('ps-fp').value='';if(f)loadPdf(f)};
  window.addEventListener('resize',drawSel);
+ /* zoom: buttons, pinch, Ctrl+wheel, double-tap; the crop box follows the scroll */
+ const zc=window.fxZ.zctl(w,cv,'solve',z=>{cv.style.width=(z*100)+'%';$('ps-zp').textContent=Math.round(z*100)+'%';drawSel()},drawSel);
+ zc.onz=z=>{$('ps-zp').textContent=Math.round(z*100)+'%'};
+ window.fxZ.gestures(w,zc,{onpin:()=>{try{w.dispatchEvent(new PointerEvent('pointercancel',{bubbles:true}))}catch(e){}}});
+ w.addEventListener('scroll',drawSel,{passive:true});
+ $('ps-zb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='m')zc.set(zc.z/1.25);else if(a==='p')zc.set(zc.z*1.25);else zc.fit()};
  /* ---- solve ---- */
  const O=()=>$('ps-o'),status=t=>{O().innerHTML='<span class="muted">'+esc(t)+'</span>'};
  const RULES=(gn,sn,noBook)=>'أنت معلّم عراقي صبور لطالب '+gn+' في مادة «'+sn+'». الصورة المرفقة فيها سؤال الطالب.\n'+
@@ -3159,6 +3165,272 @@ function review(root){
  draw()}
 
 window.fxTB={open,review,due:()=>dueList().length,count:()=>store().length};
+})();
+</script>
+<style>
+/* fx21: PDF viewer */
+.fz{display:flex;flex-direction:column;min-height:0;min-width:0;gap:6px}
+.fz-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fz-bar .btn,.fz-ctl .btn{min-height:36px;min-width:38px;padding:2px 10px}
+.fz-pct{min-width:50px;text-align:center;font-variant-numeric:tabular-nums}
+.fz-ctl{white-space:nowrap;display:inline-flex;align-items:center;gap:5px;flex-wrap:nowrap}
+.fz-pn{width:56px;min-height:34px;text-align:center;padding:2px 6px}
+.fz-sc{contain:inline-size;direction:ltr;overflow:auto;position:relative;touch-action:pan-x pan-y;overscroll-behavior:contain;background:var(--surface2,#2a2b2e);border-radius:12px;-webkit-overflow-scrolling:touch}
+.fz-lib .fz-sc{height:min(74vh,760px)}@media(max-width:640px){.fz-lib .fz-sc{margin-inline:-14px;border-radius:0}}
+.fz-pgs{margin:0 auto;padding:8px 0;width:var(--w,300px);font-size:var(--w,300px)}
+.fz-pg{position:relative;background:#fff;margin:0 0 .012em;border-radius:3px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.fz-pg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fz-pg i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 22px system-ui;color:#0002;font-style:normal;pointer-events:none}
+.zm-present{position:relative}.zp-bar>.row{flex:none}.zp-bar .zp-zoom{display:none!important}
+.fz-float{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:4px;padding:4px 8px;background:rgba(20,21,23,.93);border:1px solid #ffffff22;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.45);direction:ltr;white-space:nowrap;color:#f2f3f5}
+.fz-float .btn{min-height:36px;min-width:38px;padding:2px 8px;border-radius:999px;background:#34363a;border:none;color:#f2f3f5}
+.fz-float .fz-pct{min-width:46px;font-size:.85rem}
+.fz-role{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:6px;max-width:calc(100% - 16px);flex-wrap:wrap;justify-content:center;padding:3px 8px;background:rgba(20,21,23,.93);border:1px solid #ffffff22;border-radius:14px;color:#f2f3f5;font-size:.82rem;direction:rtl}
+.fz-role .btn,.fz-pop .btn{min-height:32px;padding:2px 10px;border-radius:999px;background:#34363a;border:none;color:#f2f3f5;font-size:.82rem}
+.fz-pop{position:absolute;bottom:112px;left:50%;transform:translateX(-50%);z-index:7;display:flex;flex-direction:column;gap:5px;max-height:45%;overflow:auto;padding:8px;background:rgba(20,21,23,.97);border:1px solid #ffffff2a;border-radius:14px;color:#f2f3f5;min-width:170px;direction:rtl}
+.zm-present.fz-full{position:fixed!important;inset:0;z-index:80;border-radius:0!important;width:auto!important;height:auto!important}
+.zm.presenting .zm-tiles,.zm.presenting .zm-tiles.spotlight{width:132px!important;grid-auto-rows:98px!important}
+.zp-stage{touch-action:pan-x pan-y;overscroll-behavior:contain;direction:ltr}
+.zp-stage canvas.zp-ink{max-width:none!important}
+@media(min-width:900px){.dlg:has(.fz-lib){width:min(1060px,96vw)}}
+@media(max-width:640px){.zp-bar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding:6px 8px!important}.zp-bar::-webkit-scrollbar{display:none}.zp-bar .muted{display:none}.zp-bar .zp-name{flex:0 0 auto;max-width:90px}}
+@media(max-width:820px){.zm.presenting .zm-tiles,.zm.presenting .zm-tiles.spotlight{width:auto!important;grid-auto-columns:92px!important;grid-auto-rows:68px!important}}
+.ps20 .ps-w{overflow:auto!important;max-height:62vh;touch-action:none}
+.ps20 .ps-w canvas{max-height:none!important;object-fit:fill!important}
+.ps20 .ps-zb{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 2px}
+</style>
+<script>
+/* ===== fx21: PDF viewer — vertical scroll, pinch / Ctrl+wheel zoom 50–400%, +/−/fit, sharp re-render, saved zoom, room full screen ===== */
+(function(){
+const ZMIN=.5,ZMAX=4,ANDROID=/Android/i.test(navigator.userAgent);
+const BUDGET=ANDROID?14e6:24e6;
+const lsg=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const clamp=z=>Math.max(ZMIN,Math.min(ZMAX,z));
+const dpr=()=>Math.min(3,window.devicePixelRatio||1);
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* canvas -> pdf.js page, so a canvas can be re-rendered sharper later (needed for the room, whose renderer is obfuscated) */
+const REC=new WeakMap();
+async function hook(lib){
+ /* pdf.js exports are read-only, so patch the page prototype through a tiny throw-away document */
+ if(!lib||lib.__fz)return;lib.__fz=1;
+ try{const mini='%PDF-1.1\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 10 10]>>endobj\ntrailer<</Root 1 0 R/Size 4>>\n';
+  const d=await lib.getDocument({data:new TextEncoder().encode(mini)}).promise,pg=await d.getPage(1),P=Object.getPrototypeOf(pg),r=P.render;
+  P.render=function(o){try{if(o&&o.canvasContext)REC.set(o.canvasContext.canvas,this)}catch(e){}return r.apply(this,arguments)};
+  try{d.destroy()}catch(e){}}catch(e){lib.__fz=0;console.warn('fx21 hook',e)}
+}
+const _lp=window.loadPdfJs;
+if(typeof _lp==='function')window.loadPdfJs=async function(){const lib=await _lp.apply(this,arguments);await hook(lib);return lib};
+/* size cap for a canvas: area budget + max side */
+function capScale(s,w1,h1){const px=w1*s*h1*s;if(px>BUDGET)s*=Math.sqrt(BUDGET/px);const side=Math.max(w1,h1)*s;if(side>8192)s*=8192/side;return s}
+async function renderInto(page,cv,s){
+ const vp=page.getViewport({scale:s}),off=document.createElement('canvas');off.width=Math.max(1,Math.round(vp.width));off.height=Math.max(1,Math.round(vp.height));
+ await page.render({canvasContext:off.getContext('2d'),viewport:vp}).promise;
+ if(!cv.isConnected)return false;cv.width=off.width;cv.height=off.height;cv.getContext('2d').drawImage(off,0,0);off.width=off.height=0;return true}
+/* zoom controller around an element inside a scroller; keeps the point under the fingers fixed */
+function zctl(sc,el,key,apply,commit){
+ let z=clamp(+lsg('fxz.'+key,1)||1),t=null;
+ const api={get z(){return z},onz:null,quiet:false,
+  set(nz,cx,cy,u){nz=clamp(nz);if(u==null&&Math.abs(nz-z)<1e-3)return;
+   const sr=sc.getBoundingClientRect(),r=el.getBoundingClientRect();
+   if(cx==null){cx=sr.left+sc.clientWidth/2;cy=sr.top+sc.clientHeight/2}
+   u=u||[(cx-r.left)/(r.width||1),(cy-r.top)/(r.height||1)];
+   if(nz!==z){z=nz;apply(z)}
+   const r2=el.getBoundingClientRect();
+   sc.scrollLeft+=r2.left+u[0]*r2.width-cx;sc.scrollTop+=r2.top+u[1]*r2.height-cy;
+   if(!api.quiet)lss('fxz.'+key,Math.round(z*100)/100);clearTimeout(t);t=setTimeout(()=>commit&&commit(),170);api.onz&&api.onz(z)},
+  anchor(cx,cy){const r=el.getBoundingClientRect();return[(cx-r.left)/(r.width||1),(cy-r.top)/(r.height||1)]},
+  fit(){api.set(1)},
+  dbl(cx,cy){api.set(z<=1.05?2:1,cx,cy)}};
+ return api}
+/* gestures: Ctrl+wheel, two-finger pinch (+pan), double-tap / double-click */
+function gestures(sc,ctl,o){
+ o=o||{};let last=0,tap=null,pin=null;
+ const inkOn=e=>{const t=e.target;return t&&t.classList&&t.classList.contains('zp-ink')&&t.style.pointerEvents==='auto'};
+ sc.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();
+  ctl.set(ctl.z*Math.exp(-e.deltaY*(e.deltaMode===1?.05:.0022)),e.clientX,e.clientY)},{passive:false});
+ const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+ sc.addEventListener('touchstart',e=>{
+  if(e.touches.length===2){const t=e.touches;tap=null;const cx=(t[0].clientX+t[1].clientX)/2,cy=(t[0].clientY+t[1].clientY)/2;
+   pin={d:dist(t),z:ctl.z,u:ctl.anchor(cx,cy),cx,cy};if(o.onpin)o.onpin(e)}
+  else if(e.touches.length===1){pin=null;tap={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),m:false}}
+  else tap=null},{passive:true});
+ sc.addEventListener('touchmove',e=>{
+  if(pin&&e.touches.length===2){if(e.cancelable)e.preventDefault();const t=e.touches,cx=(t[0].clientX+t[1].clientX)/2,cy=(t[0].clientY+t[1].clientY)/2;
+   ctl.set(pin.z*dist(t)/(pin.d||1),cx,cy,pin.u)}
+  else if(tap&&e.touches.length===1&&Math.hypot(e.touches[0].clientX-tap.x,e.touches[0].clientY-tap.y)>10)tap.m=true},{passive:false});
+ sc.addEventListener('touchend',e=>{
+  if(pin){if(e.touches.length<2)pin=null;return}
+  if(!tap||tap.m||e.touches.length||inkOn(e)){tap=null;return}
+  const now=Date.now(),x=tap.x,y=tap.y;
+  if(last&&now-last.t<320&&Math.hypot(x-last.x,y-last.y)<40){last=0;mark();ctl.dbl(x,y)}else last={t:now,x,y};tap=null},{passive:true});
+ let lastD=0;const mark=()=>{lastD=Date.now()};
+ sc.addEventListener('dblclick',e=>{if(Date.now()-lastD<500||inkOn(e))return;e.preventDefault();mark();ctl.dbl(e.clientX,e.clientY)});
+}
+const pct=z=>Math.round(z*100)+'%';
+/* ---------- continuous-scroll viewer (library) ---------- */
+function mount(host,doc,key,cls){
+ const N=doc.numPages;
+ host.innerHTML='<div class="fz '+(cls||'')+'"><div class="fz-bar"><span class="fz-ctl"><button class="btn" data-a="m" aria-label="تصغير">−</button><span class="fz-pct">100%</span><button class="btn" data-a="p" aria-label="تكبير">＋</button><button class="btn" data-a="f" aria-label="ملاءمة عرض الصفحة">↔ عرض</button></span>'+
+  '<span class="fz-ctl"><input class="fz-pn" type="number" min="1" max="'+N+'" value="1" aria-label="رقم الصفحة"><span class="muted">من '+N+'</span></span></div>'+
+  '<div class="fz-sc" tabindex="0"><div class="fz-pgs"></div></div></div>';
+ const sc=host.querySelector('.fz-sc'),pgs=host.querySelector('.fz-pgs'),pc=host.querySelector('.fz-pct'),pn=host.querySelector('.fz-pn');
+ const ratio=new Array(N).fill(0),rs=new Array(N).fill(0),els=[],vis=new Set();let page1=null,base=300,alive=true,busy=false,W=300;
+ for(let i=0;i<N;i++){const d=document.createElement('div');d.className='fz-pg';d.dataset.n=i+1;d.innerHTML='<canvas width="1" height="1"></canvas><i>'+(i+1)+'</i>';pgs.appendChild(d);els.push(d)}
+ const setRatio=(i,r)=>{if(!r||Math.abs(ratio[i]-r)<.004)return;ratio[i]=r;els[i].style.aspectRatio=String(r)};
+ const apply=z=>{base=Math.max(180,Math.min(1100,sc.clientWidth-16));W=base*z;pgs.style.setProperty('--w',W+'px');pc.textContent=pct(z)};
+ const ctl=zctl(sc,pgs,key,apply,()=>{pump()});
+ const pageOf=()=>{const top=sc.scrollTop+sc.clientHeight*.3;let a=0;for(let i=0;i<N;i++){if(els[i].offsetTop<=top)a=i;else break}return a};
+ let sraf=0;sc.addEventListener('scroll',()=>{if(sraf)return;sraf=requestAnimationFrame(()=>{sraf=0;if(document.activeElement!==pn)pn.value=pageOf()+1})},{passive:true});
+ pn.onchange=()=>{const n=Math.max(1,Math.min(N,+pn.value||1));pn.value=n;sc.scrollTop=els[n-1].offsetTop-4};
+ host.querySelector('.fz-bar').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='m')ctl.set(ctl.z/1.25);else if(a==='p')ctl.set(ctl.z*1.25);else if(a==='f')ctl.fit()};
+ sc.addEventListener('keydown',e=>{if(e.target===pn)return;const k=e.key;if(k==='+'||k==='=')ctl.set(ctl.z*1.25);else if(k==='-')ctl.set(ctl.z/1.25);else if(k==='0')ctl.fit();else if(k==='PageDown'){sc.scrollTop+=sc.clientHeight*.9;e.preventDefault()}else if(k==='PageUp'){sc.scrollTop-=sc.clientHeight*.9;e.preventDefault()}});
+ gestures(sc,ctl);
+ const io=new IntersectionObserver(es=>{es.forEach(x=>{const i=+x.target.dataset.n-1;x.isIntersecting?vis.add(i):vis.delete(i)});pump()},{root:sc,rootMargin:'60% 0px 60% 0px'});
+ const wantScale=i=>{const w1=page1.w1,h1=page1.w1/(ratio[i]||page1.r);return capScale(W/w1*dpr(),w1,h1)};
+ async function pump(){
+  if(busy||!alive||!page1)return;busy=true;
+  try{for(let guard=0;guard<80&&alive;guard++){
+   const mid=sc.scrollTop+sc.clientHeight/2;let best=-1,bd=1e12;
+   vis.forEach(i=>{const s=wantScale(i);if(rs[i]&&rs[i]>=s*.9&&rs[i]<=s*1.7)return;const d=Math.abs(els[i].offsetTop+els[i].offsetHeight/2-mid);if(d<bd){bd=d;best=i}});
+   if(best<0)break;
+   const i=best,pg=await doc.getPage(i+1),v1=pg.getViewport({scale:1});setRatio(i,v1.width/v1.height);
+   const s=capScale(W/v1.width*dpr(),v1.width,v1.height),cv=els[i].querySelector('canvas');
+   if(await renderInto(pg,cv,s)){rs[i]=s;const m=els[i].querySelector('i');if(m)m.remove()}else break}
+   /* free canvases far from view */
+   let n=0;for(let i=0;i<N;i++)if(rs[i])n++;
+   if(n>7)for(let i=0;i<N;i++)if(rs[i]){let far=true;vis.forEach(v=>{if(Math.abs(v-i)<=3)far=false});if(far){const c=els[i].querySelector('canvas');c.width=c.height=1;rs[i]=0}}
+  }catch(e){}
+  busy=false;if(alive&&vis.size)setTimeout(()=>{let need=false;vis.forEach(i=>{const s=wantScale(i);if(!(rs[i]&&rs[i]>=s*.9&&rs[i]<=s*1.7))need=true});if(need)pump()},30)}
+ let rzT=0;const ro=new ResizeObserver(()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(!alive)return;const r=(sc.scrollTop+1)/(pgs.offsetHeight||1);apply(ctl.z);sc.scrollTop=r*pgs.offsetHeight-1;pump()},120)});ro.observe(sc);
+ (async()=>{const pg=await doc.getPage(1),v=pg.getViewport({scale:1});page1={w1:v.width,r:v.width/v.height};for(let i=0;i<N;i++){ratio[i]=page1.r;els[i].style.aspectRatio=String(page1.r)}
+  apply(ctl.z);els.forEach(e=>io.observe(e));pump()})();
+ return {destroy(){alive=false;io.disconnect();ro.disconnect()}}}
+/* ---------- library viewer ---------- */
+let cur=null;
+const origShow=window.showPdf;
+window.showPdf=async function(data,name){
+ try{
+  if(!document.querySelector('#viewer'))openModal('<div id="viewer"></div>',{wide:true});
+  const host=document.querySelector('#viewer');if(!host)return;
+  if(cur){cur.destroy();cur=null}
+  host.innerHTML='<p class="muted">جارٍ فتح الملف…</p>';
+  try{host.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+  const lib=await loadPdfJs();const doc=await lib.getDocument({data}).promise;
+  host.innerHTML='<div class="vbar"><b>'+E(name)+'</b></div><div id="fz-h"></div>'+(typeof pdfPicker==='function'?pdfPicker():'');
+  cur=mount(host.querySelector('#fz-h'),doc,'lib','fz-lib');
+  if(typeof bindPdf==='function')bindPdf();
+ }catch(e){
+  const host=document.querySelector('#viewer');
+  if(host){host.innerHTML='<p style="color:var(--bad)">تعذّر فتح الملف داخل التطبيق (قد يكون محميًا أو القارئ لم يُحمَّل). جرّب ملفًا آخر أو المعاينة التوضيحية.</p>'+(typeof pdfPicker==='function'?pdfPicker():'');if(typeof bindPdf==='function')bindPdf()}
+  else if(origShow)return origShow(data,name)}
+};
+/* ---------- shared reading in rooms ---------- */
+let room=null;
+/* ---------- follow-the-presenter sync (same shared/current doc: sy,sx,sz,sp,sv,host,hn — members may already write it) ---------- */
+const VIEWK=['sy','sx','sz','sp','sv','host','hn'];
+let SH=null,PRES=[],free=false,lastFid=null;
+const myUid=()=>window.__NU&&__NU.user&&__NU.user.uid||'';
+const hostUid=()=>SH?(SH.host||SH.byUid||''):'';
+const isHost=()=>!!SH&&!!myUid()&&myUid()===hostUid();
+const following=()=>!!SH&&!isHost()&&!free;
+const rid=()=>window.__GR&&__GR.id;
+const hostOnline=()=>!PRES.length||PRES.some(p=>p.uid===hostUid()&&Date.now()-(p.at||0)<90000);
+function onShared(d){
+ SH=d;const fid=d&&d.fid;if(fid!==lastFid){lastFid=fid;free=false}
+ refreshRole();if(room&&following())room.applyView()}
+function wrapNet(){
+ const N=window.Net;if(!N||N.__fz)return false;N.__fz=1;
+ const ws=N.watchShared,wp=N.watchPresence;
+ /* the room's own renderer rebuilds the whole viewer on every snapshot: hide view-only changes from it */
+ N.watchShared=function(r,cb){let prev;return ws.call(N,r,d=>{try{onShared(d)}catch(e){console.warn('fx21',e)}
+  const k=d?JSON.stringify(Object.keys(d).filter(x=>VIEWK.indexOf(x)<0).sort().map(x=>[x,d[x]])):'null';if(k===prev)return;prev=k;cb(d)})};
+ if(wp)N.watchPresence=function(r,cb){return wp.call(N,r,l=>{PRES=l||[];try{refreshRole()}catch(e){}cb(l)})};
+ return true}
+try{wrapNet()}catch(e){}
+const send=o=>{const N=window.Net,r=rid();if(!N||!r||!N.updateShared)return Promise.resolve();return N.updateShared(r,o).catch(()=>{})};
+function refreshRole(){
+ const sh=document.getElementById('g-shared');if(!sh)return;
+ const old=sh.querySelector('.fz-role');
+ if(!SH||!SH.fid||String(SH.fid).startsWith('board')){if(old)old.remove();return}
+ let r=old;if(!r){r=document.createElement('div');r.className='fz-role';sh.appendChild(r);r.onclick=roleClick}
+ const me=isHost(),hn=SH.hn||SH.by||'المقدّم',can=!me&&(myUid()===SH.byUid||!hostOnline());
+ r.innerHTML=me?'<span>🎙️ أنت المقدّم</span><button class="btn" data-r="pass">تسليم الدور</button>'
+  :'<span>🎙️ '+E(hn)+'</span>'+(free?'<button class="btn" data-r="follow">↩️ اتبع المقدّم</button>':'<button class="btn" data-r="free">🔓 تصفّح حر</button>')+(can?'<button class="btn" data-r="take">تولَّ التقديم</button>':'')}
+function roleClick(e){
+ const b=e.target.closest('button');if(!b)return;const sh=document.getElementById('g-shared'),a=b.dataset.r;
+ const closePop=()=>{const p=sh.querySelector('.fz-pop');if(p)p.remove()};
+ if(a==='free'){free=true;refreshRole()}
+ else if(a==='follow'){free=false;refreshRole();if(room)room.applyView(true)}
+ else if(a==='take'){const n=(window.S&&S.profile&&S.profile.name)||'طالب';send({host:myUid(),hn:n,sv:Date.now()});free=false}
+ else if(a==='pass'){
+  if(sh.querySelector('.fz-pop')){closePop();return}
+  const list=PRES.filter(p=>p.uid&&p.uid!==myUid()&&Date.now()-(p.at||0)<90000);
+  const pop=document.createElement('div');pop.className='fz-pop';
+  pop.innerHTML=list.length?'<b>سلّم الدور إلى:</b>'+list.map(p=>'<button class="btn" data-u="'+E(p.uid)+'" data-n="'+E(p.name||'طالب')+'">'+E(p.name||'طالب')+'</button>').join(''):'<span>لا يوجد طلاب آخرون متصلون الآن</span>';
+  pop.onclick=ev=>{const x=ev.target.closest('button');if(!x)return;send({host:x.dataset.u,hn:x.dataset.n,sv:Date.now()});closePop()};
+  sh.appendChild(pop)}
+}
+function roomEnh(wrap){
+ wrap.dataset.fz='1';
+ const stage=wrap.parentElement,sh=document.getElementById('g-shared');if(!stage||!sh)return;
+ const cv=wrap.querySelector('canvas:not(.zp-ink)');if(!cv)return;
+ const page=REC.get(cv),w1=page?page.getViewport({scale:1}).width:0,h1=page?page.getViewport({scale:1}).height:0;
+ const base=()=>Math.max(180,Math.min(1100,stage.clientWidth-20));
+ const apply=z=>{wrap.style.cssText='position:relative;display:block;margin:0 auto;width:'+Math.round(base()*z)+'px';cv.style.cssText='display:block;width:100%;height:auto;max-width:none';
+  const p=sh.querySelector('.fz-float .fz-pct');if(p)p.textContent=pct(z)};
+ let token=0;
+ const sharpen=async()=>{if(!page||!cv.isConnected)return;const my=++token;
+  const want=capScale(base()*ctl.z/w1*dpr(),w1,h1),have=cv.width/w1;if(have>=want*.92&&have<=want*2.2)return;
+  try{await renderInto(page,cv,want)}catch(e){}};
+ const ctl=zctl(stage,wrap,'room',apply,sharpen);
+ /* floating zoom bar (always reachable, independent of the crowded top bar) */
+ let fl=sh.querySelector('.fz-float');if(!fl){fl=document.createElement('div');fl.className='fz-float';sh.appendChild(fl)}
+ const fsTxt=()=>sh.classList.contains('fz-full')?'🗗':'⛶';
+ fl.innerHTML='<button class="btn" data-a="m" aria-label="تصغير">−</button><span class="fz-pct">'+pct(ctl.z)+'</span><button class="btn" data-a="p" aria-label="تكبير">＋</button><button class="btn" data-a="f" aria-label="ملاءمة عرض الصفحة">↔</button><button class="btn" data-a="s" aria-label="ملء الشاشة">'+fsTxt()+'</button>';
+ fl.onclick=e=>{const bt=e.target.closest('button');if(!bt)return;const a=bt.dataset.a;
+  if(a==='m')ctl.set(ctl.z/1.25);else if(a==='p')ctl.set(ctl.z*1.25);else if(a==='f')ctl.fit();
+  else if(a==='s'){sh.classList.toggle('fz-full');bt.textContent=fsTxt();setTimeout(()=>{apply(ctl.z);sharpen()},60)}};
+ stage.style.cssText+=';touch-action:pan-x pan-y;direction:ltr;overscroll-behavior:contain';
+ apply(ctl.z);sharpen();
+ gestures(stage,ctl,{onpin:()=>{try{const ink=wrap.querySelector('.zp-ink');if(ink)ink.dispatchEvent(new PointerEvent('pointercancel',{bubbles:true}))}catch(e){}}});
+ /* swiping past the end of the page turns the (shared) page */
+ const turn=d=>{const b=document.getElementById(d>0?'sh-next':'sh-prev');if(b&&!b.disabled)b.click()};
+ const atB=()=>stage.scrollTop+stage.clientHeight>=stage.scrollHeight-3,atT=()=>stage.scrollTop<=1;
+ let acc=0,lock=0;
+ stage.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey)return;const now=Date.now();
+  if((e.deltaY>0&&atB())||(e.deltaY<0&&atT())){acc+=e.deltaY;if(Math.abs(acc)>260&&now-lock>700){lock=now;turn(acc>0?1:-1);acc=0}}else acc=0},{passive:true});
+ let ts=null;
+ stage.addEventListener('touchstart',e=>{ts=e.touches.length===1?{y:e.touches[0].clientY,b:atB(),t:atT()}:null},{passive:true});
+ stage.addEventListener('touchend',e=>{if(!ts||e.touches.length)return;const dy=(e.changedTouches[0]||{}).clientY-ts.y;
+  if(ts.b&&atB()&&dy<-80)turn(1);else if(ts.t&&atT()&&dy>80)turn(-1);ts=null},{passive:true});
+ /* presenter view <-> ratios of the page (0..1), so every screen size lines up */
+ const padT=parseFloat(getComputedStyle(stage).paddingTop)||0,padL=parseFloat(getComputedStyle(stage).paddingLeft)||0;
+ const curPage=()=>+((document.getElementById('sh-n')||{}).value)||1;
+ const view=()=>{const s=stage.getBoundingClientRect(),w=wrap.getBoundingClientRect();
+  return{sy:+Math.max(0,(s.top+padT-w.top)/(w.height||1)).toFixed(4),sx:+Math.max(0,(s.left+padL-w.left)/(w.width||1)).toFixed(4),sz:Math.round(ctl.z*100)/100,sp:curPage()}};
+ let lastSent='',pubT=0,lastPub=0;
+ const publish=()=>{pubT=0;if(!isHost()||!wrap.isConnected)return;const v=view(),k=JSON.stringify(v);if(k===lastSent)return;lastSent=k;lastPub=Date.now();send({...v,sv:Date.now()})};
+ const schedule=()=>{if(!isHost()||pubT)return;const wait=Math.max(0,700-(Date.now()-lastPub));pubT=setTimeout(publish,wait)};
+ stage.addEventListener('scroll',schedule,{passive:true});
+ ctl.onz=()=>schedule();
+ const applyView=force=>{
+  if(!wrap.isConnected||!SH||(!force&&!following()))return;if(isHost())return;
+  if(SH.sp!=null&&SH.sp!==curPage())return;
+  if(SH.sz!=null&&Math.abs(SH.sz-ctl.z)>.004){ctl.quiet=true;ctl.set(SH.sz);ctl.quiet=false}
+  const s=stage.getBoundingClientRect(),w=wrap.getBoundingClientRect();
+  const top=stage.scrollTop+(w.top+(SH.sy||0)*w.height)-(s.top+padT),left=stage.scrollLeft+(w.left+(SH.sx||0)*w.width)-(s.left+padL);
+  try{stage.scrollTo({top,left,behavior:'smooth'})}catch(e){stage.scrollTop=top;stage.scrollLeft=left}};
+ room={apply:()=>{if(!wrap.isConnected)return;apply(ctl.z);sharpen()},applyView};
+ refreshRole();
+ if(isHost())setTimeout(()=>{lastSent='';publish()},200);else setTimeout(()=>applyView(),60);
+}
+const scan=()=>{const w=document.querySelector('#sh-stage .zp-wrap:not([data-fz])');if(w)try{roomEnh(w)}catch(e){console.warn('fx21',e)}};
+new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+let rzT=0;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(room)room.apply()},150)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){const sh=document.getElementById('g-shared');if(sh&&sh.classList.contains('fz-full')){sh.classList.remove('fz-full');const b=sh.querySelector('.fz-float [data-a=s]');if(b)b.textContent='⛶';if(room)setTimeout(room.apply,60)}}});
+/* ---------- solve-a-problem screen ---------- */
+window.fxZ={mount,zctl,gestures,hook,REC,capScale,wrapNet,sync:{get SH(){return SH},get free(){return free},isHost,following}};
 })();
 </script>
 </body></html>
