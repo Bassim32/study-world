@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.66.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.68.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -742,7 +742,7 @@ function chip(){const h=document.getElementById('hdr');if(!h||!S.profile)return;
 function themePop(){const o=document.getElementById('fx-pop');if(o){o.remove();return}const p=document.createElement('div');p.className='fx-pop';p.id='fx-pop';
   const sw=t=>PALS.find(x=>x[0]===t[2])?PALS.find(x=>x[0]===t[2])[1]:'#0d7a86';
   p.innerHTML=`<h3>🎨 المظهر</h3><div class="fx-th">${THEMES.map(t=>`<button type="button" data-t="${t[0]}"><i style="background:${sw(t)}"></i>${t[1]}</button>`).join('')}</div>
-  <label class="fx-row"><input type="checkbox" id="fxp-m" ${mascotOn()?'checked':''}> 🦉 الشخصية المرافقة</label><div class="fx-row"><label for="fxp-w">🌦️ طقس الخلفية</label><select id="fxp-w" style="width:auto"><option value="auto">تلقائي حسب الطقس الحقيقي</option><option value="rain">مطر (تجربة)</option><option value="storm">عاصفة رعدية (تجربة)</option><option value="snow">ثلج (تجربة)</option><option value="off">إيقاف</option></select></div><div class="muted" id="fxp-wn" style="font-size:.8rem"></div><label class="fx-row"><input type="checkbox" id="fxp-c" ${lsGet('fx.care','1')!=='0'?'checked':''}> 👀 تذكير راحة العين والماء</label><div class="fx-row"><label><input type="checkbox" id="fxp-n" ${lsGet('fx.nt','0')==='1'?'checked':''}> 🔔 تذكير يومي</label><input type="time" id="fxp-nt" value="${lsGet('fx.nth','17:00')}" style="width:auto"></div><label class="fx-row"><input type="checkbox" id="fxp-s" ${lsGet('fx.stats','1')!=='0'?'checked':''}> 📊 إحصاءات استعمال مجهولة (بلا اسم)</label><div class="fx-row"><label>🌍 شكل الكرة</label><span class="row" style="gap:6px"><button type="button" class="btn" id="fxp-gp">🖼️ صورتي</button><button type="button" class="btn" id="fxp-gc" style="display:${window.fxGlobe&&fxGlobe.on()?'':'none'}">إرجاع الكرة</button></span><input type="file" id="fxp-gf" accept="image/*" hidden></div><div class="muted" style="font-size:.78rem">الصورة تبقى على هذا الجهاز فقط ولا تُرفع.</div><label class="fx-row"><input type="checkbox" id="fxp-g" ${document.body.classList.contains('fx-glass')?'checked':''}> ✨ تأثير الزجاج على البطاقات</label>`;
+  <label class="fx-row"><input type="checkbox" id="fxp-m" ${mascotOn()?'checked':''}> 🦉 الشخصية المرافقة</label><div class="fx-row"><label for="fxp-w">🌦️ طقس الخلفية</label><select id="fxp-w" style="width:auto"><option value="auto">تلقائي حسب الطقس الحقيقي</option><option value="rain">مطر (تجربة)</option><option value="storm">عاصفة رعدية (تجربة)</option><option value="snow">ثلج (تجربة)</option><option value="off">إيقاف</option></select></div><div class="muted" id="fxp-wn" style="font-size:.8rem"></div><label class="fx-row"><input type="checkbox" id="fxp-c" ${lsGet('fx.care','1')!=='0'?'checked':''}> 👀 تذكير راحة العين والماء</label><div class="fx-row"><label><input type="checkbox" id="fxp-n" ${lsGet('fx.nt','0')==='1'?'checked':''}> 🔔 تذكير يومي</label><input type="time" id="fxp-nt" value="${lsGet('fx.nth','17:00')}" style="width:auto"></div><label class="fx-row"><input type="checkbox" id="fxp-s" ${lsGet('fx.stats','0')==='1'?'checked':''}> 📊 إحصاءات استعمال مجهولة (بلا اسم)</label><div class="fx-row"><label>🌍 شكل الكرة</label><span class="row" style="gap:6px"><button type="button" class="btn" id="fxp-gp">🖼️ صورتي</button><button type="button" class="btn" id="fxp-gc" style="display:${window.fxGlobe&&fxGlobe.on()?'':'none'}">إرجاع الكرة</button></span><input type="file" id="fxp-gf" accept="image/*" hidden></div><div class="muted" style="font-size:.78rem">الصورة تبقى على هذا الجهاز فقط ولا تُرفع.</div><label class="fx-row"><input type="checkbox" id="fxp-g" ${document.body.classList.contains('fx-glass')?'checked':''}> ✨ تأثير الزجاج على البطاقات</label>`;
   document.body.appendChild(p);
   p.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=THEMES.find(x=>x[0]===b.dataset.t);S.pal=t[2];S.bg=t[3];S.mode=t[4];S.art=t[5]||'';if(S.mode==='auto')document.documentElement.removeAttribute('data-theme');applyTheme();save()});
   p.querySelector('#fxp-m').onchange=e=>{lsSet('fx.mascot',e.target.checked?'1':'0');mount()};
@@ -1637,7 +1637,7 @@ if(window.__fx8)return;window.__fx8=1;
 const PROXY=window.SA_PROXY||'https://study-ai.bassimjaber8.workers.dev';
 const $=id=>document.getElementById(id);
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
-const on=()=>lsGet('fx.stats','1')!=='0';
+const on=()=>lsGet('fx.stats','0')==='1';
 let Q={},lastN=0,lastI=0;
 function track(n){if(!on())return;Q[n]=(Q[n]||0)+1}
 window.fxTrack=track;
@@ -1938,6 +1938,146 @@ function inject(){const d=document.getElementById('dlg-body'),pw=d&&d.querySelec
 try{document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkPending()});addEventListener('focus',checkPending);setInterval(()=>{if(!document.hidden)checkPending()},30000);setTimeout(checkPending,4000)}catch(e){}
 window.fxEmailCheck=checkPending;
 try{new MutationObserver(inject).observe(document.body,{childList:true,subtree:true})}catch(e){}
+})();
+</script>
+<script>
+/* ===== fx25 (v1.67.0, roadmap phase 1) © Um Al-bnaeen Basim: privacy link + "delete my account" in the account dialog.
+   Deletes (with the student's own token, REST): users/{uid}/devices/*, members/{uid}, users/{uid}, then the Auth account, then everything stored on this device.
+   Messages the student wrote inside group rooms are NOT deleted here (see privacy.html, section 3). ===== */
+(function(){
+if(window.__fx25)return;window.__fx25=1;
+const x=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cfg=()=>Net.getConfig();
+async function idt(m,b){const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+m+'?key='+encodeURIComponent(cfg().apiKey),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok){const c=String((j.error&&j.error.message)||'ERROR').split(' ')[0];const e=new Error(c);e.code=c;throw e}return j}
+function storedRT(){return new Promise(res=>{try{const q=indexedDB.open('firebaseLocalStorageDb');q.onerror=()=>res(null);q.onsuccess=()=>{try{const db=q.result;if(!db.objectStoreNames.contains('firebaseLocalStorage')){res(null);return}const g=db.transaction('firebaseLocalStorage').objectStore('firebaseLocalStorage').getAll();g.onsuccess=()=>{const it=(g.result||[]).find(i=>/^firebase:authUser:/.test(i.fbase_key||''));const v=it&&it.value;res(v&&v.stsTokenManager?v.stsTokenManager.refreshToken:null)};g.onerror=()=>res(null)}catch(e){res(null)}}}catch(e){res(null)}})}
+async function freshToken(email,pw){
+ if(email&&pw){const a=await idt('signInWithPassword',{email,password:pw,returnSecureToken:true});return {tok:a.idToken,uid:a.localId}}
+ const rt=await storedRT();if(!rt){const e=new Error('NO_TOKEN');e.code='NO_TOKEN';throw e}
+ const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(cfg().apiKey),{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(rt)});
+ const j=await r.json().catch(()=>({}));if(!r.ok||!j.id_token){const e=new Error('NO_TOKEN');e.code='NO_TOKEN';throw e}
+ return {tok:j.id_token,uid:j.user_id}}
+const FS=()=>'https://firestore.googleapis.com/v1/projects/'+encodeURIComponent(cfg().projectId)+'/databases/(default)/documents';
+async function fsDel(url,tok){const r=await fetch(url,{method:'DELETE',headers:{authorization:'Bearer '+tok}});if(!r.ok&&r.status!==404){const e=new Error('FS'+r.status);e.code='FS'+r.status;throw e}}
+async function wipeCloud(uid,tok){
+ const dv=await fetch(FS()+'/users/'+encodeURIComponent(uid)+'/devices?pageSize=300',{headers:{authorization:'Bearer '+tok}});
+ if(dv.ok){const j=await dv.json().catch(()=>({}));for(const d of (j.documents||[]))await fsDel('https://firestore.googleapis.com/v1/'+d.name,tok)}
+ await fsDel(FS()+'/members/'+encodeURIComponent(uid),tok);
+ await fsDel(FS()+'/users/'+encodeURIComponent(uid),tok)}
+async function wipeLocal(){
+ try{Net.signOut()}catch(e){}
+ try{if(indexedDB.databases){for(const d of await indexedDB.databases())if(d.name&&d.name!=='firebaseLocalStorageDb')indexedDB.deleteDatabase(d.name)}}catch(e){}
+ try{if(window.caches)for(const k of await caches.keys())await caches.delete(k)}catch(e){}
+ try{if(navigator.serviceWorker)for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}catch(e){}
+ try{localStorage.clear();sessionStorage.clear()}catch(e){}
+ try{indexedDB.deleteDatabase('firebaseLocalStorageDb')}catch(e){}}
+const MSG={INVALID_PASSWORD:'كلمة السر غير صحيحة',INVALID_LOGIN_CREDENTIALS:'كلمة السر غير صحيحة',TOO_MANY_ATTEMPTS_TRY_LATER:'محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة',NO_TOKEN:'انتهت جلسة الدخول. سجّل الدخول من جديد ثم أعد المحاولة',CREDENTIAL_TOO_OLD_LOGIN_AGAIN:'سجّل الدخول من جديد ثم أعد المحاولة',FS403:'لا توجد صلاحية لحذف البيانات. سجّل الدخول من جديد وأعد المحاولة'};
+function curEmail(d){const b=d.querySelector('.muted b[dir=ltr]');return b?b.textContent.trim():''}
+function build(d,pw){
+ const cur=curEmail(d),has=/@/.test(cur),s=document.createElement('div');s.id='fx-delacc';
+ s.style.cssText='display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:12px';
+ s.innerHTML='<a href="privacy.html" target="_blank" rel="noopener">🔒 سياسة الخصوصية</a><button type="button" class="btn" id="da-open" style="color:#c0392b;border-color:#c0392b">🗑️ حذف حسابي نهائياً</button>'
+  +'<form id="da-f" hidden style="display:none;gap:8px"><b style="color:#c0392b">⚠️ لا يمكن التراجع عن هذا</b><span class="muted">سيُحذف حسابك وتقدّمك وبطاقتك العامة وأجهزتك، وكل ما على هذا الجهاز (الكتب والملفات والإعدادات). رسائلك داخل غرف الدراسة قد تبقى حتى يحذف مالك الغرفة غرفته.</span>'
+  +(has?'<label class="f" for="da-p">كلمة السر الحالية</label><input id="da-p" type="password" autocomplete="current-password">':'')
+  +'<label class="f" for="da-w">اكتب كلمة «احذف» للتأكيد</label><input id="da-w" autocomplete="off"><button class="btn" id="da-go" style="color:#c0392b;border-color:#c0392b">احذف حسابي وكل بياناتي</button><span class="muted" id="da-m" role="status"></span></form>';
+ (d.querySelector('#fx-emf')||pw).after(s);
+ const q=id=>s.querySelector('#'+id),f=q('da-f'),m=q('da-m');
+ q('da-open').onclick=()=>{f.hidden=false;f.style.display='grid';q('da-open').style.display='none'};
+ f.onsubmit=async ev=>{ev.preventDefault();
+  if(q('da-w').value.trim()!=='احذف'){m.textContent='اكتب كلمة «احذف» بالضبط للتأكيد.';return}
+  const p=has?q('da-p').value:'';if(has&&!p){m.textContent='اكتب كلمة السر الحالية.';return}
+  const b=q('da-go');b.disabled=true;m.textContent='…جارٍ الحذف، لا تغلق الصفحة';
+  try{const a=await freshToken(has?cur:'',p);
+   await wipeCloud(a.uid,a.tok);
+   await idt('delete',{idToken:a.tok});
+   m.textContent='✅ تم حذف حسابك وبياناتك.';await wipeLocal();
+   setTimeout(()=>{try{location.replace(location.pathname)}catch(e){location.reload()}},1200)
+  }catch(e){m.textContent=(MSG[e.code]||'تعذّر الحذف ('+(e.code||'شبكة')+'). تحقق من الاتصال وأعد المحاولة. إن توقّف الحذف في المنتصف أعد المحاولة بأمان.');b.disabled=false}}}
+function inject(){const d=document.getElementById('dlg-body'),pw=d&&d.querySelector('#cn-pwf');if(!pw||d.querySelector('#fx-delacc'))return;build(d,pw)}
+try{new MutationObserver(inject).observe(document.body,{childList:true,subtree:true})}catch(e){}
+})();
+</script>
+<script>
+/* ===== fx26 (v1.67.0, roadmap phase 1 / H8) © Um Al-bnaeen Basim: no more silent loss of student data.
+   app.js (obfuscated) calls Net.saveUser / Net.getUser, so they are wrapped here, independent of the state's shape:
+   1) a failed save is shown to the student and kept ("pending"), retried when the connection returns;
+   2) at sign-in, an unsaved local version wins over the older cloud copy instead of being overwritten; the cloud copy is kept as a backup;
+   3) account dialog: export / import a JSON backup. (Splitting the 1 MiB document and a full offline queue come in phase 2.) ===== */
+(function(){
+if(window.__fx26||!window.Net)return;window.__fx26=1;
+const PK=u=>'sat.pend.'+u,BK=u=>'sat.cbak.'+u;
+const ls={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}},d:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+function banner(t,ok){let b=document.getElementById('fx26-b');if(!b){b=document.createElement('div');b.id='fx26-b';b.setAttribute('role','status');b.style.cssText='position:fixed;inset-inline:12px;bottom:76px;z-index:99999;padding:10px 14px;border-radius:12px;font-size:.9rem;box-shadow:0 4px 16px #0004;background:#c0392b;color:#fff;text-align:center';document.body.appendChild(b)}
+ b.style.background=ok?'#1e8449':'#c0392b';b.textContent=t;b.hidden=false;clearTimeout(b._t);b._t=setTimeout(()=>{b.hidden=true},ok?3500:9000)}
+const sv=Net.saveUser.bind(Net),gt=Net.getUser.bind(Net);
+let retry=0;
+async function flushPending(){for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||k.indexOf('sat.pend.')!==0)continue;const uid=k.slice(9);let d=null;try{d=JSON.parse(ls.g(k))}catch(e){}
+  if(!d){ls.d(k);continue}
+  try{await sv(uid,d);ls.d(k);banner('✅ تم حفظ تقدّمك على حسابك',true)}catch(e){schedule()}}}
+function schedule(){clearTimeout(retry);retry=setTimeout(flushPending,20000)}
+Net.saveUser=async function(uid,data){
+ try{const n=JSON.stringify(data).length;if(n>900000)banner('⚠️ بياناتك كبيرة جداً ('+Math.round(n/1024)+' ك.ب) وقد يتوقف الحفظ. صدّر نسخة احتياطية من الحساب.')}catch(e){}
+ try{const r=await sv(uid,data);ls.d(PK(uid));return r}
+ catch(e){ls.s(PK(uid),JSON.stringify(data));banner('⚠️ تعذّر حفظ تقدّمك على حسابك. سنعيد المحاولة تلقائياً. لا تمسح بيانات المتصفح قبل ذلك.');schedule();throw e}};
+Net.getUser=async function(uid){
+ const cloud=await gt(uid);
+ const p=ls.g(PK(uid));
+ if(p){let d=null;try{d=JSON.parse(p)}catch(e){}
+  if(d){try{if(cloud)ls.s(BK(uid),JSON.stringify(cloud))}catch(e){}
+   try{await sv(uid,d);ls.d(PK(uid))}catch(e){schedule()}
+   return d}}
+ try{if(cloud){const j=JSON.stringify(cloud);if(j.length<2000000)ls.s(BK(uid),j)}}catch(e){}
+ return cloud};
+addEventListener('online',()=>{flushPending()});setTimeout(flushPending,6000);
+/* export / import in the account dialog */
+function uid(){return new Promise(res=>{try{const q=indexedDB.open('firebaseLocalStorageDb');q.onerror=()=>res('');q.onsuccess=()=>{try{const db=q.result;if(!db.objectStoreNames.contains('firebaseLocalStorage')){res('');return}const g=db.transaction('firebaseLocalStorage').objectStore('firebaseLocalStorage').getAll();g.onsuccess=()=>{const it=(g.result||[]).find(i=>/^firebase:authUser:/.test(i.fbase_key||''));res(it&&it.value&&it.value.uid||'')};g.onerror=()=>res('')}catch(e){res('')}}}catch(e){res('')}})}
+function build(d,anchor){
+ const s=document.createElement('div');s.id='fx26-bk';s.style.cssText='display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:12px';
+ s.innerHTML='<b>💾 نسخة احتياطية لحسابك</b><span class="muted">تصدير بياناتك (تقدّمك وجدولك وملاحظاتك) في ملف، أو استرجاعها منه. لا يشمل الكتب والملفات المخزّنة على الجهاز.</span><div class="row" style="gap:8px"><button type="button" class="btn" id="bk-x">⬇️ تصدير</button><button type="button" class="btn" id="bk-i">⬆️ استيراد</button></div><input type="file" id="bk-f" accept="application/json,.json" hidden><span class="muted" id="bk-m" role="status"></span>';
+ anchor.before(s);const m=s.querySelector('#bk-m');
+ s.querySelector('#bk-x').onclick=async()=>{const u=await uid();if(!u){m.textContent='سجّل الدخول أولاً.';return}
+  try{const data=await gt(u);const b=new Blob([JSON.stringify({app:'study-world',v:1,at:new Date().toISOString(),data},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='study-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);m.textContent='✅ تم التصدير.'}catch(e){m.textContent='تعذّر التصدير. تحقق من الاتصال.'}};
+ s.querySelector('#bk-i').onclick=()=>s.querySelector('#bk-f').click();
+ s.querySelector('#bk-f').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';const u=await uid();if(!f||!u)return;
+  try{const j=JSON.parse(await f.text());if(!j||j.app!=='study-world'||!j.data||typeof j.data!=='object')throw 0;
+   if(!confirm('سيستبدل هذا الملف بيانات حسابك الحالية (تُحفظ نسخة من الحالية على جهازك أولاً). متابعة؟'))return;
+   try{const cur=await gt(u);if(cur)ls.s(BK(u),JSON.stringify(cur))}catch(e){}
+   await sv(u,j.data);m.textContent='✅ تم الاسترجاع. سنعيد تحميل التطبيق…';setTimeout(()=>location.reload(),1200)}catch(e){m.textContent='الملف غير صالح أو تعذّر الحفظ.'}}}
+function inject(){const d=document.getElementById('dlg-body'),a=d&&d.querySelector('#fx-delacc');if(!a||d.querySelector('#fx26-bk'))return;build(d,a)}
+try{new MutationObserver(inject).observe(document.body,{childList:true,subtree:true})}catch(e){}
+})();
+</script>
+<script>
+/* ===== fx27 (v1.67.0, roadmap phase 1) © Um Al-bnaeen Basim: no screenshots / screen recording while the camera is on.
+   Android app: window FLAG_SECURE (AndroidSecure.set). Windows app: setContentProtection (fxSecure.set). Plain browsers cannot block screenshots, so nothing is promised there.
+   Android 14+ also reports capture attempts (window.__scrCap): the student is warned and a message naming them is posted in the room they are in.
+   Windows cannot detect attempts at all (the OS just shows black), and older Android versions neither. ===== */
+(function(){
+if(window.__fx27)return;window.__fx27=1;
+const A=window.AndroidSecure,W=window.fxSecure,can=!!(A||W);
+let noted=0,cur=null,lastCap=0;const live=new Set();
+function setSecure(on){try{A&&A.set(!!on)}catch(e){}try{W&&W.set(!!on)}catch(e){}}
+function toast(t){let b=document.getElementById('fx27-b');if(!b){b=document.createElement('div');b.id='fx27-b';b.setAttribute('role','status');b.style.cssText='position:fixed;inset-inline:12px;top:70px;z-index:99999;padding:10px 14px;border-radius:12px;font-size:.9rem;box-shadow:0 4px 16px #0004;background:#0e7c86;color:#fff;text-align:center';document.body.appendChild(b)}
+ b.textContent=t;b.hidden=false;clearTimeout(b._t);b._t=setTimeout(()=>{b.hidden=true},6000)}
+function refresh(){for(const t of [...live])if(t.readyState==='ended')live.delete(t);
+ const on=live.size>0||!!document.querySelector('iframe[src*="meet.jit.si"]');setSecure(on);return on}
+if(can){setSecure(false);
+ const md=navigator.mediaDevices;
+ if(md&&md.getUserMedia){const orig=md.getUserMedia.bind(md);
+  md.getUserMedia=async function(c){
+   try{const s=await orig(c);
+    if(c&&c.video){s.getVideoTracks().forEach(t=>live.add(t));if(live.size){setSecure(true);if(!noted){noted=1;toast('🔒 التقاط الشاشة وتسجيلها ممنوعان أثناء تشغيل الكاميرا')}}}
+    return s}catch(e){refresh();throw e}}}
+ setInterval(()=>{if(live.size||cur!==null)cur=refresh()},2000)}
+/* remember which room the student is in (the app's own presence heartbeat tells us) */
+try{const b=Net.beat.bind(Net),l=Net.leave.bind(Net);
+ Net.beat=function(n,e,t){window.__fxRoom={id:n,uid:e,name:(t&&t.name)||''};return b(n,e,t)};
+ Net.leave=function(n,e){if(window.__fxRoom&&window.__fxRoom.id===n)window.__fxRoom=null;return l(n,e)}}catch(e){}
+window.__scrCap=function(){
+ const n=Date.now();if(n-lastCap<10000)return;lastCap=n;
+ if(!live.size&&!document.querySelector('iframe[src*="meet.jit.si"]'))return; // only matters while the camera is on
+ const r=window.__fxRoom,nm=(r&&r.name)||(window.S&&S.profile&&S.profile.name)||'أحد الطلاب';
+ toast('⚠️ تم رصد محاولة التقاط الشاشة أثناء الكاميرا. هذا ممنوع.');
+ try{if(r&&r.id&&r.uid)Net.sendMessage(r.id,{uid:r.uid,name:nm,text:'⚠️ '+nm+' حاول التقاط الشاشة أثناء تشغيل الكاميرا'})}catch(e){}};
 })();
 </script>
 <style>
@@ -2544,7 +2684,10 @@ function exportJpeg(cv,box,max){const b=box||{x:0,y:0,w:cv.width,h:cv.height};le
   side=Math.round(side*.78)}
  return out}
 /* ---------- the pop-up ---------- */
+/* v1.68.0 (fx28): the AI helper's 📷 button opens this same pop-up with the picture already loaded (CHAT = {file, back}); the grade-book answer then goes into the helper's conversation (AI.msgs) instead of staying in the pop-up */
+let CHAT=null;
 function photoSolve(){
+ const chat=CHAT;CHAT=null;
  const grade=gradeNow(),country=countryNow(),subs=gradeList();
  const d=openModal(`<div class="ps20"><h2>📷 حلّ مسألة</h2><p class="muted" style="margin:0">صوّر السؤال أو ارفع صورة أو PDF، ثم اسحب على السؤال لقصّه. أحلّه من كتاب وملازم <b>${esc(gName(grade))}</b> بطريقة الكتاب نفسها.</p>
  <div class="ps-src"><button class="btn" id="ps-cam">📷 كاميرا</button><button class="btn" id="ps-gal">🖼️ معرض</button><button class="btn" id="ps-pdf">📄 PDF</button></div>
@@ -2594,6 +2737,7 @@ function photoSolve(){
  window.fxZ.gestures(w,zc,{onpin:()=>{try{w.dispatchEvent(new PointerEvent('pointercancel',{bubbles:true}))}catch(e){}}});
  w.addEventListener('scroll',drawSel,{passive:true});
  $('ps-zb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='m')zc.set(zc.z/1.25);else if(a==='p')zc.set(zc.z*1.25);else zc.fit()};
+ if(chat&&chat.file)loadImg(chat.file);
  /* ---- solve ---- */
  const O=()=>$('ps-o'),status=t=>{O().innerHTML='<span class="muted">'+esc(t)+'</span>'};
  const RULES=(gn,sn,noBook)=>'أنت معلّم عراقي صبور لطالب '+gn+' في مادة «'+sn+'». الصورة المرفقة فيها سؤال الطالب.\n'+
@@ -2635,11 +2779,27 @@ function photoSolve(){
    const u=(qText?'نص السؤال المقروء: '+qText+'\n':'')+(note?'ملاحظة الطالب: '+note+'\n':'')+'حلّ سؤال الصورة.';
    const sol=await ask({system:sys,messages:[{role:'user',content:u}],image:{mime,data:b64},max:2400});
    if(!sol)throw new Error('لم يصل ردّ');
-   lastCtx={sys,u,sol,b64,mime,thumb,sub,note,noBook};show(sol,noBook&&true)
+   lastCtx={sys,u,sol,b64,mime,thumb,sub,note,noBook,qText,sn};show(sol,noBook&&true)
   }catch(e){O().innerHTML='<p style="color:var(--bad)">تعذّر الحل: '+esc(e.message||e)+'</p>'}
   $('ps-go').disabled=false}
+ /* a solved question from the AI helper goes into its conversation (the question as the student's message, the solution with its 📖 source line as the reply); a "not found in the book" / "unclear picture" reply stays in the pop-up so the subject or the picture can be fixed */
+ function toChat(sol){const c=lastCtx;
+  try{const q=String(c.qText||'').replace(/\s+/g,' ').trim().slice(0,300);
+   /* the "زميلك من الذكاء الاصطناعي" card keeps its conversation inside assistant.js, so fx28 sends the question through that card's own form and hands it this solution as the reply */
+   if(chat.peer){if(!(window.fx28&&fx28.peerReady&&fx28.peerReady()))return false;
+    try{fxStudied(4,c.sub)}catch(e){}
+    closeModal();return !!fx28.peerSend('📷 '+(q||('سؤال من صورة'+(c.sn?' — '+c.sn:'')))+(c.note?'\n'+c.note:''),sol)}
+   if(typeof AI!=='object'||!AI||!Array.isArray(AI.msgs))return false;
+   AI.msgs.push({role:'me',text:'📷 '+(q||('سؤال من صورة'+(c.sn?' — '+c.sn:'')))+(c.note?'\n'+c.note:'')});
+   AI.msgs.push({role:'ai',hint:'',full:sol,src:'ai',revealed:false});
+   try{fxStudied(4,c.sub)}catch(e){}
+   if(chat.back&&typeof openAIModal==='function')openAIModal();else closeModal();
+   if(typeof aiRenderAll==='function')aiRenderAll();
+   setTimeout(()=>{try{document.querySelectorAll('.ai-list').forEach(l=>{l.scrollTop=l.scrollHeight})}catch(e){}},60);
+   return true}catch(e){return false}}
  function show(sol,noBook){
   const bad=/^\s*(⚠️|🔍)/.test(sol),c=lastCtx;
+  if(chat&&!bad&&toChat(sol))return;
   O().innerHTML=`<div class="ps-sol">${esc(sol)}</div>`+(bad?`<div class="ps-chk">${/^\s*🔍/.test(sol)?'':'📚 تأكد أن المادة الصحيحة مختارة وأن الكتاب مضاف في المكتبة. '}</div>`:`<div class="ps-chk">🧑‍🏫 راجع الحل مع مدرّسك</div><div class="ps-acts"><button class="btn" id="ps-more">💡 اشرح أكثر</button><button class="btn" id="ps-sim">✏️ حل مشابه للتدريب</button><button class="btn primary" id="ps-sv">💾 احفظ في دفتر أخطائي</button></div><div id="ps-x"></div>`);
   if(bad)return;
   try{fxStudied(4,c.sub)}catch(e){}
@@ -2655,6 +2815,7 @@ function photoSolve(){
   $('ps-sv').onclick=()=>{if(window.saMis)saMis.add({sub:c.sub,thumb:c.thumb,exp:c.sol,note:c.note});toast('حُفظت في دفتر أخطائي')}}
 }
 window.fxMore=window.fxMore||{};window.fxMore.photoSolve=photoSolve;
+window.fxMore.photoSolveChat=(file,back,peer)=>{CHAT={file,back:!!back,peer:!!peer};photoSolve()};
 window.fx20={opts,idOf,refresh:refreshLists,gradeNow,countryNow,rank,toks,nz,pick,state:()=>({grade:gradeNow(),country:countryNow()})};
 })();
 </script>
@@ -2848,7 +3009,7 @@ function prep(ta){const v=ta.value.trim();if(!v||ta.dataset.fxd===v)return;
  else{newTopic(v);scope=null}}
 document.addEventListener('submit',e=>{const f=e.target;if(f&&f.matches&&f.matches('.ai-form')){const ta=f.querySelector('textarea');if(ta)prep(ta)}},true);
 document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&!e.shiftKey&&t&&t.matches&&t.matches('.ai-form textarea'))prep(t)},true);
-document.addEventListener('click',e=>{const t=e.target&&e.target.closest&&e.target.closest('.ai-form button,.sugs .chip[data-sug]');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target&&e.target.closest&&e.target.closest('.ai-form button:not(.fx28-cam),.sugs .chip[data-sug]');if(!t)return;
  if(t.dataset&&t.dataset.sug){newTopic(t.dataset.sug);scope=null;return}
  const ta=t.closest('.ai-form').querySelector('textarea');if(ta)prep(ta)},true);
 document.addEventListener('input',e=>{if(e.target&&e.target.dataset&&e.target.dataset.fxd)delete e.target.dataset.fxd},true);
@@ -3777,6 +3938,62 @@ async function reader(b){
  ov.tabIndex=0;ov.focus()}
 
 window.fxLib={open:libHome,close,books:BOOKS};
+})();
+</script>
+
+<style>
+/* ===== fx28 (v1.68.0): 📷 button in the AI helper ===== */
+.fx28-cam{flex:none;width:48px;min-height:44px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--surface2,transparent);color:inherit;font-size:1.3rem;line-height:1;cursor:pointer}
+.fx28-cam:focus-visible{outline:3px solid var(--accent,#0e7c86);outline-offset:2px}
+#fx28-menu{position:fixed;z-index:100000;display:grid;gap:6px;min-width:190px;padding:8px;border-radius:14px;border:1px solid var(--line);background:var(--bg,#fff);color:var(--ink,inherit);box-shadow:0 8px 28px rgba(0,0,0,.28)}
+#fx28-menu button{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2,transparent);color:inherit;font:inherit;text-align:start;cursor:pointer}
+</style>
+<script>
+/* ===== fx28 (v1.68.0) © Um Al-bnaeen Basim: "📷" next to the text box of the AI helper (المساعد الذكي).
+   Two choices: take a photo / from the gallery. In the Android app the native dialog of MainActivity offers both (one input with capture);
+   everywhere else a small menu offers the two inputs. The picture then goes through the same pop-up as "📷 حلّ مسألة" (crop, subject of the grade,
+   answer from the grade's own book with lesson + page), and the question + solution are added to the helper's conversation (AI.msgs), so follow-ups continue it. ===== */
+(function(){
+if(window.__fx28)return;window.__fx28=1;
+const native=()=>!!(window.AndroidNet||window.AndroidSecure);
+let back=false,peer=false,cam=null,gal=null,PEER=null;
+/* "زميلك من الذكاء الاصطناعي" (assistant.js) keeps its chat in private variables, so the only way to put the grade-book solution into its conversation is through its own form:
+   the question is sent like a typed message, and the next chat request it makes to the Worker is answered locally with the solution (no second AI call). */
+const F=window.fetch.bind(window);
+window.fetch=function(u,o){
+ try{if(PEER){if(Date.now()-PEER.t>90000)PEER=null;
+  else if(String(u)===window.SA_PROXY&&o&&typeof o.body==='string'){const b=JSON.parse(o.body);
+   if(Array.isArray(b.messages)&&!b.fast&&!b.audio&&!b.call&&!b.yt&&!b.tts&&!b.image&&!b.images&&!(typeof AI==='object'&&AI&&AI.busy)){
+    const sol=PEER.sol;PEER=null;return Promise.resolve(new Response(JSON.stringify({text:sol}),{status:200,headers:{'content-type':'application/json'}}))}}}}catch(e){}
+ return F(u,o)};
+const peerBusy=()=>!!document.querySelector('#sa-log .search-dots');
+window.fx28={
+ peerReady:()=>!!(document.getElementById('sa-form')&&document.getElementById('sa-in'))&&!peerBusy(),
+ peerSend:(text,sol)=>{const f=document.getElementById('sa-form'),i=document.getElementById('sa-in');if(!f||!i||peerBusy())return false;
+  PEER={sol:String(sol),t:Date.now()};i.value=text;if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));return true}};
+const mk=c=>{const i=document.createElement('input');i.type='file';i.accept='image/*';if(c)i.setAttribute('capture','environment');i.hidden=true;i.tabIndex=-1;
+ i.onchange=()=>{const f=i.files[0];i.value='';if(f)go(f)};document.body.appendChild(i);return i};
+function go(f){try{if(window.fxMore&&fxMore.photoSolveChat){fxMore.photoSolveChat(f,back,peer);return}}catch(e){console.warn(e)}try{toast('تعذّر فتح حلّ المسائل')}catch(e){}}
+function closeMenu(){const m=document.getElementById('fx28-menu');if(m)m.remove()}
+function menu(btn){closeMenu();const m=document.createElement('div');m.id='fx28-menu';m.setAttribute('role','menu');
+ m.innerHTML='<button type="button" role="menuitem" data-k="c">📷 التقاط صورة</button><button type="button" role="menuitem" data-k="g">🖼️ من المعرض</button>';
+ document.body.appendChild(m);const r=btn.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;
+ m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';m.style.top=Math.max(8,r.top-h-8)+'px';
+ m.onclick=e=>{const b=e.target.closest('button');if(!b)return;closeMenu();(b.dataset.k==='c'?(cam=cam||mk(true)):(gal=gal||mk(false))).click()};
+ const f=m.querySelector('button');if(f)f.focus()}
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('.fx28-cam');
+ if(!b){if(!(e.target&&e.target.closest&&e.target.closest('#fx28-menu')))closeMenu();return}
+ e.preventDefault();
+ peer=!!b.closest('#sa-form');
+ try{if(peer?peerBusy():(typeof AI==='object'&&AI&&AI.busy)){toast('انتظر انتهاء الردّ الحالي');return}}catch(x){}
+ back=!peer&&!!b.closest('#modal');
+ if(native()){(cam=cam||mk(true)).click();return}
+ menu(b)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+function inject(){document.querySelectorAll('.ai-form,#sa-form').forEach(f=>{if(f.querySelector('.fx28-cam'))return;const send=f.querySelector('button');if(!send)return;
+ const b=document.createElement('button');b.type='button';b.className='fx28-cam';b.title='صوّر سؤالك';b.setAttribute('aria-label','صوّر سؤالك لحلّه من كتاب صفك');b.textContent='📷';f.insertBefore(b,send)})}
+try{new MutationObserver(inject).observe(document.body,{childList:true,subtree:true})}catch(e){}
+inject();
 })();
 </script>
 
