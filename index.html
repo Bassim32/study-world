@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.62.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.63.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -1245,10 +1245,11 @@ function notesOpen(ctx){
 }
 function notesPaint(){
  const c=NT.ctx;if(!c)return;const items=Object.entries((NT.doc&&NT.doc.items)||{}).filter(([k,v])=>!v.x).map(([k,v])=>({k,...v})).sort((a,b)=>Object.keys(b.v||{}).length-Object.keys(a.v||{}).length||b.at-a.at);
- const h=`<h2>📚 ملازم الغرفة</h2><div class="row" style="margin-bottom:8px"><button class="btn primary" id="nt-add">➕ شارك ملخصاً</button></div>${items.length?items.map(x=>`<details style="border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0"><summary><b>${esc(x.t)}</b> <span class="muted">— ${esc(x.by)}</span> <span class="pill">👍 ${Object.keys(x.v||{}).length}</span></summary><div style="white-space:pre-wrap;margin:8px 0">${esc(x.b)}</div><div class="row"><button class="btn" data-v="${x.k}">${(x.v||{})[c.uid]?'سحبت تصويتي':'👍 أعجبني'}</button><button class="btn" data-sv="${x.k}">💾 احفظ عندي</button>${x.u===c.uid?`<button class="btn" data-dx="${x.k}">🗑</button>`:''}</div></details>`).join(''):'<p class="muted">لا توجد ملازم بعد. كن الأول!</p>'}`;
+ const h=`<h2>📚 ملازم الغرفة</h2><div class="row" style="margin-bottom:8px;gap:8px;flex-wrap:wrap"><button class="btn primary" id="nt-add">➕ شارك ملخصاً</button><button class="btn primary" id="nt-lib">📎 شارك ملزمة من المكتبة</button></div>${items.length?items.map(x=>`<details style="border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0"><summary><b>${esc(x.t)}</b> <span class="muted">— ${esc(x.by)}</span> <span class="pill">👍 ${Object.keys(x.v||{}).length}</span></summary><div style="white-space:pre-wrap;margin:8px 0">${esc(x.b)}</div><div class="row"><button class="btn" data-v="${x.k}">${(x.v||{})[c.uid]?'سحبت تصويتي':'👍 أعجبني'}</button><button class="btn" data-sv="${x.k}">💾 احفظ عندي</button>${x.u===c.uid?`<button class="btn" data-dx="${x.k}">🗑</button>`:''}</div></details>`).join(''):'<p class="muted">لا توجد ملازم بعد. كن الأول!</p>'}`;
  if(!$('dlg-body')||!NT.open||!$('nt-wrap'))openModal('<div id="nt-wrap"></div>',{wide:true});
  $('nt-wrap').innerHTML=h;
  $('nt-add').onclick=()=>notesAddForm();
+ $('nt-lib').onclick=()=>notesLib();
  $('nt-wrap').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const k=b.dataset.v,has=((NT.doc.items[k]||{}).v||{})[c.uid];Net.gupd(c.id,'notes',{['items.'+k+'.v.'+c.uid]:has?false:1}).catch(()=>{});if(has){delete NT.doc.items[k].v[c.uid];notesPaint()}});
  $('nt-wrap').querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{const x=NT.doc.items[b.dataset.sv];listOf('cs').push({h:x.t,txt:x.b,at:Date.now()});S.cs=S.cs.slice(-20);save();toast('حُفظت في ورقك')});
  $('nt-wrap').querySelectorAll('[data-dx]').forEach(b=>b.onclick=()=>{Net.gupd(c.id,'notes',{['items.'+b.dataset.dx+'.x']:1}).catch(()=>{})});
@@ -1260,6 +1261,38 @@ function notesAddForm(pre){
   const id='n'+Date.now().toString(36),it={t,b,by:c.name,u:c.uid,at:Date.now(),v:{}};
   try{await Net.gupd(c.id,'notes',{['items.'+id]:it})}catch(e){try{await Net.gset(c.id,'notes',{items:{[id]:it}})}catch(e2){toast('تعذّر النشر');return}}
   if(!NT.doc)NT.doc={items:{}};NT.doc.items=NT.doc.items||{};NT.doc.items[id]=it;toast('نُشر في الغرفة ✅');notesPaint()};
+}
+/* v1.63: share a PDF that is already downloaded in the library (room subject + grade) to everybody in the shared reading.
+   Same wire format as the room's "مشاركة ملف PDF" (net-ui): chunks (540000 bytes, base64) + shared/current {fid,n,name,size,page,by,byUid}. */
+async function notesLib(){
+ const c=NT.ctx,w=$('nt-wrap');if(!c||!w)return;
+ w.innerHTML='<h2>📎 شارك ملزمة من المكتبة</h2><p class="muted">جارٍ تحميل ملفاتك…</p>';
+ let room=null,all=[];try{room=await Net.getRoom(c.id)}catch(e){}
+ try{all=await (window.fAll||fAll)()}catch(e){}
+ const subj=room&&room.subject,gr=room&&room.grade,gl=[S.profile&&S.profile.grade,gr,(typeof LIB!=='undefined'&&LIB.grade)].filter(Boolean);
+ const list=all.filter(f=>{const p=String(f.key||'').split('|');return f.blob&&(!subj||p[2]===subj)&&(!gl.length||gl.includes(p[1]))&&(!f.blob.type||/pdf/i.test(f.blob.type)||/\.pdf$/i.test(f.name||''))});
+ const kn=k=>((typeof KINDS!=='undefined'&&KINDS.find(x=>x[0]===k))||['','ملف'])[1];
+ const sn=subj&&typeof SUBJECTS!=='undefined'&&SUBJECTS[subj]?SUBJECTS[subj].name:'';
+ w.innerHTML=`<h2>📎 شارك ملزمة من المكتبة${sn?' — '+esc(sn):''}</h2>${list.length?`<p class="muted">اختر ملفاً ليُعرض للجميع في القراءة المشتركة (يمكن لأي شخص في الغرفة تقليب الصفحات).</p><div style="display:grid;gap:8px">${list.map((f,i)=>`<div class="row" style="justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:8px 12px"><span style="min-width:0"><b style="word-break:break-word">${esc(f.name||'ملف')}</b> <span class="muted">${esc(kn(f.kind))} · ${f.size?(f.size/1048576).toFixed(1)+' م.ب':''}</span></span><button class="btn primary" data-lf="${i}">افتح للجميع</button></div>`).join('')}</div>`:`<p class="muted">لا توجد ملفات PDF منزّلة لمادة هذه الغرفة${gr&&typeof gradeName==='function'?' وصفّها ('+esc(gradeName(gr))+')':''}. أضفها من <b>المكتبة ← ملفاتي</b> أو نزّل الكتاب ثم عُد.</p>`}<div class="row" style="margin-top:10px"><button class="btn" id="nt-lb">رجوع</button></div>`;
+ $('nt-lb').onclick=notesPaint;
+ w.querySelectorAll('[data-lf]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await notesShare(c,list[+b.dataset.lf])}finally{b.disabled=false}});
+}
+async function notesShare(c,f){
+ if(!f||!f.blob)return;
+ if(f.blob.size>14*1048576){toast('الملف أكبر من 14 م.ب. اختر ملفاً أصغر.');return}
+ try{
+  const u8=new Uint8Array(await f.blob.arrayBuffer());
+  if(String.fromCharCode(...u8.subarray(0,4))!=='%PDF'){toast('هذا الملف ليس PDF');return}
+  toast('جارٍ رفع الملزمة للغرفة…');
+  const CH=0x83d60,chunks=[];
+  for(let i=0;i<u8.length;i+=CH){const sub=u8.subarray(i,i+CH);let s='';for(let j=0;j<sub.length;j+=0x8000)s+=String.fromCharCode.apply(null,sub.subarray(j,j+0x8000));chunks.push(btoa(s))}
+  const old=await new Promise(res=>{let done=false,un=null;const fin=v=>{if(done)return;done=true;try{un&&un()}catch(e){}res(v)};try{un=Net.watchShared(c.id,d=>fin(d&&d.fid||null))}catch(e){fin(null)}setTimeout(()=>fin(null),2500)});
+  const fid='f'+Date.now().toString(36);
+  await Net.putChunks(c.id,fid,chunks);
+  await Net.setShared(c.id,{fid,n:chunks.length,name:f.name||'ملزمة.pdf',size:f.blob.size,page:1,by:c.name,byUid:c.uid});
+  if(old)Net.deleteChunks(c.id,old).catch(()=>{});
+  toast('فُتحت الملزمة للجميع ✅');try{closeModal()}catch(e){}
+ }catch(e){toast('تعذّرت المشاركة: '+((e&&e.message)||''))}
 }
 function notesOnDoc(ctx,d){NT.ctx=ctx;NT.doc=d;if(NT.open&&$('nt-wrap')&&!$('nt-t'))notesPaint()}
 /* =========== 7) cheat sheet =========== */
