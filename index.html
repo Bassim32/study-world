@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.68.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.69.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -1961,6 +1961,7 @@ async function fsDel(url,tok){const r=await fetch(url,{method:'DELETE',headers:{
 async function wipeCloud(uid,tok){
  const dv=await fetch(FS()+'/users/'+encodeURIComponent(uid)+'/devices?pageSize=300',{headers:{authorization:'Bearer '+tok}});
  if(dv.ok){const j=await dv.json().catch(()=>({}));for(const d of (j.documents||[]))await fsDel('https://firestore.googleapis.com/v1/'+d.name,tok)}
+ for(const s of ['s0','s1','s2'])await fsDel(FS()+'/users/'+encodeURIComponent(uid)+'/backups/'+s,tok); /* v1.69.0: automatic cloud backups (fixed slots; the rules do not allow listing) */
  await fsDel(FS()+'/members/'+encodeURIComponent(uid),tok);
  await fsDel(FS()+'/users/'+encodeURIComponent(uid),tok)}
 async function wipeLocal(){
@@ -2014,19 +2015,42 @@ async function flushPending(){for(let i=0;i<localStorage.length;i++){const k=loc
   if(!d){ls.d(k);continue}
   try{await sv(uid,d);ls.d(k);banner('✅ تم حفظ تقدّمك على حسابك',true)}catch(e){schedule()}}}
 function schedule(){clearTimeout(retry);retry=setTimeout(flushPending,20000)}
+/* v1.69.0 (phase 2): field-level merge. Every top-level key of the state gets a "last changed" time kept in the saved document under `_ts`
+   (key -> ms). At sign-in the local unsaved copy and the cloud copy are merged key by key: the newer key wins, so work done offline on one device
+   no longer replaces (or is replaced by) work done on another. Granularity is the top-level key; clocks of the two devices are trusted. */
+const SK=u=>'sat.sync.'+u;
+function hs(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return h+':'+s.length}
+function hashes(d){const c={};for(const k in d){if(k==='_ts')continue;try{c[k]=hs(JSON.stringify(d[k]))}catch(e){c[k]='x'}}return c}
+function stamp(uid,data){
+ let st=null;try{st=JSON.parse(ls.g(SK(uid))||'null')}catch(e){}
+ const cur=hashes(data);
+ if(!st||!st.base||!st.ts)st={base:cur,ts:{}};
+ else{const n=Date.now();for(const k in cur)if(st.base[k]!==cur[k])st.ts[k]=n;st.base=cur}
+ ls.s(SK(uid),JSON.stringify(st));
+ const ts=Object.assign({},data._ts||{});for(const k in st.ts)ts[k]=Math.max(ts[k]||0,st.ts[k]);
+ return Object.assign({},data,{_ts:ts})}
+function rebase(uid,d){if(d)ls.s(SK(uid),JSON.stringify({base:hashes(d),ts:Object.assign({},d._ts||{})}))}
+function merge(cloud,local){
+ if(!cloud)return local;if(!local)return cloud;
+ const ct=cloud._ts||{},lt=local._ts||{},out=Object.assign({},cloud),ts=Object.assign({},ct);
+ for(const k in local){if(k==='_ts')continue;if(!(k in cloud)||(lt[k]||0)>(ct[k]||0)){out[k]=local[k];if(lt[k])ts[k]=lt[k]}}
+ out._ts=ts;return out}
+window.__fxSync={stamp,rebase,merge,SK,PK,BK};
 Net.saveUser=async function(uid,data){
  try{const n=JSON.stringify(data).length;if(n>900000)banner('⚠️ بياناتك كبيرة جداً ('+Math.round(n/1024)+' ك.ب) وقد يتوقف الحفظ. صدّر نسخة احتياطية من الحساب.')}catch(e){}
- try{const r=await sv(uid,data);ls.d(PK(uid));return r}
- catch(e){ls.s(PK(uid),JSON.stringify(data));banner('⚠️ تعذّر حفظ تقدّمك على حسابك. سنعيد المحاولة تلقائياً. لا تمسح بيانات المتصفح قبل ذلك.');schedule();throw e}};
+ const d2=stamp(uid,data);
+ try{const r=await sv(uid,d2);ls.d(PK(uid));return r}
+ catch(e){ls.s(PK(uid),JSON.stringify(d2));banner('⚠️ تعذّر حفظ تقدّمك على حسابك. سنعيد المحاولة تلقائياً. لا تمسح بيانات المتصفح قبل ذلك.');schedule();throw e}};
 Net.getUser=async function(uid){
  const cloud=await gt(uid);
  const p=ls.g(PK(uid));
  if(p){let d=null;try{d=JSON.parse(p)}catch(e){}
   if(d){try{if(cloud)ls.s(BK(uid),JSON.stringify(cloud))}catch(e){}
-   try{await sv(uid,d);ls.d(PK(uid))}catch(e){schedule()}
-   return d}}
+   const m=merge(cloud,d);
+   try{await sv(uid,m);ls.d(PK(uid))}catch(e){schedule()}
+   rebase(uid,m);return m}}
  try{if(cloud){const j=JSON.stringify(cloud);if(j.length<2000000)ls.s(BK(uid),j)}}catch(e){}
- return cloud};
+ rebase(uid,cloud);return cloud};
 addEventListener('online',()=>{flushPending()});setTimeout(flushPending,6000);
 /* export / import in the account dialog */
 function uid(){return new Promise(res=>{try{const q=indexedDB.open('firebaseLocalStorageDb');q.onerror=()=>res('');q.onsuccess=()=>{try{const db=q.result;if(!db.objectStoreNames.contains('firebaseLocalStorage')){res('');return}const g=db.transaction('firebaseLocalStorage').objectStore('firebaseLocalStorage').getAll();g.onsuccess=()=>{const it=(g.result||[]).find(i=>/^firebase:authUser:/.test(i.fbase_key||''));res(it&&it.value&&it.value.uid||'')};g.onerror=()=>res('')}catch(e){res('')}}}catch(e){res('')}})}
@@ -2041,8 +2065,76 @@ function build(d,anchor){
   try{const j=JSON.parse(await f.text());if(!j||j.app!=='study-world'||!j.data||typeof j.data!=='object')throw 0;
    if(!confirm('سيستبدل هذا الملف بيانات حسابك الحالية (تُحفظ نسخة من الحالية على جهازك أولاً). متابعة؟'))return;
    try{const cur=await gt(u);if(cur)ls.s(BK(u),JSON.stringify(cur))}catch(e){}
-   await sv(u,j.data);m.textContent='✅ تم الاسترجاع. سنعيد تحميل التطبيق…';setTimeout(()=>location.reload(),1200)}catch(e){m.textContent='الملف غير صالح أو تعذّر الحفظ.'}}}
+   await sv(u,j.data);ls.d(PK(u));ls.d(SK(u));m.textContent='✅ تم الاسترجاع. سنعيد تحميل التطبيق…';setTimeout(()=>location.reload(),1200)}catch(e){m.textContent='الملف غير صالح أو تعذّر الحفظ.'}}}
 function inject(){const d=document.getElementById('dlg-body'),a=d&&d.querySelector('#fx-delacc');if(!a||d.querySelector('#fx26-bk'))return;build(d,a)}
+try{new MutationObserver(inject).observe(document.body,{childList:true,subtree:true})}catch(e){}
+})();
+</script>
+<script>
+/* ===== fx29 (v1.69.0, roadmap phase 2) © Um Al-bnaeen Basim: reliability.
+   1) automatic backups of the student's account document: on this device (IndexedDB `fx29-bk`, last 7 days) and on the account
+      (users/{uid}/backups/s0..s2 = last 3 days; needs firestore.rules.phase4; if the cloud refuses, the device copies still work);
+   2) a list in the account dialog to restore any of them (the current state is kept first as "before last restore");
+   3) error reports to the Worker ({err:{...}}), ONLY when the student turned on the usage-stats option (same consent as fx8): message text with
+      links stripped to host+path, e-mails removed, file name without path, version and platform. No id, no account data. At most 5 per session. ===== */
+(function(){
+if(window.__fx29||!window.Net||!window.__fxSync)return;window.__fx29=1;
+const lsg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const DAY=864e5;
+function idb(){return new Promise((res,rej)=>{try{const q=indexedDB.open('fx29-bk',1);q.onupgradeneeded=()=>q.result.createObjectStore('snaps',{keyPath:'k'});q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}})}
+async function listSnaps(uid){const db=await idb();return new Promise(res=>{const g=db.transaction('snaps').objectStore('snaps').getAll();g.onsuccess=()=>res((g.result||[]).filter(r=>r.uid===uid).sort((a,b)=>b.at-a.at));g.onerror=()=>res([])})}
+async function putSnap(uid,data,day){
+ const json=JSON.stringify(data);if(json.length>4e6)return;
+ const db=await idb();
+ await new Promise((res,rej)=>{const t=db.transaction('snaps','readwrite');t.objectStore('snaps').put({k:uid+'|'+day,uid,day,at:Date.now(),json});t.oncomplete=res;t.onerror=()=>rej(t.error)});
+ const old=(await listSnaps(uid)).filter(r=>r.day!=='pre').slice(7);
+ if(old.length){const t=db.transaction('snaps','readwrite');old.forEach(r=>t.objectStore('snaps').delete(r.k))}}
+async function autoBackup(uid,data){
+ if(window.__fx29nobk||!data||!Object.keys(data).length)return;
+ const now=Date.now();
+ if(now-(+lsg('sat.bk.l.'+uid)||0)>2*36e5){lss('sat.bk.l.'+uid,String(now));try{await putSnap(uid,data,new Date().toISOString().slice(0,10))}catch(e){}}
+ if(now-(+lsg('sat.bk.c.'+uid)||0)>DAY&&Net.saveBackup){lss('sat.bk.c.'+uid,String(now));
+  try{const c=Object.assign({},data,{_bkAt:now});delete c._ts;await Net.saveBackup(uid,'s'+(Math.floor(now/DAY)%3),c)}catch(e){lss('sat.bk.c.'+uid,String(now-DAY+36e5));rep('backup',e&&(e.code||e.message))}}}
+const prev=Net.saveUser;
+Net.saveUser=async function(uid,data){
+ let r;try{r=await prev.apply(this,arguments)}catch(e){rep('save',e&&(e.code||e.message));throw e}
+ autoBackup(uid,data).catch(()=>{});return r};
+/* ---- error reports (only with the stats opt-in) ---- */
+const seen={};let sent=0;
+const VER=((document.querySelector('meta[name="app-version"]')||{}).content||'');
+const PLAT=window.desktop?'win':(window.AndroidNet?'android':'web');
+function rep(kind,msg,src,line){
+ try{if(lsg('fx.stats')!=='1'||sent>=5)return;
+  msg=String(msg==null?'':msg).replace(/https?:\/\/[^\s)'"]+/g,u=>{try{const x=new URL(u);return x.host+x.pathname}catch(e){return 'url'}}).replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g,'<email>').replace(/\s+/g,' ').slice(0,200);
+  if(!msg||/^Script error|ResizeObserver/i.test(msg))return;
+  const f=String(src||'').split('?')[0].split('/').pop().slice(0,40),key=kind+'|'+msg+'|'+line;if(seen[key])return;seen[key]=1;sent++;
+  fetch(window.SA_PROXY||'https://study-ai.bassimjaber8.workers.dev',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({err:{k:kind,m:msg,f,l:+line||0,v:VER,p:PLAT}})}).catch(()=>{})}catch(e){}}
+addEventListener('error',e=>rep('js',e.message,e.filename,e.lineno));
+addEventListener('unhandledrejection',e=>{const r=e.reason;rep('promise',r&&r.message||r,'',0)});
+/* ---- restore list in the account dialog ---- */
+function myUid(){return new Promise(res=>{try{const q=indexedDB.open('firebaseLocalStorageDb');q.onerror=()=>res('');q.onsuccess=()=>{try{const db=q.result;if(!db.objectStoreNames.contains('firebaseLocalStorage')){res('');return}const g=db.transaction('firebaseLocalStorage').objectStore('firebaseLocalStorage').getAll();g.onsuccess=()=>{const it=(g.result||[]).find(i=>/^firebase:authUser:/.test(i.fbase_key||''));res(it&&it.value&&it.value.uid||'')};g.onerror=()=>res('')}catch(e){res('')}}}catch(e){res('')}})}
+const fmt=t=>{try{return new Date(t).toLocaleString('ar-IQ',{dateStyle:'medium',timeStyle:'short'})}catch(e){return new Date(t).toISOString().slice(0,16)}};
+function build(d,anchor){
+ const s=document.createElement('div');s.id='fx29-rs';s.style.cssText='display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:12px';
+ s.innerHTML='<b>🕑 نسخ احتياطية تلقائية</b><span class="muted">يحفظ التطبيق نسخة من حسابك تلقائياً: آخر 7 أيام على هذا الجهاز وآخر 3 أيام على حسابك. اختر نسخة لاسترجاعها (تُحفظ حالتك الحالية قبلها).</span><div id="rs-l" style="display:grid;gap:6px"></div><span class="muted" id="rs-m" role="status"></span>';
+ anchor.after(s);const L=s.querySelector('#rs-l'),M=s.querySelector('#rs-m');
+ (async()=>{const u=await myUid();if(!u){L.textContent='سجّل الدخول لترى النسخ.';return}
+  const items=[];
+  try{for(const r of await listSnaps(u))items.push({t:r.at,label:(r.day==='pre'?'قبل آخر استرجاع — ':'على هذا الجهاز — ')+fmt(r.at),get:()=>JSON.parse(r.json)})}catch(e){}
+  if(Net.getBackup)for(let i=0;i<3;i++){try{const b=await Net.getBackup(u,'s'+i);if(b&&b._bkAt)items.push({t:b._bkAt,label:'على حسابك — '+fmt(b._bkAt),get:()=>{const o=Object.assign({},b);delete o._bkAt;return o}})}catch(e){}}
+  items.sort((a,b)=>b.t-a.t);
+  if(!items.length){L.textContent='لا توجد نسخ بعد. تُنشأ تلقائياً أثناء استعمالك للتطبيق.';return}
+  L.textContent='';
+  items.forEach(it=>{const row=document.createElement('div');row.className='row';row.style.cssText='gap:8px;align-items:center;justify-content:space-between';
+   const sp=document.createElement('span');sp.textContent=it.label;const bt=document.createElement('button');bt.type='button';bt.className='btn';bt.textContent='استرجاع';
+   bt.onclick=async()=>{if(!confirm('سيُستبدل تقدّمك الحالي بهذه النسخة ('+it.label+'). متابعة؟'))return;bt.disabled=true;
+    try{window.__fx29nobk=1;const data=it.get();if(!data||typeof data!=='object')throw 0;
+     try{const cur=await Net.getUser(u);if(cur)await putSnap(u,cur,'pre')}catch(e){}
+     await Net.saveUser(u,data);try{localStorage.removeItem(__fxSync.PK(u));localStorage.removeItem(__fxSync.SK(u))}catch(e){}
+     M.textContent='✅ تم الاسترجاع. سنعيد تحميل التطبيق…';setTimeout(()=>location.reload(),1200)}
+    catch(e){window.__fx29nobk=0;bt.disabled=false;M.textContent='تعذّر الاسترجاع. تحقق من الاتصال وأعد المحاولة.'}};
+   row.append(sp,bt);L.append(row)})})()}
+function inject(){const d=document.getElementById('dlg-body'),a=d&&d.querySelector('#fx26-bk');if(!a||d.querySelector('#fx29-rs'))return;build(d,a)}
 try{new MutationObserver(inject).observe(document.body,{childList:true,subtree:true})}catch(e){}
 })();
 </script>
