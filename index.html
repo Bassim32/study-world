@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.65.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.66.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 
 /* ---- native feel ---- */
@@ -1832,7 +1832,8 @@ const T_=()=>window.fxTools||{},M_=()=>window.fxMore||{};
 const SECTIONS=[
  ['✨ أدوات الدراسة',[['tl-ex','📝 امتحان تجريبي',e=>T_().examMode(e)],['tl-ve','🔊 اشرح لي',e=>T_().voiceExplain(e)],['tl-mm','🧠 خريطة ذهنية',e=>T_().mindMap(e)],['tl-bd','🌙 قبل النوم',e=>T_().bedtime(e)],['tl-cs','📄 ورقة مراجعة',e=>T_().cheat(e)],['tl-nt','📚 ملازم الغرفة',()=>{const c=T_().state().ctx;T_().notesOpen(c&&c.id?c:(window.__duelCtx?window.__duelCtx():null))}],['mb-go','📕 دفتر أخطائي',()=>window.saOpenMis()],['ad-tb','🧒 معلمك الأصغر',()=>window.fxTB.open()],['ad-tc','🃏 بطاقات المراجعة',()=>window.fxTB.review()]]],
  ['📅 التخطيط والمتابعة',[['ad-tt','🗓️ جدول الحصص',()=>{window.fxTT.open();watchPopup()}],['ad-wp','📅 خطتي الأسبوعية',()=>M_().weekPlan()],['tl-gl','🏅 أهدافي',e=>T_().goals(e)],['ad-mr','🖼️ تقريري الشهري',e=>M_().monthReport(e)],['ad-pl','🔗 رابط للأهل',e=>M_().parentLink(e)]]],
- ['🕌 الإسلامي',[['is-q','📖 القرآن الكريم',()=>window.fxIslam.open('q')],['is-d','🤲 الأدعية',()=>window.fxIslam.open('d')],['is-z','🕋 الزيارات',()=>window.fxIslam.open('z')]]],
+ ['🕌 المكتبة الإسلامية',[['is-h','🕌 فتح المكتبة الإسلامية',()=>window.fxIslam.open()]]],
+ ['📚 المكتبة العامة',[['pl-h','📚 فتح المكتبة العامة',()=>window.fxLib.open()]]],
  ['🚀 المزيد',[['ad-ps','📷 حلّ مسألة',e=>M_().photoSolve(e)],['ad-bq','📖 اسأل الكتاب',e=>M_().bookQA(e)],['ad-or','🎤 مراجعة بصوتي',e=>M_().oralReview(e)],['ad-of','📴 بلا إنترنت',e=>M_().offline(e)]]]
 ];
 /* the fx9 pop-up edits the same table: redraw ours when it closes */
@@ -3504,6 +3505,7 @@ async function quran(){
  iS.onchange=()=>{if(mode==='s'){sur=+iS.value;lset('fx22.s',sur)}else{juz=+iS.value;lset('fx22.j',juz)}const au=A.querySelector('audio');if(au){au.pause();au.removeAttribute('src')}draw()};
  o.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{fs=Math.max(18,Math.min(64,fs+(b.dataset.f==='+'?3:-3)));lset('fx22.fs',fs);const t=B.querySelector('.qt');if(t)t.style.fontSize=fs+'px'});
  o.querySelector('#q-n').onclick=ev=>{ev.preventDefault();const t=document.createElement('pre');t.style.cssText='white-space:pre-wrap;direction:ltr;text-align:left;font-size:.8rem;max-width:900px;margin:0 auto';t.textContent=NOTICE;B.innerHTML='';B.appendChild(t)}}
+window.__q22={NAMES,JUZ};
 /* ---------- duas / ziyarat: titles + link to an official source (no text, no audio copied) ---------- */
 function list(title,items){const o=shell(title);
  o.insertAdjacentHTML('beforeend','<div class="bd"><ul class="dl">'+items.map(x=>'<li>'+e_(x)+'</li>').join('')+'</ul>'
@@ -3511,4 +3513,271 @@ function list(title,items){const o=shell(title);
 window.fxIslam={open:k=>k==='q'?quran():k==='d'?list('🤲 الأدعية',['دعاء كميل','دعاء الصباح','دعاء الافتتاح','دعاء التوسل']):list('🕋 الزيارات',['زيارة عاشوراء','زيارة وارث','الزيارة الجامعة الكبيرة','زيارة أمين الله']),close};
 })();
 </script>
+<script>
+/* ===== fx24 (v1.66.0) © Um Al-bnaeen Basim: 🕌 المكتبة الإسلامية (قرآن + تلاوة بتلوين الآية + متابعة القراءة + روابط العتبات) و 📚 المكتبة العامة (كتب قديمة من الملكية العامة من archive.org تُحفظ على جهاز الطالب) ===== */
+(function(){
+if(window.__fx24)return;window.__fx24=1;
+const Q22=window.__q22||{};
+const NAMES=Q22.NAMES,JUZ=Q22.JUZ;
+const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},lset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const jget=(k,d)=>{try{const v=JSON.parse(ls(k,''));return v==null?d:v}catch(e){return d}},jset=(k,v)=>lset(k,JSON.stringify(v));
+const e_=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const norm=s=>String(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
+const CSS=`
+#f24{position:fixed;inset:0;z-index:75;background:Canvas;color:CanvasText;display:flex;flex-direction:column;direction:rtl}
+#f24 *{box-sizing:border-box}
+#f24 button,#f24 select,#f24 input{font:inherit;max-width:100%}
+#f24 select,#f24 input[type=search],#f24 input[type=number]{padding:8px 10px;border-radius:10px}
+#f24 .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid color-mix(in srgb,CanvasText 18%,transparent)}
+#f24 .hd h2{margin:0;font-size:1.15rem;flex:1;min-width:7em}
+#f24 .bd{flex:1;overflow:auto;padding:14px 16px;-webkit-overflow-scrolling:touch}
+#f24 .ft{padding:8px 12px;border-top:1px solid color-mix(in srgb,CanvasText 18%,transparent);font-size:.78rem}
+#f24 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px}
+#f24 .sm{padding:8px 14px;border-radius:12px;border:1px solid color-mix(in srgb,CanvasText 30%,transparent);background:color-mix(in srgb,CanvasText 7%,transparent);color:inherit;cursor:pointer;min-height:40px}
+#f24 .wrap{max-width:980px;margin:0 auto}
+#f24 .big{display:flex;align-items:center;gap:14px;width:100%;min-height:78px;padding:14px 18px;border:0;border-radius:22px;background:var(--c);color:#fff;font-size:1.25rem;font-weight:700;cursor:pointer;text-align:right;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.25);margin:0}
+#f24 .big:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+#f24 .big .ic{font-size:2.2rem;flex:none;line-height:1}
+#f24 .big small{display:block;font-weight:400;font-size:.85rem;opacity:.95;margin-top:3px}
+#f24 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:12px 0}
+#f24 .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+#f24 .cats .big{min-height:92px;flex-direction:column;justify-content:center;text-align:center;gap:6px;font-size:1.1rem;opacity:.72}
+#f24 .cats .big.on{opacity:1;outline:4px solid color-mix(in srgb,var(--c) 40%,Canvas)}
+#f24 h3{margin:16px 0 6px;font-size:1.05rem}
+#f24 .muted{opacity:.75;font-size:.88rem}
+#f24 .qt{font-family:"Amiri Quran","Amiri","Scheherazade New","Traditional Arabic","Noto Naskh Arabic",serif;line-height:2.4;text-align:justify;max-width:900px;margin:0 auto}
+#f24 .qt .sh{text-align:center;font-weight:700;margin:18px 0 6px;font-size:1.15em;border-block:1px solid color-mix(in srgb,CanvasText 25%,transparent);padding:4px}
+#f24 .qt .v{border-radius:10px;padding:2px 3px;cursor:pointer;transition:background .2s}
+#f24 .qt .v.on{background:#facc15;color:#111;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#f24 .qt .vn{font-size:.62em;opacity:.7;white-space:nowrap}
+#f24 audio{width:100%}
+#f24 .bk{--c:#555;border-radius:20px;overflow:hidden;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 7%,Canvas);display:flex;flex-direction:column}
+#f24 .bk .top{display:flex;gap:10px;align-items:center;background:var(--c);color:#fff;padding:10px 12px}
+#f24 .bk .cv{width:54px;height:72px;border-radius:8px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:1.8rem;overflow:hidden;flex:none}
+#f24 .bk .cv img{width:100%;height:100%;object-fit:cover}
+#f24 .bk .top b{font-size:1.02rem;line-height:1.5}
+#f24 .bk .in{padding:10px 12px;display:grid;gap:8px;font-size:.88rem}
+#f24 .bk .src{opacity:.78;font-size:.78rem;line-height:1.6}
+#f24 .bk .go{padding:12px 14px;border-radius:14px;border:0;background:var(--c);color:#fff;font-weight:700;cursor:pointer;font-size:1rem;min-height:46px}
+#f24 .bar{height:8px;border-radius:99px;background:color-mix(in srgb,CanvasText 15%,transparent);overflow:hidden}
+#f24 .bar i{display:block;height:100%;background:var(--c)}
+#f24 .rd{flex:1;overflow:auto;text-align:center;padding:8px;background:color-mix(in srgb,CanvasText 10%,Canvas)}
+#f24 .rd canvas{background:#fff;max-width:none;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+`;
+let ov=null,onClose=null,au=null;
+function shell(title,back){
+ close(true);
+ if(!document.getElementById('f24-css')){const s=document.createElement('style');s.id='f24-css';s.textContent=CSS;document.head.appendChild(s)}
+ ov=document.createElement('div');ov.id='f24';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',title);
+ ov.innerHTML='<div class="hd">'+(back?'<button class="sm" data-b aria-label="رجوع">→ رجوع</button>':'')+'<button class="sm" data-x aria-label="إغلاق">✕ إغلاق</button><h2>'+e_(title)+'</h2></div>';
+ document.body.appendChild(ov);
+ ov.querySelector('[data-x]').onclick=()=>close();
+ if(back)ov.querySelector('[data-b]').onclick=()=>{close(true);back()};
+ return ov}
+function close(keep){const a=ov&&ov.querySelector('audio');if(a){a.pause();a.removeAttribute('src');a.load()}if(ov){ov.remove();ov=null}if(typeof onClose==='function'){const f=onClose;onClose=null;try{f()}catch(e){}}}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ov&&!ov.querySelector('.rd'))close()});
+const big=(c,ic,t,s,id,tag,href)=>(href?'<a class="big" style="--c:'+c+'" href="'+href+'" target="_blank" rel="noopener"'+(id?' id="'+id+'"':'')+'>':'<button type="button" class="big" style="--c:'+c+'"'+(id?' id="'+id+'"':'')+'>')+'<span class="ic">'+ic+'</span><span>'+t+(s?'<small>'+s+'</small>':'')+'</span>'+(href?'</a>':'</button>');
+
+/* =====================  🕌 المكتبة الإسلامية  ===================== */
+let QD=null,NOTE='',RC=null,RD=null;const TMC={};
+async function loadQ(){if(QD)return QD;const t=await (await fetch('quran-uthmani.txt')).text();const q={},nt=[];
+ for(const ln of t.split(/\r?\n/)){const m=/^(\d+)\|(\d+)\|(.+)$/.exec(ln);if(m){(q[+m[1]]=q[+m[1]]||[])[+m[2]-1]=m[3]}else if(ln[0]==='#')nt.push(ln.replace(/^#\s?/,''))}
+ NOTE=nt.join('\n').replace(/^=+\n?|\n?=+$/g,'').trim();return QD=q}
+const loadR=async()=>RC||(RC=((await (await fetch('https://www.mp3quran.net/api/v3/reciters?language=ar')).json()).reciters)||[]);
+const slash=u=>String(u).replace(/\/?$/,'/');
+/* ayah-timing files published by mp3quran.net: map "reciter folder" → timing id */
+const loadRD=async()=>{if(RD)return RD;try{const a=await (await fetch('https://www.mp3quran.net/api/v3/ayat_timing/reads')).json();RD=new Map(a.map(x=>[slash(x.folder_url),x.id]))}catch(e){RD=new Map()}return RD};
+const timing=async(rid,s)=>{const k=rid+':'+s;if(TMC[k])return TMC[k];const a=await (await fetch('https://www.mp3quran.net/api/v3/ayat_timing?surah='+s+'&read='+rid)).json();
+ return TMC[k]=(Array.isArray(a)?a:[]).filter(x=>x.ayah>=1&&isFinite(x.start_time)&&isFinite(x.end_time)).map(x=>({a:+x.ayah,s:+x.start_time,e:+x.end_time}))};
+const IRAQI=['أكرم العلاقمي','مصطفى رعد العزاوي','رعد محمد الكردي','بيشه وا قادر الكردي','شيرزاد عبدالرحمن طاهر','وليد الدليمي'];
+
+function islamHub(){
+ const o=shell('🕌 المكتبة الإسلامية');const last=jget('fx24.q',null);
+ o.insertAdjacentHTML('beforeend','<div class="bd"><div class="wrap">'
+  +(last&&NAMES&&NAMES[last.s-1]?'<div style="margin-bottom:12px">'+big('#0f766e','📍','أكمل القراءة','سورة '+e_(NAMES[last.s-1])+' — آية '+ar(last.a+1),'is-go')+'</div>':'')
+  +'<div class="grid">'
+  +big('#15803d','📖','القرآن الكريم','بالسور والأجزاء + تكبير الخط + التلاوة بتلوين الآية','is-q')
+  +big('#6d28d9','🤲','الأدعية','دعاء كميل والصباح والافتتاح…','is-d')
+  +big('#0e7490','🕋','الزيارات','عاشوراء والجامعة وأمين الله…','is-z')
+  +big('#b45309','🕌','تلاوات من العتبات المقدسة','روابط المواقع الرسمية للعتبتين الحسينية والعباسية','is-s')
+  +big('#475569','🔗','مكتبات خارجية','روابط للمواقع الرسمية للمكتبات الإسلامية','is-e')
+  +'</div></div></div>');
+ const g=id=>o.querySelector('#'+id);
+ if(g('is-go'))g('is-go').onclick=()=>quran();
+ g('is-q').onclick=()=>quran();g('is-d').onclick=()=>soon('🤲 الأدعية');g('is-z').onclick=()=>soon('🕋 الزيارات');g('is-s').onclick=shrines;g('is-e').onclick=extLibs}
+/* external libraries: links only (opened on the official sites; nothing is downloaded or copied into the app) */
+const EXT=[['#0f766e','📚','المكتبة الشاملة','الموقع الرسمي','https://shamela.ws/'],
+ ['#b45309','🕌','المكتبة الحسينية','العتبة الحسينية المقدسة','https://imamhussain.org/library'],
+ ['#be123c','📜','مكتبة ودار مخطوطات العتبة العباسية','العتبة العباسية المقدسة','https://www.alkafeel.net/library'],
+ ['#6d28d9','📖','شبكة رافد','تراث آل البيت عليهم السلام','https://rafed.net/']];
+function extLibs(){const o=shell('🔗 مكتبات خارجية',islamHub);
+ o.insertAdjacentHTML('beforeend','<div class="bd"><div class="wrap"><p class="muted">روابط فقط: تُفتح المواقع الرسمية، ولا يُحمَّل أو يُنسخ أي كتاب منها داخل التطبيق. المحتوى مسؤولية أصحاب هذه المواقع، فاطلب مساعدة وليّ أمرك عند الحاجة.</p><div class="grid">'
+  +EXT.map(x=>big(x[0],x[1],x[2],x[3],'','',x[4])).join('')+'</div></div></div>')}
+function soon(title){const o=shell(title,islamHub);
+ o.insertAdjacentHTML('beforeend','<div class="bd"><div class="wrap" style="text-align:center;padding:40px 8px"><div style="font-size:4rem">⏳</div><h3 style="font-size:1.5rem">قريباً إن شاء الله</h3><p class="muted">سنضيف هذا القسم بعد اعتماد مصدر مجاني ومرخَّص لنصوصه.</p></div></div>')}
+function shrines(){const o=shell('🕌 تلاوات من العتبات المقدسة',islamHub);
+ o.insertAdjacentHTML('beforeend','<div class="bd"><div class="wrap"><p class="muted">روابط فقط: تُفتح المواقع الرسمية في المتصفح، ولا يُحمَّل أو يُنسخ أي ملف منها داخل التطبيق.</p><div class="grid">'
+  +big('#b45309','🕌','العتبة الحسينية المقدسة','الموقع الرسمي','', '', 'https://imamhussain.org/arabic')
+  +big('#be123c','🕌','العتبة العباسية المقدسة','شبكة الكفيل العالمية','', '', 'https://home.alkafeel.net/?lang=ar')
+  +big('#0f766e','📖','بوابة القرآن — العتبة العباسية','الموقع الرسمي','', '', 'https://quran.alkafeel.net/')
+  +'</div></div></div>')}
+
+async function quran(){
+ const o=shell('📖 القرآن الكريم',islamHub);
+ o.insertAdjacentHTML('beforeend','<div class="bd"><p>جارٍ التحميل…</p></div>');
+ let q;try{q=await loadQ()}catch(e){o.querySelector('.bd').innerHTML='<p>تعذّر تحميل نص القرآن. تأكد من الاتصال بالإنترنت وأعد المحاولة.</p>';return}
+ const last=jget('fx24.q',null);
+ let mode='s',sur=last&&q[last.s]?last.s:+ls('fx22.s',1)||1,juz=+ls('fx22.j',1)||1,fs=+ls('fx24.fs',28)||28;
+ const startAyah=last&&last.s===sur?last.a:0;
+ o.innerHTML='<div class="hd"><button class="sm" data-b>→ رجوع</button><button class="sm" data-x>✕</button><h2>📖 القرآن الكريم</h2>'
+  +'<select id="q-m" aria-label="نمط القراءة"><option value="s">حسب السور</option><option value="j">حسب الأجزاء</option></select>'
+  +'<select id="q-i" aria-label="السورة أو الجزء"></select>'
+  +'<button class="sm" data-f="-" aria-label="تصغير الخط">أ−</button><button class="sm" data-f="+" aria-label="تكبير الخط">أ＋</button></div>'
+  +'<div class="row" id="q-a"></div><div class="bd" id="q-b"></div>'
+  +'<div class="ft">نص القرآن: <b>Tanzil Project</b> — <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a> (CC BY 3.0، يُعرض كما هو دون تعديل). <a href="#" id="q-n">إشعار الحقوق</a>. التلاوات وتوقيت الآيات: <a href="https://mp3quran.net" target="_blank" rel="noopener">mp3quran.net</a> — بثّ مباشر بلا تنزيل.</div>';
+ o.querySelector('[data-x]').onclick=()=>close();o.querySelector('[data-b]').onclick=()=>{close(true);islamHub()};
+ const mS=o.querySelector('#q-m'),iS=o.querySelector('#q-i'),B=o.querySelector('#q-b'),A=o.querySelector('#q-a');
+ const fill=()=>{iS.innerHTML=mode==='s'?NAMES.map((n,i)=>'<option value="'+(i+1)+'">'+ar(i+1)+'. سورة '+e_(n)+'</option>').join(''):JUZ.map((_,i)=>'<option value="'+(i+1)+'">الجزء '+ar(i+1)+'</option>').join('');iS.value=mode==='s'?sur:juz};
+ const verse=(s,a)=>'<span class="v" data-s="'+s+'" data-a="'+a+'">'+e_(q[s][a])+'</span> <span class="vn">﴿'+ar(a+1)+'﴾</span> ';
+ let hi=null,TM=null,playSur=0,fol=null;
+ const draw=(ayah)=>{let h='<div class="qt" style="font-size:'+fs+'px">';
+  if(mode==='s'){h+='<div class="sh">سورة '+e_(NAMES[sur-1])+'</div>';for(let a=0;a<q[sur].length;a++)h+=verse(sur,a)}
+  else{const st=JUZ[juz-1],en=JUZ[juz]||[115,1];let s=st[0],a=st[1]-1;
+   while(s<en[0]||(s===en[0]&&a<en[1]-1)){if(s>114)break;if(a===0||(s===st[0]&&a===st[1]-1))h+='<div class="sh">سورة '+e_(NAMES[s-1])+'</div>';h+=verse(s,a);a++;if(a>=q[s].length){s++;a=0}}}
+  B.innerHTML=h+'</div>';hi=null;B.scrollTop=0;
+  if(ayah>0){const el=B.querySelector('.v[data-a="'+ayah+'"]');if(el)el.scrollIntoView({block:'start'})}
+  audioBar()};
+ /* remember the first verse on screen (surah + ayah) */
+ let tm=0;const savePos=()=>{const top=B.getBoundingClientRect().top+4;for(const el of B.querySelectorAll('.v')){if(el.getBoundingClientRect().bottom>top){jset('fx24.q',{s:+el.dataset.s,a:+el.dataset.a});if(mode==='s')lset('fx22.s',el.dataset.s);return}}};
+ B.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(savePos,350)});
+ const mark=(s,a)=>{const el=B.querySelector('.v[data-s="'+s+'"][data-a="'+(a-1)+'"]');if(el===hi)return;if(hi)hi.classList.remove('on');hi=el;if(el){el.classList.add('on');if(fol&&fol.checked)el.scrollIntoView({block:'center',behavior:'smooth'})}};
+ const clearMark=()=>{if(hi){hi.classList.remove('on');hi=null}};
+ const audioBar=async()=>{
+  if(mode!=='s'){A.innerHTML='<span class="muted">التلاوة متاحة في نمط «حسب السور».</span>';return}
+  A.innerHTML='<span>🎧 جارٍ تحميل قائمة القرّاء…</span>';
+  let rs,rd;try{[rs,rd]=await Promise.all([loadR(),loadRD()])}catch(e){A.innerHTML='<span class="muted">تعذّر تحميل قائمة القرّاء (يلزم اتصال بالإنترنت).</span>';return}
+  const opts=[];for(const r of rs)for(const m of (r.moshaf||[])){if((','+m.surah_list+',').indexOf(','+sur+',')>=0){const srv=slash(m.server),rid=rd.get(srv)||0,iq=IRAQI.indexOf(r.name)>=0;
+   opts.push({v:r.id+':'+m.id,t:r.name+' — '+m.name,u:srv+String(sur).padStart(3,'0')+'.mp3',rid,g:iq?0:rid?1:2})}}
+  opts.sort((x,y)=>x.g-y.g);
+  const cur=ls('fx24.rc','');
+  A.innerHTML='<input id="q-rf" type="search" placeholder="🔎 ابحث عن قارئ" aria-label="بحث عن قارئ" style="width:9em"><select id="q-r" aria-label="القارئ" style="flex:1;min-width:10em"></select><button class="sm" id="q-p">▶ تشغيل السورة</button><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="q-f" checked> متابعة الآية</label><audio controls preload="none"></audio><div class="muted" id="q-s" style="flex-basis:100%"></div>';
+  const rS=A.querySelector('#q-r'),rF=A.querySelector('#q-rf'),sS=A.querySelector('#q-s');au=A.querySelector('audio');fol=A.querySelector('#q-f');
+  const GN=['🇮🇶 قرّاء عراقيون','✅ مع تلوين الآيات','🔤 النص فقط (بلا تلوين)'];
+  const fl=()=>{const f=norm(rF.value),sel=rS.value||cur;let h='';
+   for(let g=0;g<3;g++){const l=opts.filter(x=>x.g===g&&(!f||norm(x.t).indexOf(f)>=0));if(l.length)h+='<optgroup label="'+GN[g]+'">'+l.map(x=>'<option value="'+e_(x.v)+'">'+e_(x.t)+(x.rid?'':' (بلا تلوين)')+'</option>').join('')+'</optgroup>'}
+   rS.innerHTML=h||'<option value="">لا توجد نتائج</option>';if(sel&&[...rS.options].some(x=>x.value===sel))rS.value=sel;note()};
+  const note=()=>{const x=opts.find(y=>y.v===rS.value);sS.textContent=!x?'':x.rid?'✅ هذا القارئ له توقيت للآيات: ستُلوَّن الآية التي تُتلى.':'ℹ️ لا يتوفر توقيت لهذا القارئ: يُعرض النص بدون تلوين.'};
+  fl();rF.oninput=fl;rS.onchange=()=>{lset('fx24.rc',rS.value);note()};
+  A.querySelector('#q-p').onclick=async()=>{const x=opts.find(y=>y.v===rS.value);if(!x)return;lset('fx24.rc',x.v);TM=null;clearMark();playSur=sur;au.src=x.u;au.play().catch(()=>{});
+   if(x.rid){try{TM=await timing(x.rid,sur);if(!TM.length)sS.textContent='ℹ️ لا يتوفر توقيت لهذه السورة عند هذا القارئ: يُعرض النص بدون تلوين.'}catch(e){TM=null;sS.textContent='ℹ️ تعذّر تحميل توقيت الآيات: يُعرض النص بدون تلوين.'}}};
+  au.ontimeupdate=()=>{if(!TM||!TM.length)return;const t=au.currentTime*1000;let x=null;for(const r of TM){if(t>=r.s)x=r;if(t<r.e&&t>=r.s){x=r;break}}if(x)mark(playSur,x.a)};
+  au.onended=clearMark;
+  au.onerror=()=>{if(au.getAttribute('src'))sS.textContent='تعذّر تشغيل هذه التلاوة. جرّب قارئاً آخر.'}};
+ /* tap a verse while a timed recitation is loaded → jump to it */
+ B.addEventListener('click',ev=>{const el=ev.target.closest&&ev.target.closest('.v');if(!el||!au||!au.getAttribute('src')||!TM)return;const r=TM.find(x=>x.a===+el.dataset.a+1);if(r&&+el.dataset.s===playSur){au.currentTime=r.s/1000;au.play().catch(()=>{})}});
+ fill();draw(startAyah);
+ mS.onchange=()=>{mode=mS.value;if(au){au.pause();au.removeAttribute('src')}TM=null;fill();draw(0)};
+ iS.onchange=()=>{if(mode==='s'){sur=+iS.value;lset('fx22.s',sur);jset('fx24.q',{s:sur,a:0})}else{juz=+iS.value;lset('fx22.j',juz)}if(au){au.pause();au.removeAttribute('src')}TM=null;draw(0)};
+ o.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{fs=Math.max(18,Math.min(64,fs+(b.dataset.f==='+'?3:-3)));lset('fx24.fs',fs);const t=B.querySelector('.qt');if(t)t.style.fontSize=fs+'px'});
+ o.querySelector('#q-n').onclick=ev=>{ev.preventDefault();const t=document.createElement('pre');t.style.cssText='white-space:pre-wrap;direction:ltr;text-align:left;font-size:.8rem;max-width:900px;margin:0 auto';t.textContent=NOTE;B.innerHTML='';B.appendChild(t)}}
+
+window.fxIslam={open:k=>k==='q'?quran():k==='d'?soon('🤲 الأدعية'):k==='z'?soon('🕋 الزيارات'):islamHub(),close};
+
+/* =====================  📚 المكتبة العامة  ===================== */
+const CAT={lit:{n:'قصص وسير',ic:'📖',c:'#be185d'},hist:{n:'تاريخ',ic:'🏛️',c:'#b45309'},gen:{n:'أخلاق وثقافة عامة',ic:'💡',c:'#1d4ed8'},sci:{n:'علوم مبسطة',ic:'🔬',c:'#15803d'}};
+/* [archive.org id, file, category, title, author, year of the printed edition, size MB, edition note, search keywords] — old printed editions only (before 1931), max 30 MB, content rule: see CLAUDE.md "Content policy" */
+const BOOKS=[
+['munyataladhkifqi00jazi','munyataladhkifqi00jazi.pdf','lit','منية الأدكياء في قصص الأنبياء','طاهر الجزائري',1881,16,'','prophets stories qisas al-anbiya jazairi'],
+['aladabalaghr00ibnauoft','aladabalaghr00ibnauoft.pdf','gen','الأدب الصغير','ابن المقفع',1911,3,'','adab saghir ibn al-muqaffa'],
+['aladabalkabr00ibnauoft','aladabalkabr00ibnauoft.pdf','gen','الأدب الكبير','ابن المقفع',1912,4,'','adab kabir ibn al-muqaffa'],
+['qalidalikmahhiya00zayn','qalidalikmahhiya00zayn.pdf','gen','قلائد الحكمة (أراجيز في الأخلاق)','أحمد زين',1918,4,'','qalaid hikma akhlaq'],
+['kitabadabaldunya00mwar','kitabadabaldunya00mwar.pdf','gen','أدب الدنيا والدين','الماوردي',1882,17,'','mawardi adab'],
+['sententialiebnab00alii','sententialiebnab00alii.pdf','gen','حِكَم الإمام علي بن أبي طالب (عليه السلام)','نص عربي مع ترجمة لاتينية',1806,27,'نشرة كورنيليس فان وانن','imam ali hikam sayings'],
+['kitabalbuldan00yaquuoft','kitabalbuldan00yaquuoft.pdf','hist','كتاب البلدان','اليعقوبي',1861,8,'نشرة يوينبول (ليدن)','yaqubi buldan'],
+['travelsofibnjuba05ibnjuoft','travelsofibnjuba05ibnjuoft.pdf','hist','رحلة ابن جبير','ابن جبير',1907,23,'نص عربي — نشرة رايت ودي خويه','ibn jubayr rihla'],
+['litaliadescritta00idrsuoft','litaliadescritta00idrsuoft.pdf','sci','نزهة المشتاق (قسم إيطاليا)','الإدريسي',1883,23,'نص عربي مع ترجمة إيطالية','idrisi nuzhat geography']
+].map(a=>({id:a[0],file:a[1],cat:a[2],t:a[3],au:a[4],y:a[5],mb:a[6],ed:a[7],k:a[8]}));
+const BY=Object.fromEntries(BOOKS.map(b=>[b.id,b]));
+let dbp=null;
+const DB=()=>dbp||(dbp=new Promise((res,rej)=>{const q=indexedDB.open('fx24-lib',1);q.onupgradeneeded=()=>q.result.createObjectStore('b');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}));
+const dbDo=(mode,fn)=>DB().then(db=>new Promise((res,rej)=>{const t=db.transaction('b',mode);const r=fn(t.objectStore('b'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('abort'))}));
+const bGet=id=>dbDo('readonly',s=>s.get(id)),bPut=(id,v)=>dbDo('readwrite',s=>s.put(v,id)),bDel=id=>dbDo('readwrite',s=>s.delete(id)),bKeys=()=>dbDo('readonly',s=>s.getAllKeys());
+const PROG=()=>jget('fx24.rd',{});
+const srcUrl=b=>'https://archive.org/download/'+b.id+'/'+encodeURIComponent(b.file);
+const isPdfBlob=async bl=>{try{return new TextDecoder().decode(await bl.slice(0,5).arrayBuffer()).indexOf('%PDF')===0}catch(e){return false}};
+async function fetchBook(b,prog){
+ const url=srcUrl(b);
+ /* Android / Windows apps: native download (no CORS limits) */
+ if(window.desktop&&typeof window.desktop.download==='function'){try{const r=await window.desktop.download(url);if(r&&r.data)return new Blob([r.data],{type:'application/pdf'})}catch(e){}}
+ const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);
+ const len=+r.headers.get('content-length')||b.mb*1048576,rd=r.body&&r.body.getReader();if(!rd)return await r.blob();
+ const ch=[];let got=0;for(;;){const x=await rd.read();if(x.done)break;ch.push(x.value);got+=x.value.length;prog(Math.min(99,Math.round(got/len*100)))}
+ return new Blob(ch,{type:'application/pdf'})}
+const pdfjs=()=>window.pdfjsLib?Promise.resolve(window.pdfjsLib):new Promise((res,rej)=>{const s=document.createElement('script');s.src='vendor/pdfjs/pdf.min.js';s.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdfjs/pdf.worker.min.js';res(window.pdfjsLib)};s.onerror=()=>rej(new Error('pdf.js'));document.head.appendChild(s)});
+
+let LQ='',LC='',SAVED=new Set();
+async function libHome(){
+ const o=shell('📚 المكتبة العامة');
+ try{SAVED=new Set(await bKeys())}catch(e){SAVED=new Set()}
+ const P=PROG(),cont=BOOKS.filter(b=>SAVED.has(b.id)&&P[b.id]).sort((x,y)=>P[y.id].t-P[x.id].t);
+ o.insertAdjacentHTML('beforeend','<div class="bd"><div class="wrap">'
+  +'<div id="l-cont"></div>'
+  +'<div class="row" style="padding:0"><input id="l-q" type="search" placeholder="🔎 ابحث بعنوان الكتاب أو المؤلف" aria-label="بحث" style="flex:1;min-width:12em;font-size:1.05rem"></div>'
+  +'<div class="cats">'+Object.entries(CAT).map(([k,v])=>big(v.c,v.ic,v.n,'','l-c-'+k).replace('class="big"','class="big" data-c="'+k+'"')).join('')+'</div>'
+  +'<div id="l-list"></div></div></div>'
+  +'<div class="ft">كتب قديمة من الملكية العامة (طبعات قبل ١٩٣١ لمؤلفين متوفين منذ قرون) من <a href="https://archive.org" target="_blank" rel="noopener">archive.org</a>. يُحمَّل الكتاب من المصدر الأصلي ويُحفظ على جهازك فقط.</div>');
+ const C=o.querySelector('#l-cont'),L=o.querySelector('#l-list'),Q=o.querySelector('#l-q');Q.value=LQ;
+ const card=b=>{const c=CAT[b.cat],p=P[b.id],saved=SAVED.has(b.id),pc=p&&p.n?Math.round(p.p/p.n*100):0;
+  return '<div class="bk" style="--c:'+c.c+'" data-id="'+e_(b.id)+'"><div class="top"><div class="cv"><span>'+c.ic+'</span></div><b>'+e_(b.t)+'</b></div>'
+  +'<div class="in"><div><b>'+e_(b.au)+'</b> · '+ar(b.y)+'م · '+ar(b.mb)+' ميغابايت</div>'
+  +(p&&saved?'<div class="bar"><i style="width:'+pc+'%"></i></div><div class="muted">وصلتَ إلى صفحة '+ar(p.p)+' من '+ar(p.n)+'</div>':'')
+  +'<button class="go" data-a="'+(saved?'read':'get')+'">'+(saved?'📖 '+(p?'أكمل القراءة':'اقرأ'):'⬇️ تحميل وحفظ على جهازي')+'</button>'
+  +'<div class="st muted"></div>'
+  +'<div class="src">المصدر: <a href="https://archive.org/details/'+encodeURIComponent(b.id)+'" target="_blank" rel="noopener">archive.org/details/'+e_(b.id)+'</a>'+(b.ed?' — '+e_(b.ed):'')+(saved?' · <a href="#" data-a="del">🗑 حذف من جهازي</a>':'')+'</div></div></div>'};
+ const draw=()=>{const qn=norm(LQ);
+  const list=BOOKS.filter(b=>(!LC||b.cat===LC)&&(!qn||norm(b.t+' '+b.au+' '+b.k).indexOf(qn)>=0));
+  o.querySelectorAll('.cats .big').forEach(x=>x.classList.toggle('on',x.dataset.c===LC));
+  L.innerHTML='<h3>'+(LC?CAT[LC].ic+' '+CAT[LC].n:qn?'نتائج البحث':'كل الكتب')+' ('+ar(list.length)+')</h3><div class="grid">'+(list.map(card).join('')||'<p class="muted">لا توجد كتب مطابقة.</p>')+'</div>';
+  C.innerHTML=!LQ&&!LC&&cont.length?'<h3>📌 أكمل القراءة</h3><div class="grid">'+cont.map(card).join('')+'</div>':''};
+ draw();
+ Q.oninput=()=>{LQ=Q.value;draw()};
+ o.querySelectorAll('.cats .big').forEach(x=>x.onclick=()=>{LC=LC===x.dataset.c?'':x.dataset.c;draw()});
+ o.addEventListener('click',async ev=>{const t=ev.target.closest&&ev.target.closest('[data-a]');if(!t)return;const el=t.closest('.bk');if(!el)return;ev.preventDefault();
+  const b=BY[el.dataset.id],st=el.querySelector('.st'),a=t.dataset.a;
+  if(a==='read'){reader(b);return}
+  if(a==='del'){if(confirm('حذف «'+b.t+'» من جهازك؟ يمكنك تحميله مجدداً لاحقاً.')){await bDel(b.id);libHome()}return}
+  if(a==='get'){t.disabled=true;st.textContent='جارٍ التحميل… 0٪ (حجم الملف '+ar(b.mb)+' ميغابايت)';
+   try{const bl=await fetchBook(b,p=>{st.textContent='جارٍ التحميل… '+ar(p)+'٪'});if(!(await isPdfBlob(bl)))throw new Error('الملف المُنزَّل ليس PDF');await bPut(b.id,{blob:bl,size:bl.size,added:Date.now()});libHome()}
+   catch(e){t.disabled=false;console.warn('fx24 download',e);
+    st.innerHTML='تعذّر التحميل المباشر (غالباً يمنعه المتصفح من هذا المصدر). حمّل الملف من <a href="'+srcUrl(b)+'" target="_blank" rel="noopener">المصدر</a> ثم أضفه هنا: <label class="sm" style="display:inline-block;cursor:pointer;margin-top:6px">📎 إضافة الملف<input type="file" accept="application/pdf,.pdf" hidden></label>';
+    st.querySelector('input').onchange=async f=>{const fl=f.target.files[0];if(!fl)return;if(!(await isPdfBlob(fl))){st.textContent='الملف المختار ليس PDF.';return}try{await bPut(b.id,{blob:fl,size:fl.size,added:Date.now()});libHome()}catch(x){st.textContent='تعذّر الحفظ على الجهاز (المساحة غير كافية؟).'}}}}})}
+
+async function reader(b){
+ const o=shell(b.t,libHome);const rec=await bGet(b.id).catch(()=>null);
+ if(!rec){o.insertAdjacentHTML('beforeend','<div class="bd"><p>الملف غير محفوظ على جهازك.</p></div>');return}
+ o.insertAdjacentHTML('beforeend','<div class="row" id="r-bar"><button class="sm" id="r-n" aria-label="الصفحة التالية">التالية ◀</button><input id="r-p" type="number" min="1" value="1" style="width:5.5em" aria-label="رقم الصفحة"><span id="r-t" class="muted"></span><button class="sm" id="r-b" aria-label="الصفحة السابقة">▶ السابقة</button><button class="sm" id="r-z-" aria-label="تصغير">−</button><button class="sm" id="r-z+" aria-label="تكبير">＋</button></div><div class="rd" id="r-c"><p>جارٍ فتح الكتاب…</p></div>');
+ const C=o.querySelector('#r-c'),inp=o.querySelector('#r-p'),tot=o.querySelector('#r-t');
+ let doc,n=1,zoom=+ls('fx24.z',1)||1,job=0,task=null;
+ try{const lib=await pdfjs();doc=await lib.getDocument({data:new Uint8Array(await rec.blob.arrayBuffer())}).promise}catch(e){C.innerHTML='<p>تعذّر فتح الملف. جرّب حذفه وتحميله من جديد.</p>';return}
+ const N=doc.numPages;tot.textContent='من '+ar(N);inp.max=N;
+ const cv=document.createElement('canvas');C.innerHTML='';C.appendChild(cv);
+ const show=async p=>{n=Math.max(1,Math.min(N,p||1));inp.value=n;const my=++job;if(task){try{task.cancel()}catch(e){}}
+  const pg=await doc.getPage(n),v0=pg.getViewport({scale:1}),w=Math.max(200,C.clientWidth-20),dpr=Math.min(window.devicePixelRatio||1,2.5),sc=w/v0.width*zoom,vp=pg.getViewport({scale:sc*dpr});
+  if(my!==job)return;cv.width=vp.width;cv.height=vp.height;cv.style.width=vp.width/dpr+'px';cv.style.height=vp.height/dpr+'px';
+  task=pg.render({canvasContext:cv.getContext('2d'),viewport:vp});try{await task.promise}catch(e){return}
+  C.scrollTop=0;const P=PROG();P[b.id]={p:n,n:N,t:Date.now()};jset('fx24.rd',P)};
+ const prog=PROG()[b.id];show(prog&&prog.p?prog.p:1);
+ o.querySelector('#r-n').onclick=()=>show(n+1);o.querySelector('#r-b').onclick=()=>show(n-1);
+ inp.onchange=()=>show(+inp.value);
+ o.querySelector('#r-z+').onclick=()=>{zoom=Math.min(4,zoom+.25);lset('fx24.z',zoom);show(n)};
+ o.querySelector('#r-z-').onclick=()=>{zoom=Math.max(.5,zoom-.25);lset('fx24.z',zoom);show(n)};
+ onClose=()=>{try{doc.destroy()}catch(e){}};
+ ov.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(n+1);if(e.key==='ArrowRight')show(n-1)});
+ ov.tabIndex=0;ov.focus()}
+
+window.fxLib={open:libHome,close,books:BOOKS};
+})();
+</script>
+
 </body></html>
