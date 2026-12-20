@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.73.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.73.1"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -4182,7 +4182,7 @@ html[data-look="b"] .f30 .f30-chip{background:transparent;color:inherit;border:2
  #fx30-bn>*{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-size:.72rem;color:var(--ink2);background:none;border:0;padding:6px 2px;border-radius:12px;text-decoration:none;min-width:0;cursor:pointer}
  #fx30-bn [aria-current="page"]{color:var(--accent);font-weight:700}
  #fx30-bn .ic{display:flex}
- #fx30-bn [data-k="today"]{order:1}#fx30-bn [data-k="library"]{order:2}#fx30-bn [data-k="rooms"]{order:3}#fx30-bn [data-k="ai"]{order:4}#fx30-bn [data-k="acc"]{order:5}
+ #fx30-bn [data-k="today"]{order:1}#fx30-bn [data-k="library"]{order:2}#fx30-bn [data-k="rooms"]{order:3}#fx30-bn [data-k="ai"]{order:4}#fx30-bn [data-k="islam"]{order:5}#fx30-bn [data-k="acc"]{order:6}
  html[data-look="b"].f30on main{padding-bottom:140px}
  html[data-look="b"].f30on #fx30-bn{inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding-bottom:6px}
  html[data-look="b"] #fx30-bn [data-k="ai"]{order:3}html[data-look="b"] #fx30-bn [data-k="rooms"]{order:4}
@@ -4206,6 +4206,7 @@ const IC={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1
  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
  flame:'<path d="M12 3c1 3 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
  repeat:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/>',
+ mosque:'<path d="M3 21h18M5 21v-6h14v6M7 15a5 5 0 0110 0M12 10V7M12 7l1-1.6"/>',
  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
  camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
  cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>',
@@ -4259,10 +4260,11 @@ function today(v){
   try{if(b.dataset.act==='review')fxTB.review();else if(b.dataset.act==='photo')fxMore.photoSolve()}catch(er){console.warn(er)}}}
 try{const oh=VIEWS.room;window.__f30g=false;VIEWS.room=function(v){const h=location.hash;if(h===''||h==='#home'){if(!window.__f30g){try{return today(v)}catch(e){console.warn(e)}}window.__f30g=false}return oh.apply(this,arguments)}}catch(e){}
 /* ---- bottom bar (phone) + "اليوم" link (desktop) ---- */
-const BN=[['today','sun','اليوم','#home'],['library','book','دروسي','#library'],['rooms','users','غرف','#rooms'],['ai','spark','المساعد','#ai'],['acc','user','حسابي','']];
+const BN=[['today','sun','اليوم','#home'],['library','book','دروسي','#library'],['rooms','users','غرف','#rooms'],['ai','spark','المساعد','#ai'],['islam','mosque','الإسلامية',''],['acc','user','حسابي','']];
 function bar(){let n=document.getElementById('fx30-bn');if(n)return n;n=document.createElement('nav');n.id='fx30-bn';n.setAttribute('aria-label','التنقل السريع');
  n.innerHTML=BN.map(b=>b[3]?'<a href="'+b[3]+'" data-k="'+b[0]+'"><span class="ic">'+svg(b[1])+'</span><span>'+b[2]+'</span></a>':'<button type="button" data-k="'+b[0]+'"><span class="ic">'+svg(b[1])+'</span><span>'+b[2]+'</span></button>').join('');
- n.querySelector('[data-k="acc"]').onclick=()=>{const p=document.getElementById('prof-btn');if(p)p.click()};document.body.appendChild(n);return n}
+ n.querySelector('[data-k="acc"]').onclick=()=>{const p=document.getElementById('prof-btn');if(p)p.click()};
+ n.querySelector('[data-k="islam"]').onclick=()=>{try{window.fxIslam.open()}catch(e){console.warn(e)}};document.body.appendChild(n);return n}
 const KEY={today:['#home','#plan','#cal','#quiz','#rewards'],library:['#library'],rooms:['#rooms','#room'],ai:['#ai']};
 function sync(){
  fromS();apply();
@@ -4386,7 +4388,7 @@ scan();
 </script>
 
 <script>
-/* ===== fx33 (v1.73.0, last inline block): phase 4 "attractiveness" — © Um Al-bnaeen Basim.
+/* ===== fx33 (v1.73.0, fixes in 1.73.1; last inline block): phase 4 "attractiveness" — © Um Al-bnaeen Basim.
    1 streak with rest days (2 per month, each covers one missed day, computed from S.log — no extra state; overrides __fxh.streak and the header chip),
    2 effort badges S.b33 (never grades/rank), 3 "نور" points S.nur + levels (seed..orchard), 4 soft celebration (stars + message, no sound/confetti),
    7 motion: easing touches + an in-app "calm motion" switch (localStorage fx33.calm → html.f33calm); the OS reduced-motion setting is always honoured.
@@ -4456,7 +4458,8 @@ function afterStudy(m,before,first,lv0){
  if(nw.length)msg.push(['وسام جديد',nw.map(b=>b[1]+' '+b[2]).join(' · ')]);
  const l1=lvl(S.nur);if(l1.i>lv0)msg.push(['ارتفع مستواك','أنت الآن «'+l1.name+'» '+l1.ic]);
  if(msg.length)setTimeout(()=>soft(msg[0][0],msg.slice(msg.length>1?1:0).map(x=>msg.length>1?x[0]+': '+x[1]:x[1]).join(' · ')),1400);
- tick()}
+ tick();
+ setTimeout(()=>{try{const h=location.hash;if((!h||h==='#home')&&!document.getElementById('dlg-body')){window.__f30g=false;go('home')}}catch(e){}},250)}
 try{const FS=window.fxStudied;window.fxStudied=function(m,sub,lab){
  let before=0,first=false,lv0=0;
  try{const td=K(new Date()),a=L().filter(x=>x.d===td);before=a.reduce((s,x)=>s+(+x.m||0),0);first=!a.length;lv0=lvl(nur()).i}catch(e){}
@@ -4483,13 +4486,30 @@ const css=document.createElement('style');css.textContent=`
  .fx-ach div:not(.lock){animation:f33pop .4s ease both}
  .f30-c:active,.btn:active,.fx-chip:active{transform:scale(.97)}}
 html.f33calm *,html.f33calm *::before,html.f33calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-html.f33calm #f33-ce i{display:none}`;
+html.f33calm #f33-ce i{display:none}
+#hdr .pill.star,.f30-h .f30-chip{display:none!important}
+#pomo{top:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body:has(#pomo) #fx-owl{bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+@media(min-width:861px){#pomo{bottom:16px}body:has(#pomo) #fx-owl{bottom:88px}}
+@media(max-width:360px){#fx-ft{display:none}#fx-st{padding:5px 8px}}`;
 document.head.appendChild(css);applyCalm();
 function restLine(f){const wk=new Date();wk.setDate(wk.getDate()-7);const rec=f.rests.some(r=>r>=K(wk));
  return (rec?'يوم راحة حفظ سلسلتك. ':f.n&&!f.today?'ادرس اليوم لتحافظ على سلسلتك. ':'')+'أيام الراحة المتبقية هذا الشهر: '+f.left+' من '+REST}
 function lvHTML(){const p=nur(),l=lvl(p);
  return '<div class="f30-row"><span class="f33-lvic" aria-hidden="true">'+l.ic+'</span><div><b>مستواك: '+l.name+'</b><small>'+p+' نور'+(l.next!=null?' · '+(l.next-p)+' للمستوى التالي «'+l.nname+'»':' · وصلت أعلى مستوى')+'</small></div></div><div class="f33-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+l.pc+'"><i style="width:'+l.pc+'%"></i></div>'}
-function chip(){const b=document.getElementById('fx-st');if(!b)return;const f=info(),t='🔥 '+f.n;if(b.textContent!==t)b.textContent=t;b.classList.toggle('hot',f.n>0);b.title='سلسلة أيام الدراسة · '+restLine(f)}
+/* one header chip for streak + stars (the old separate stars pill and the Yawmi streak chip are hidden by CSS) */
+function chip(){const b=document.getElementById('fx-st');if(!b)return;const f=info(),t='🔥 '+f.n+'  ⭐ '+(+S.stars||0);if(b.textContent!==t)b.textContent=t;b.classList.toggle('hot',f.n>0);b.title='سلسلة '+f.n+' يوم · نجوم '+(+S.stars||0)+' · '+restLine(f)}
+/* ---- "إنهاء" on the timer used to throw the minutes away (only a full round paid out): credit the whole minutes already studied ---- */
+try{const PS=window.pomoStop;window.pomoStop=function(){
+ try{if(typeof POMO!=='undefined'&&POMO.on&&POMO.phase==='study'){const el=Math.floor(POMO.m-pomoLeft()/60000+.001);
+  if(el>=1){fxStudied(Math.min(el,POMO.m),POMO.sub,true);try{toast('حُسبت '+el+' دقيقة من جلستك ✅')}catch(e){}}}}catch(e){console.warn('fx33 stop',e)}
+ return PS.apply(this,arguments)}}catch(e){console.warn('fx33 pomoStop',e)}
+/* ---- real save error: code, size of the document and its biggest keys, kept in localStorage 'sat.lasterr' and appended to the red banner ---- */
+try{const SU=Net.saveUser;Net.saveUser=async function(uid,data){try{return await SU.call(Net,uid,data)}catch(e){
+ let kb=0,top=[];try{const o={};let t=0;for(const k in data){const n=JSON.stringify(data[k]===undefined?null:data[k]).length;o[k]=n;t+=n}kb=Math.round(t/1024);top=Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>[x[0],Math.round(x[1]/1024)])}catch(x){}
+ const code=(e&&(e.code||e.name))||'unknown';lss('sat.lasterr',JSON.stringify({code,msg:String((e&&e.message)||'').slice(0,240),kb,top,at:new Date().toISOString()}));
+ try{const b=document.getElementById('fx26-b');if(b){b.textContent+=' [الرمز: '+code+' · الحجم '+kb+' ك.ب]';b.hidden=false;clearTimeout(b._t);b._t=setTimeout(()=>{b.hidden=true},20000)}}catch(x){}
+ throw e}}}catch(e){console.warn('fx33 diag',e)}
 function home(){const v=document.getElementById('view'),h=v&&v.querySelector('.f30 .f30-h');if(!h)return;
  let c=document.getElementById('f33-lv');if(!c){c=document.createElement('section');c.id='f33-lv';c.className='f30-c f33-lv';h.after(c)}
  const f=info(),html=lvHTML()+'<p class="f33-note">'+E(restLine(f))+'</p>';if(c.dataset.h!==html){c.dataset.h=html;c.innerHTML=html}}
