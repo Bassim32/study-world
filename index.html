@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.74.1"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.75.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com https://shamela.ws https://*.shamela.ws https://imamhussain.org https://*.imamhussain.org https://alkafeel.net https://*.alkafeel.net https://rafed.net https://*.rafed.net https://archive.org https://*.archive.org https://openstax.org https://*.openstax.org https://libretexts.org https://*.libretexts.org; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -976,15 +976,16 @@ function open(ctx){
 }
 function modalEl(){return $('dlg-body')}
 function render(){
- const tabs=`<div class="row" style="gap:6px;margin-bottom:8px"><button class="btn ${D.tab==='duel'?'primary':''}" data-dt="duel">⚔️ التحدي</button><button class="btn ${D.tab==='lb'?'primary':''}" data-dt="lb">🏆 لوحة الصف</button></div>`;
- const html=`<h2>⚔️ التحدي والمنافسة</h2>${tabs}<div id="dl-b"></div>`;
+ D.tab='duel';   /* v1.75.0: the weekly class leaderboard tab is removed (no public ranking) */
+ const html=`<h2>⚔️ التحدّي</h2><div id="dl-b"></div>`;
  if(!modalEl()||!D.open||!document.getElementById('dl-b'))openModal(html,{wide:true});else{modalEl().innerHTML=html}
  modalEl().querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{D.tab=b.dataset.dt;render()});
  paint();
 }
 function lbHtml(list,meId){
- const med=['🥇','🥈','🥉'];
- return list.length?`<div style="display:grid;gap:6px">${list.map((x,i)=>`<div class="row" style="justify-content:space-between;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;${x.u===meId?'background:color-mix(in srgb,var(--accent,#7c5cff) 14%,transparent);':''}"><span>${med[i]||(i+1)+'.'} <b>${esc(x.n||'طالب')}</b>${x.f?' ✅':''}</span><span><b>${x.s}</b> نقطة · ${x.c}/${x.d}</span></div>`).join('')}</div>`:'<p class="muted">لا أحد بعد.</p>'
+ /* v1.75.0: no ranking, medals or other students' scores: you see your own result, the AI buddy's, and who has finished (names in a fixed order) */
+ const L2=[...list].sort((a,b)=>String(a.n).localeCompare(String(b.n),'ar'));
+ return L2.length?`<div style="display:grid;gap:6px">${L2.map(x=>{const show=x.u===meId||x.u==='bot';return `<div class="row" style="justify-content:space-between;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;${x.u===meId?'background:color-mix(in srgb,var(--accent,#7c5cff) 14%,transparent);':''}"><span><b>${esc(x.n||'طالب')}</b>${x.f?' ✅':''}</span><span>${show?'<b>'+x.s+'</b> نقطة · '+x.c+'/'+x.d:(x.f?'أنهى':'يجيب…')}</span></div>`}).join('')}</div>`:'<p class="muted">لا أحد بعد.</p>'
 }
 function paint(){
  const b=$('dl-b');if(!b||!D.open)return;
@@ -992,7 +993,7 @@ function paint(){
  const d=D.doc;
  if(D.mode===null){
   b.innerHTML=`<p>تحدَّ زميلاً من الذكاء الاصطناعي الآن، أو ادخل غرفة دراسية لتتحدى أصدقاءك مباشرة.</p>${setupHtml(false)}`;wireSetup(false);return}
- if(!alive(d)){b.innerHTML=`<p>${D.mode==='room'?'ابدأ تحدياً لكل من في الغرفة. يجيب الجميع نفس الأسئلة والأسرع والأدق يفوز.':''}</p>${setupHtml(true)}`;wireSetup(true);return}
+ if(!alive(d)){b.innerHTML=`<p>${D.mode==='room'?'ابدأ تحدياً لكل من في الغرفة. يجيب الجميع نفس الأسئلة، ويرى كل واحد نتيجته هو.':''}</p>${setupHtml(true)}`;wireSetup(true);return}
  const imHost=d.host===me();
  if(d.st==='lobby'){
   const joined=!!sc()[me()];
@@ -1041,7 +1042,7 @@ function startLocal(){D.loc={qi:0,done:false,t:0,tm:null,pts:0,cor:0,running:tru
 function paintQ(){
  const b=$('dl-b'),d=D.doc,L=D.loc,q=d.qs[L.qi];if(!b||!q)return;
  const lst=ranked();
- b.innerHTML=`<div class="row" style="justify-content:space-between"><b>سؤال ${L.qi+1} / ${d.qs.length}</b><span id="dl-tm" class="pill">⏱️ 20</span></div><h3 style="margin:10px 0">${esc(q.q)}</h3><div style="display:grid;gap:8px" id="dl-o">${q.o.map((o,i)=>`<button class="btn" data-o="${i}">${esc(o)}</button>`).join('')}</div><h4 style="margin:14px 0 6px">📊 الترتيب الآن</h4><div id="dl-lb">${lbHtml(lst,me())}</div>`;
+ b.innerHTML=`<div class="row" style="justify-content:space-between"><b>سؤال ${L.qi+1} / ${d.qs.length}</b><span id="dl-tm" class="pill">⏱️ 20</span></div><h3 style="margin:10px 0">${esc(q.q)}</h3><div style="display:grid;gap:8px" id="dl-o">${q.o.map((o,i)=>`<button class="btn" data-o="${i}">${esc(o)}</button>`).join('')}</div><h4 style="margin:14px 0 6px">📊 أنت وزملاؤك</h4><div id="dl-lb">${lbHtml(lst,me())}</div>`;
  let left=20;clearInterval(L.tm);L.q0=Date.now();
  L.tm=setInterval(()=>{left--;const t=$('dl-tm');if(t)t.textContent='⏱️ '+Math.max(0,left);if(left<=0){clearInterval(L.tm);answer(-1)}},1000);
  $('dl-o').onclick=e=>{const b=e.target.closest('[data-o]');if(b)answer(+b.dataset.o)};
@@ -1058,9 +1059,9 @@ function answer(i){
 function award(){
  const d=D.doc;if(!d||S.duelA===d.id)return;S.duelA=d.id;
  const r=ranked(),pos=r.findIndex(x=>x.u===me());if(pos<0)return;
- S.duelN=(S.duelN||0)+1;const st=r.length>1&&pos===0?10:3;S.stars+=st;save();try{refreshStars()}catch(e){}
+ S.duelN=(S.duelN||0)+1;const st=4;S.stars+=st;save();try{refreshStars()}catch(e){}
  try{fxStudied(Math.max(2,Math.round(d.qs.length*.6)),d.sub)}catch(e){}
- if(pos===0&&r.length>1){try{fxCelebrate('🏆 فزت بالتحدي! +'+st+' ⭐')}catch(e){toast('🏆 فزت بالتحدي! +'+st+' ⭐')}}else toast('+'+st+' ⭐ على مشاركتك');
+ toast('+'+st+' ⭐ على مشاركتك');
  // missed questions are not tracked per-question in a duel; nothing else to save
 }
 /* ---------- room doc listener ---------- */
@@ -1075,7 +1076,7 @@ function onDoc(ctx,d){
 /* ---------- weekly class leaderboard (opt-in) ---------- */
 function lbOn(){return lsGet('fx.lb','0')==='1'}
 function pushLb(){
- if(!D.ctx||!D.ctx.id||!lbOn()||!H.wkMin)return;
+ return;   /* v1.75.0: the weekly leaderboard is switched off: nothing is shared any more */
  const ws=H.wkStart(),m=H.wkMin(ws);
  Net.gupd(D.ctx.id,'lb',{['m.'+D.ctx.uid]:{n:D.ctx.name,w:ws,min:m,c:(S.profile&&S.profile.country)||''}}).catch(()=>Net.gset(D.ctx.id,'lb',{m:{[D.ctx.uid]:{n:D.ctx.name,w:ws,min:m,c:(S.profile&&S.profile.country)||''}}}).catch(()=>{}));
 }
@@ -1534,8 +1535,8 @@ function actPaint(){
  const sil=RM.sil,now=Date.now(),run=sil&&now<sil.start+sil.dur*60000,sres=sil?Object.entries(sil.res||{}).map(([u,v])=>({u,...v})).sort((a,b)=>b.f-a.f):[];
  const med=i=>['🥇','🥈','🥉'][i]||(i+1)+'.';
  w.innerHTML=`<h2>🎯 أنشطة الغرفة</h2>
- <section style="border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px"><h3 style="margin:0 0 6px">🏁 تحدّي الأسبوع</h3>${wc?`<p><b>${esc(wc.topic)}</b> — ${wc.qs.length} أسئلة · بدأه ${esc(wc.bn)}</p>${wc.res&&wc.res[c.uid]?`<p>نتيجتك: <b>${wc.res[c.uid].s}</b> من ${wc.qs.length*10}</p>`:'<button class="btn primary" id="wc-play">▶️ شارك الآن</button>'}<div style="display:grid;gap:4px;margin-top:8px">${res.map((x,i)=>`<div class="row" style="justify-content:space-between"><span>${med(i)} ${esc(x.n)}</span><b>${x.s}</b></div>`).join('')||'<span class="muted">لا نتائج بعد</span>'}</div>`:`<p class="muted">لا يوجد تحدٍّ لهذا الأسبوع. ابدأ أنت: موضوع واحد لكل الغرفة، ويبقى مفتوحاً حتى الجمعة.</p><div class="row" style="gap:6px;flex-wrap:wrap"><select id="wc-s">${subjectsFor(S.profile.grade).map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select><input id="wc-t" placeholder="الموضوع (مثال: الكسور)" style="flex:1;min-width:140px"><button class="btn primary" id="wc-go">أنشئ التحدي</button></div><p class="muted" id="wc-m"></p>`}</section>
- <section style="border:1px solid var(--line);border-radius:14px;padding:12px"><h3 style="margin:0 0 6px">🤫 جلسة تركيز جماعية</h3>${run?`<p>جارية بدأها <b>${esc(sil.bn)}</b> — متبقٍّ <b id="sl-left"></b></p>${RM.fx&&RM.fx.id===sil.id?'<p class="muted">أنت مشارك. ابقَ في التطبيق ولا تبدّل النوافذ، فنسبة تركيزك تُحسب.</p>':'<button class="btn primary" id="sl-join">✋ انضم للتركيز</button>'}`:`<p class="muted">يبدأ الجميع الدراسة بصمت لمدة محددة، وفي النهاية يظهر ترتيب الأكثر التزاماً.</p><div class="row"><select id="sl-d"><option value="10">10 دقائق</option><option value="25" selected>25 دقيقة</option><option value="45">45 دقيقة</option></select><button class="btn primary" id="sl-go">ابدأ للجميع</button></div>`}${sres.length?`<h4 style="margin:10px 0 4px">🏆 آخر ترتيب للتركيز</h4>${sres.map((x,i)=>`<div class="row" style="justify-content:space-between"><span>${med(i)} ${esc(x.n)}</span><b>${x.f}%</b></div>`).join('')}`:''}</section>`;
+ <section style="border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px"><h3 style="margin:0 0 6px">🏁 تحدّي الأسبوع</h3>${wc?`<p><b>${esc(wc.topic)}</b> — ${wc.qs.length} أسئلة · بدأه ${esc(wc.bn)}</p>${wc.res&&wc.res[c.uid]?`<p>نتيجتك: <b>${wc.res[c.uid].s}</b> من ${wc.qs.length*10}</p>`:'<button class="btn primary" id="wc-play">▶️ شارك الآن</button>'}<div style="display:grid;gap:4px;margin-top:8px"><span class="muted">${res.length?'شارك '+res.length+(res.length===1?' من الغرفة':' من الغرفة')+'. كل واحد يرى نتيجته فقط، بلا ترتيب.':'لا مشاركات بعد'}</span></div>`:`<p class="muted">لا يوجد تحدٍّ لهذا الأسبوع. ابدأ أنت: موضوع واحد لكل الغرفة، ويبقى مفتوحاً حتى الجمعة.</p><div class="row" style="gap:6px;flex-wrap:wrap"><select id="wc-s">${subjectsFor(S.profile.grade).map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select><input id="wc-t" placeholder="الموضوع (مثال: الكسور)" style="flex:1;min-width:140px"><button class="btn primary" id="wc-go">أنشئ التحدي</button></div><p class="muted" id="wc-m"></p>`}</section>
+ <section style="border:1px solid var(--line);border-radius:14px;padding:12px"><h3 style="margin:0 0 6px">🤫 جلسة تركيز جماعية</h3>${run?`<p>جارية بدأها <b>${esc(sil.bn)}</b> — متبقٍّ <b id="sl-left"></b></p>${RM.fx&&RM.fx.id===sil.id?'<p class="muted">أنت مشارك. ابقَ في التطبيق ولا تبدّل النوافذ، فنسبة تركيزك تُحسب.</p>':'<button class="btn primary" id="sl-join">✋ انضم للتركيز</button>'}`:`<p class="muted">يبدأ الجميع الدراسة بصمت لمدة محددة، وفي النهاية يرى كل واحد نسبة تركيزه هو فقط.</p><div class="row"><select id="sl-d"><option value="10">10 دقائق</option><option value="25" selected>25 دقيقة</option><option value="45">45 دقيقة</option></select><button class="btn primary" id="sl-go">ابدأ للجميع</button></div>`}${sres.length&&sres.some(x=>x.u===c.uid)?`<h4 style="margin:10px 0 4px">🤫 تركيزك في آخر جلسة</h4><div class="row" style="justify-content:space-between"><span>${esc(c.name)}</span><b>${sres.find(x=>x.u===c.uid).f}%</b></div><p class="muted" style="margin:4px 0 0">شارك ${sres.length} من الغرفة.</p>`:''}</section>`;
  const pl=$('wc-play');if(pl)pl.onclick=()=>{quick(w,wc.qs,async ok=>{const it={n:c.name,s:ok*10,at:Date.now()};try{await Net.gupd(c.id,'wc',{['res.'+c.uid]:it})}catch(e){}wc.res=wc.res||{};wc.res[c.uid]=it;try{fxStudied(5,wc.sub)}catch(e){}actPaint()})};
  const gw=$('wc-go');if(gw)gw.onclick=async()=>{const m=$('wc-m'),sub=$('wc-s').value,t=$('wc-t').value.trim();m.textContent='…أجهّز الأسئلة';let qs=[];try{qs=parseQ(await ai('اصنع 8 أسئلة اختيار من متعدد '+gradeTxt()+' في مادة '+sName(sub)+(t?' عن '+t:'')+'، كل سؤال 4 خيارات وجواب واحد. أجب JSON فقط: [{"q":"","o":["","","",""],"a":0,"e":""}]','ابدأ',2600))}catch(e){}
   if(qs.length<4){m.textContent='تعذّر التجهيز الآن.';return}const doc={w:ws,topic:sName(sub)+(t?' — '+t:''),sub,qs:qs.slice(0,8),bn:c.name,res:{}};await Net.gset(c.id,'wc',doc).catch(()=>toast('تعذّر النشر'));RM.wc=doc;actPaint()};
@@ -3893,7 +3894,7 @@ function extLibs(){const o=shell('🔗 مكتبات خارجية',islamHub);
 function soon(title){const o=shell(title,islamHub);
  o.insertAdjacentHTML('beforeend','<div class="bd"><div class="wrap" style="text-align:center;padding:40px 8px"><div style="font-size:4rem">⏳</div><h3 style="font-size:1.5rem">قريباً إن شاء الله</h3><p class="muted">سنضيف هذا القسم بعد اعتماد مصدر مجاني ومرخَّص لنصوصه.</p></div></div>')}
 function shrines(){const o=shell('🕌 تلاوات من العتبات المقدسة',islamHub);
- o.insertAdjacentHTML('beforeend','<div class="bd"><div class="wrap"><p class="muted">روابط فقط: تُفتح المواقع الرسمية في المتصفح، ولا يُحمَّل أو يُنسخ أي ملف منها داخل التطبيق.</p><div class="grid">'
+ o.insertAdjacentHTML('beforeend','<div class="bd"><div class="wrap"><p class="muted">روابط فقط: تُفتح المواقع الرسمية داخل التطبيق بنافذة فيها رجوع وإغلاق (موقع الكفيل يمنع ذلك، فيُفتح في المتصفح إلا في أندرويد المحدَّث)، ولا يُحمَّل أو يُنسخ أي ملف منها.</p><div class="grid">'
   +big('#b45309','🕌','العتبة الحسينية المقدسة','الموقع الرسمي','', '', 'https://imamhussain.org/arabic')
   +big('#be123c','🕌','العتبة العباسية المقدسة','شبكة الكفيل العالمية','', '', 'https://home.alkafeel.net/?lang=ar')
   +big('#0f766e','📖','بوابة القرآن — العتبة العباسية','الموقع الرسمي','', '', 'https://quran.alkafeel.net/')
@@ -4671,6 +4672,106 @@ function eng(){
  bks.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const it=ENG.find(x=>x.k===cur).b[+b.dataset.i];view(it[2],it[0])};
  o.querySelector('[data-x]').onclick=()=>o.remove()}
 window.fxEng={open:eng,data:ENG};
+})();
+</script>
+
+<script>
+/* ===== fx35 (v1.75.0; last inline block): phase 4 part 2 — © Um Al-bnaeen Basim.
+   5 "تحدّي الأسبوع": a personal mission that rotates by week (days / subjects / longer sessions), three levels the student picks, computed from S.log;
+     +30 نور once when done; never compared with anyone, nothing is lost if it is missed. Own data: S.w35 {w,l,ok,wins,last:{t,p,g,ok}}.
+   6 "حديقتي": a garden that grows with S.nur only (40 نور per plant, 4 stages). S.nur never goes down, so the garden NEVER wilts when the student is away.
+   No gambling, no ranking, no sharing. ===== */
+(function(){
+if(window.__fx35)return;window.__fx35=1;
+const P=n=>String(n).padStart(2,'0'),K=d=>d.getFullYear()+'-'+P(d.getMonth()+1)+'-'+P(d.getDate());
+const E=s=>{try{return esc(s)}catch(e){return String(s)}};
+const ok=()=>typeof S!=='undefined'&&S&&S.profile;
+const L=()=>Array.isArray(S.log)?S.log.filter(x=>x&&x.d):[];
+const wkOf=d=>{const t=new Date(d);t.setHours(12,0,0,0);t.setDate(t.getDate()-((t.getDay()+1)%7));return t};   /* weeks start on Saturday, as elsewhere in the app */
+const wkKey=()=>K(wkOf(new Date()));
+/* ---------- 5. weekly challenge ---------- */
+const TYPES=[
+ {id:'d',ic:'📅',name:'أيام الدراسة',txt:n=>'ادرس '+n+' أيام مختلفة هذا الأسبوع',lv:[2,4,6],val:a=>new Set(a.map(x=>x.d)).size},
+ {id:'s',ic:'📚',name:'مواد متنوعة',txt:n=>'ادرس '+n+' مواد مختلفة هذا الأسبوع',lv:[2,3,4],val:a=>new Set(a.filter(x=>x.s&&x.s!=='lab').map(x=>x.s)).size},
+ {id:'b',ic:'⏳',name:'جلسات هادئة',txt:n=>'أكمل '+n+' جلسات دراسة، كل واحدة 15 دقيقة أو أكثر',lv:[2,4,6],val:a=>a.filter(x=>(+x.m||0)>=15).length}];
+const LN=['خفيف','عادي','طموح'];
+const typeOf=ws=>TYPES[Math.floor(new Date(ws+'T12:00:00')/(7*864e5))%3];
+const inWeek=(ws)=>{const e=new Date(ws+'T12:00:00');e.setDate(e.getDate()+6);const ek=K(e);return L().filter(x=>x.d>=ws&&x.d<=ek)};
+function wk(){
+ if(!S.w35||typeof S.w35!=='object')S.w35={w:'',l:1,ok:false,wins:0};
+ const w=S.w35,ws=wkKey();
+ if(w.w!==ws){   /* a new week: remember last week softly, start fresh with the same level */
+  if(w.w){const t=typeOf(w.w),g=t.lv[w.l]||t.lv[1];w.last={t:t.name,p:Math.min(g,t.val(inWeek(w.w))),g,ok:!!w.ok}}
+  w.w=ws;w.ok=false;try{save()}catch(e){}}
+ const t=typeOf(ws),g=t.lv[w.l]||t.lv[1],v=t.val(inWeek(ws));
+ return {t,g,v:Math.min(g,v),done:v>=g,l:w.l,w}}
+function wkCheck(){
+ if(!ok())return;const c=wk();
+ if(c.done&&!c.w.ok){c.w.ok=true;c.w.wins=(c.w.wins||0)+1;S.nur=(typeof S.nur==='number'?S.nur:0)+30;try{save()}catch(e){}
+  const g0=gardenInfo(S.nur-30).total,g1=gardenInfo(S.nur).total;
+  try{window.fxSoftCelebrate('أنهيت تحدّي الأسبوع','+30 نور · بارك الله فيك'+(g1>g0?' · نبتة حديقتك كبرت 🌱':''))}catch(e){}
+  paint()}}
+function wkModal(){
+ const c=wk(),w=c.w,last=w.last;
+ const d=openModal('<h2>🏁 تحدّي الأسبوع</h2><p style="font-size:1.1rem;margin:4px 0"><b>'+c.t.ic+' '+E(c.t.txt(c.g))+'</b></p>'
+ +'<div class="f30-bar" style="margin:8px 0" role="progressbar" aria-valuemin="0" aria-valuemax="'+c.g+'" aria-valuenow="'+c.v+'"><i style="width:'+Math.round(c.v/c.g*100)+'%"></i></div>'
+ +'<p class="muted" style="margin:0">'+(c.done?'أنجزته ✅ بارك الله فيك! (+30 نور)':'أنجزتَ '+c.v+' من '+c.g)+'</p>'
+ +'<h4 style="margin:12px 0 6px">اختر مستواك لهذا الأسبوع</h4><div class="row f35-lv">'+c.t.lv.map((n,i)=>'<button type="button" class="btn '+(c.l===i?'primary':'')+'" data-l="'+i+'"'+(c.done?' disabled':'')+'><b>'+LN[i]+'</b><small>'+n+'</small></button>').join('')+'</div>'
+ +(last?'<p class="muted" style="margin:10px 0 0">الأسبوع الماضي ('+E(last.t)+'): '+last.p+' من '+last.g+(last.ok?' ✅':' — كل خطوة تُحسب 👍')+'</p>':'')
+ +(w.wins?'<p class="muted" style="margin:4px 0 0">أنهيت '+w.wins+' '+(w.wins>10?'تحدياً':'تحدّيات')+' حتى الآن</p>':'')
+ +'<p class="f33-note">هذا تحدٍّ بينك وبين نفسك فقط: لا ترتيب ولا مقارنة، وإن لم تُكمله لا يضيع شيء ويبدأ تحدٍّ جديد يوم السبت.</p>'
+ +'<button class="btn" data-close style="margin-top:10px">إغلاق</button>');
+ d.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.w35.l=+b.dataset.l;try{save()}catch(e){}closeModal();wkCheck();wkModal();paint()});
+ const x=d.querySelector('[data-close]');if(x)x.onclick=()=>closeModal()}
+/* ---------- 6. garden ---------- */
+const PL=[['🌴','نخلة'],['🫒','زيتونة'],['🌹','وردة'],['🌻','عبّاد شمس'],['🍋','ليمونة'],['🌷','زنبقة'],['🌼','ياسمينة'],['🍊','برتقالة']];
+const STG=['بذرة','نبتة صغيرة','شتلة','مكتملة'],PER=40;
+function gardenInfo(n){
+ n=Math.max(0,Math.floor(+n||0));const full=Math.floor(n/PER),r=n%PER,st=r<10?0:r<25?1:2;
+ const items=[];for(let i=0;i<=full;i++){const k=PL[i%PL.length],cur=i===full;items.push({ic:cur?(st===0?'🌱':st===1?'🌿':'🪴'):k[0],name:k[1],stage:cur?STG[st]:STG[3],cur})}
+ return {n,full,st,r,items,total:full*4+st}}
+function gardenModal(){
+ const nur=(window.fx33&&fx33.nur)?fx33.nur():(S.nur||0),g=gardenInfo(nur),shown=g.items.slice(-24),more=g.items.length-shown.length;
+ const next=g.st===0?10-g.r:g.st===1?25-g.r:PER-g.r;
+ const d=openModal('<h2>🌳 حديقتي</h2><p class="muted" style="margin:0">تكبر نباتاتك بنور دراستك. لا تذبل ولا تنقص أبداً، وإن غبتَ تنتظرك كما تركتها.</p>'
+ +'<div class="f35-grid">'+(more>0?'<div class="f35-p"><span class="f35-e">…</span><small>و '+more+' أخرى</small></div>':'')+shown.map(p=>'<div class="f35-p'+(p.cur?' cur':'')+'"><span class="f35-e" aria-hidden="true">'+p.ic+'</span><b>'+E(p.name)+'</b><small>'+p.stage+'</small></div>').join('')+'</div>'
+ +'<p style="margin:10px 0 0">'+(g.st===2?'بقي '+next+' نور لتكتمل «'+E(g.items[g.items.length-1].name)+'»':'بقي '+next+' نور لتكبر «'+E(g.items[g.items.length-1].name)+'»')+'</p>'
+ +'<div class="f30-bar" style="margin:6px 0" role="progressbar" aria-valuemin="0" aria-valuemax="'+PER+'" aria-valuenow="'+g.r+'"><i style="width:'+Math.round(g.r/PER*100)+'%"></i></div>'
+ +'<p class="f33-note">حديقتك لك وحدك: لا يراها أحد ولا تُقارَن بحدائق غيرك. نباتاتك: '+g.full+' مكتملة.</p>'
+ +'<button class="btn" data-close style="margin-top:10px">إغلاق</button>');
+ const x=d.querySelector('[data-close]');if(x)x.onclick=()=>closeModal()}
+/* ---------- ui ---------- */
+const css=document.createElement('style');css.textContent=`
+#f35-c{display:grid;gap:10px}
+#f35-c .f30-c{cursor:pointer;text-align:start;width:100%}
+.f35-ic{font-size:1.8rem;line-height:1}
+.f35-pv{font-size:1.4rem;letter-spacing:2px;margin-top:4px}
+.f35-lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.f35-lv .btn{display:grid;gap:2px;justify-items:center;padding:10px 4px}.f35-lv small{opacity:.8}
+.f35-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:12px}
+.f35-p{display:grid;justify-items:center;gap:2px;padding:10px 4px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:center}
+.f35-p.cur{border-color:var(--accent);background:var(--accent-soft)}.f35-e{font-size:2rem;line-height:1.2}.f35-p small{color:var(--ink2);font-size:.75rem}
+@media(prefers-reduced-motion:no-preference){.f35-p.cur .f35-e{display:inline-block;animation:f33hop 2.6s ease-in-out infinite}}
+html.f33calm .f35-p.cur .f35-e{animation:none}`;
+document.head.appendChild(css);
+function paint(){
+ const v=document.getElementById('view'),h=v&&v.querySelector('.f30 .f30-h');if(!h||!ok())return;
+ let c=document.getElementById('f35-c');if(!c){c=document.createElement('div');c.id='f35-c';const a=document.getElementById('f33-lv')||h;a.after(c)}
+ const w=wk(),n=(window.fx33&&fx33.nur)?fx33.nur():(S.nur||0),g=gardenInfo(n),pv=g.items.slice(-6).map(p=>p.ic).join(' ');
+ const html='<button type="button" class="f30-c f30-row" data-w35><span class="f35-ic" aria-hidden="true">'+w.t.ic+'</span><div style="flex:1"><b>🏁 تحدّي الأسبوع</b><small>'+E(w.t.txt(w.g))+' · '+(w.done?'أنجزته ✅':w.v+' من '+w.g)+'</small><div class="f30-bar" style="margin-top:6px"><i style="width:'+Math.round(w.v/w.g*100)+'%"></i></div></div></button>'
+ +'<button type="button" class="f30-c f30-row" data-g35><span class="f35-ic" aria-hidden="true">🌳</span><div style="flex:1"><b>حديقتي</b><small>'+n+' نور · لا تذبل أبداً</small><div class="f35-pv" aria-hidden="true">'+pv+'</div></div></button>';
+ if(c.dataset.h!==html){c.dataset.h=html;c.innerHTML=html;c.querySelector('[data-w35]').onclick=wkModal;c.querySelector('[data-g35]').onclick=gardenModal}}
+function rew(){const r=document.getElementById('fx-rew');if(!r)return;
+ const o=r.querySelector('#fx-wg h2');if(o&&!/ساعات/.test(o.textContent))o.textContent='🎯 هدف الأسبوع (ساعات)';   /* the older hours goal keeps its place; "تحدّي الأسبوع" is the new mission */
+ if(r.querySelector('#f35-rw'))return;const w=wk(),n=(window.fx33&&fx33.nur)?fx33.nur():(S.nur||0),g=gardenInfo(n);
+ const d=document.createElement('div');d.id='f35-rw';d.className='card';d.innerHTML='<h2>🏁 تحدّي الأسبوع · 🌳 حديقتي</h2><p class="muted">'+E(w.t.txt(w.g))+' — '+(w.done?'أنجزته ✅':w.v+' من '+w.g)+'</p><div class="row"><button type="button" class="btn" data-w35>🏁 التحدّي</button><button type="button" class="btn" data-g35>🌳 حديقتي '+g.items.slice(-3).map(p=>p.ic).join('')+'</button></div>';
+ d.querySelector('[data-w35]').onclick=wkModal;d.querySelector('[data-g35]').onclick=gardenModal;
+ const a=r.querySelector('#f33-rw')||r.firstChild;a.before?a.before(d):r.prepend(d)}
+let tm=0;function tick(){clearTimeout(tm);tm=setTimeout(()=>{try{if(!ok())return;wkCheck();paint();rew()}catch(e){console.warn('fx35',e)}},120)}
+try{new MutationObserver(tick).observe(document.body,{childList:true,subtree:true})}catch(e){}
+addEventListener('hashchange',tick);
+try{const FS=window.fxStudied;window.fxStudied=function(){const r=FS.apply(this,arguments);setTimeout(()=>{try{wkCheck();paint()}catch(e){}},4700);return r}}catch(e){console.warn('fx35 hook',e)}
+tick();
+window.fx35={wk,gardenInfo,wkModal,gardenModal,TYPES};
 })();
 </script>
 
