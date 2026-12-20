@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.73.1"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.74.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com https://shamela.ws https://*.shamela.ws https://imamhussain.org https://*.imamhussain.org https://alkafeel.net https://*.alkafeel.net https://rafed.net https://*.rafed.net https://archive.org https://*.archive.org https://openstax.org https://*.openstax.org https://libretexts.org https://*.libretexts.org; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 
 /* ---- native feel ---- */
@@ -1834,6 +1834,7 @@ const SECTIONS=[
  ['📅 التخطيط والمتابعة',[['ad-tt','🗓️ جدول الحصص',()=>{window.fxTT.open();watchPopup()}],['ad-wp','📅 خطتي الأسبوعية',()=>M_().weekPlan()],['tl-gl','🏅 أهدافي',e=>T_().goals(e)],['ad-mr','🖼️ تقريري الشهري',e=>M_().monthReport(e)],['ad-pl','🔗 رابط للأهل',e=>M_().parentLink(e)]]],
  ['🕌 المكتبة الإسلامية',[['is-h','🕌 فتح المكتبة الإسلامية',()=>window.fxIslam.open()]]],
  ['📚 المكتبة العامة',[['pl-h','📚 فتح المكتبة العامة',()=>window.fxLib.open()]]],
+ ['🏗️ المكتبة الهندسية',[['en-h','🏗️ فتح المكتبة الهندسية',()=>window.fxEng.open()]]],
  ['🚀 المزيد',[['ad-ps','📷 حلّ مسألة',e=>M_().photoSolve(e)],['ad-bq','📖 اسأل الكتاب',e=>M_().bookQA(e)],['ad-or','🎤 مراجعة بصوتي',e=>M_().oralReview(e)],['ad-of','📴 بلا إنترنت',e=>M_().offline(e)]]]
 ];
 /* the fx9 pop-up edits the same table: redraw ours when it closes */
@@ -4243,7 +4244,7 @@ function today(v){
  const clsT=cls.length?cls.map(esc).join(' · '):'أضف جدول حصصك ليظهر هنا',dueT=due?due+' بطاقة تنتظرك':'لا بطاقات مستحقة اليوم',
   fmt=x=>x>=60?Math.floor(x/60)+' س '+(x%60?x%60+' د':''):x+' د';
  const head='<header class="f30-h"><div><h1>'+(h<12?'صباح الخير':'مساء الخير')+(nm?'، '+nm:'')+'</h1><p class="f30-d">'+esc(dt)+'</p></div><span class="f30-chip">'+svg('flame',18)+' '+st+' يوم</span></header>';
- const secs=[['room','timer','ندرس مع الذكاء'],['quiz','quiz','اختبارات'],['plan','plan','المنظّم'],['cal','cal','التقويم'],['rewards','star','المكافآت'],['home','globe','زميل دراسة (الكرة)']];
+ const secs=[['room','timer','ندرس مع الذكاء'],['quiz','quiz','اختبارات'],['plan','plan','المنظّم'],['cal','cal','التقويم'],['rewards','star','المكافآت'],['home','globe','زميل دراسة (الكرة)'],['eng','book','المكتبة الهندسية']];
  v.innerHTML='<div class="in f30">'+head
  +'<div class="f30-a"><section class="f30-c"><div class="f30-row">'+svg('target')+'<div><b>هدف اليوم</b><small>'+fmt(m)+' من '+fmt(goal)+'</small></div></div><div class="f30-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pc+'"><i style="width:'+pc+'%"></i></div></section>'
  +'<button type="button" class="f30-c f30-row" data-go="plan">'+svg('cal')+'<div><b>دروس اليوم</b><small>'+clsT+'</small></div></button>'
@@ -4253,8 +4254,9 @@ function today(v){
  +'<button type="button" data-go="plan">'+svg('target',28)+'<b>الهدف</b><small>'+pc+'%</small></button>'
  +'<button type="button" data-act="photo">'+svg('camera',28)+'<b>حلّ مسألة</b><small>صوّر السؤال</small></button></div>'
  +'<div class="f30-bar" style="margin:0 0 10px" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pc+'"><i style="width:'+pc+'%"></i></div><p class="f30-d" style="margin:0 0 4px">هذا الأسبوع: '+fmt(wk)+' · هدف اليوم '+fmt(goal)+'</p></div>'
- +'<h2 class="f30-t">كل الأقسام</h2><div class="f30-g">'+secs.map(s=>'<a href="#'+s[0]+'"'+(s[0]==='home'?' data-globe':'')+'>'+svg(s[1],22)+'<span>'+s[2]+'</span></a>').join('')+'</div></div>';
+ +'<h2 class="f30-t">كل الأقسام</h2><div class="f30-g">'+secs.map(s=>'<a href="#'+s[0]+'"'+(s[0]==='home'?' data-globe':s[0]==='eng'?' data-eng':'')+'>'+svg(s[1],22)+'<span>'+s[2]+'</span></a>').join('')+'</div></div>';
  v.onclick=e=>{const g=e.target.closest&&e.target.closest('[data-globe]');if(g){e.preventDefault();window.__f30g=true;go('home');return}
+  const en=e.target.closest&&e.target.closest('[data-eng]');if(en){e.preventDefault();try{window.fxEng.open()}catch(er){console.warn(er)}return}
   const b=e.target.closest&&e.target.closest('[data-go],[data-act]');if(!b)return;
   if(b.dataset.go){location.hash='#'+b.dataset.go;return}
   try{if(b.dataset.act==='review')fxTB.review();else if(b.dataset.act==='photo')fxMore.photoSolve()}catch(er){console.warn(er)}}}
@@ -4504,12 +4506,40 @@ try{const PS=window.pomoStop;window.pomoStop=function(){
  try{if(typeof POMO!=='undefined'&&POMO.on&&POMO.phase==='study'){const el=Math.floor(POMO.m-pomoLeft()/60000+.001);
   if(el>=1){fxStudied(Math.min(el,POMO.m),POMO.sub,true);try{toast('حُسبت '+el+' دقيقة من جلستك ✅')}catch(e){}}}}catch(e){console.warn('fx33 stop',e)}
  return PS.apply(this,arguments)}}catch(e){console.warn('fx33 pomoStop',e)}
-/* ---- real save error: code, size of the document and its biggest keys, kept in localStorage 'sat.lasterr' and appended to the red banner ---- */
-try{const SU=Net.saveUser;Net.saveUser=async function(uid,data){try{return await SU.call(Net,uid,data)}catch(e){
- let kb=0,top=[];try{const o={};let t=0;for(const k in data){const n=JSON.stringify(data[k]===undefined?null:data[k]).length;o[k]=n;t+=n}kb=Math.round(t/1024);top=Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>[x[0],Math.round(x[1]/1024)])}catch(x){}
+/* ---- Firestore-safe copy of the document (v1.74.0). Root cause of "invalid-argument": Firestore refuses arrays directly inside arrays, and the timetable S.tt is 5 arrays of periods,
+   so EVERY cloud save (and daily cloud backup) was rejected. Only the copy sent to the cloud is changed: an inner array becomes {_arr:[...]} and is turned back into an array when the document is read.
+   The same pass drops undefined, turns NaN/Infinity into null, renames reserved/empty keys, and re-checks the result (falls back to a JSON round-trip). Nothing local is touched.
+   What was changed is kept in localStorage 'sat.sanit'; the real error of a failed save (code, size, biggest keys) in 'sat.lasterr' and on the red banner. ---- */
+const badKey=s=>s===''||/^__.*__$/.test(s);
+function scan(v,p,out){
+ if(v===undefined){out.push(['undefined',p]);return}
+ if(typeof v==='number'){if(!isFinite(v))out.push(['nonfinite',p]);return}
+ if(typeof v==='function'||typeof v==='symbol'||typeof v==='bigint'){out.push([typeof v,p]);return}
+ if(Array.isArray(v)){v.forEach((x,i)=>{if(Array.isArray(x))out.push(['nested-array',p+'['+i+']']);scan(x,p+'['+i+']',out)});return}
+ if(v&&typeof v==='object'){const pr=Object.getPrototypeOf(v);if(pr!==Object.prototype&&pr!==null)return;for(const k of Object.keys(v)){if(badKey(k))out.push(['bad-key',p+'.'+k]);scan(v[k],p+'.'+k,out)}}}
+function clean(v,rep,p){
+ if(v===undefined)return undefined;
+ if(typeof v==='number')return isFinite(v)?v:(rep.push(['nonfinite',p]),null);
+ if(typeof v==='function'||typeof v==='symbol'||typeof v==='bigint'){rep.push([typeof v,p]);return undefined}
+ if(Array.isArray(v))return v.map((x,i)=>{const q=p+'['+i+']';if(Array.isArray(x)){rep.push(['nested-array',q]);return {_arr:clean(x,rep,q)}}const c=clean(x,rep,q);if(c===undefined){rep.push(['undefined',q]);return null}return c});
+ if(v&&typeof v==='object'){const pr=Object.getPrototypeOf(v);if(pr!==Object.prototype&&pr!==null)return v;
+  const o={};for(const k of Object.keys(v)){const c=clean(v[k],rep,p+'.'+k);if(c===undefined){if(v[k]===undefined)rep.push(['undefined',p+'.'+k]);continue}let kk=k;if(badKey(k)){kk='x'+(k||'empty');rep.push(['bad-key',p+'.'+k])}o[kk]=c}return o}
+ return v}
+function decode(v){
+ if(Array.isArray(v))return v.map(decode);
+ if(v&&typeof v==='object'&&Object.getPrototypeOf(v)===Object.prototype){const ks=Object.keys(v);if(ks.length===1&&ks[0]==='_arr'&&Array.isArray(v._arr))return decode(v._arr);const o={};ks.forEach(k=>o[k]=decode(v[k]));return o}
+ return v}
+function safe(d){const rep=[];let o=clean(d,rep,'S'),left=[];scan(o,'S',left);
+ if(left.length){try{o=JSON.parse(JSON.stringify(o));left=[];scan(o,'S',left)}catch(e){}}
+ if(rep.length||left.length)lss('sat.sanit',JSON.stringify({fixed:rep.length,left:left.length,list:rep.slice(0,12),at:new Date().toISOString()}));
+ return o}
+try{const SU=Net.saveUser;Net.saveUser=async function(uid,data){const d2=safe(data);try{return await SU.call(Net,uid,d2)}catch(e){
+ let kb=0,top=[];try{const o={};let t=0;for(const k in d2){const n=JSON.stringify(d2[k]===undefined?null:d2[k]).length;o[k]=n;t+=n}kb=Math.round(t/1024);top=Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>[x[0],Math.round(x[1]/1024)])}catch(x){}
  const code=(e&&(e.code||e.name))||'unknown';lss('sat.lasterr',JSON.stringify({code,msg:String((e&&e.message)||'').slice(0,240),kb,top,at:new Date().toISOString()}));
  try{const b=document.getElementById('fx26-b');if(b){b.textContent+=' [الرمز: '+code+' · الحجم '+kb+' ك.ب]';b.hidden=false;clearTimeout(b._t);b._t=setTimeout(()=>{b.hidden=true},20000)}}catch(x){}
- throw e}}}catch(e){console.warn('fx33 diag',e)}
+ throw e}}}catch(e){console.warn('fx33 save',e)}
+try{const GU=Net.getUser;Net.getUser=async function(u){return decode(await GU.call(Net,u))}}catch(e){console.warn('fx33 get',e)}
+try{const SB=Net.saveBackup,GB=Net.getBackup;if(SB)Net.saveBackup=function(n,s,e){return SB.call(Net,n,s,safe(e))};if(GB)Net.getBackup=async function(n,s){return decode(await GB.call(Net,n,s))}}catch(e){console.warn('fx33 backup',e)}
 function home(){const v=document.getElementById('view'),h=v&&v.querySelector('.f30 .f30-h');if(!h)return;
  let c=document.getElementById('f33-lv');if(!c){c=document.createElement('section');c.id='f33-lv';c.className='f30-c f33-lv';h.after(c)}
  const f=info(),html=lvHTML()+'<p class="f33-note">'+E(restLine(f))+'</p>';if(c.dataset.h!==html){c.dataset.h=html;c.innerHTML=html}}
@@ -4525,7 +4555,119 @@ function rewards(){const r=document.getElementById('fx-rew');if(!r||r.querySelec
 let tm=0;function tick(){clearTimeout(tm);tm=setTimeout(()=>{try{if(!ok())return;nur();if(!Array.isArray(S.b33))award();chip();home();rewards()}catch(e){console.warn('fx33',e)}},80)}
 try{new MutationObserver(tick).observe(document.body,{childList:true,subtree:true})}catch(e){}
 addEventListener('hashchange',tick);tick();
-window.fx33={info,nur,lvl,award,soft,BG};
+window.fx33={info,nur,lvl,award,soft,BG,clean,decode,safe,scan};
+})();
+</script>
+
+<script>
+/* ===== fx34 (v1.74.0, last inline block) — © Um Al-bnaeen Basim.
+   1) fxView(url,title): opens a library page INSIDE the app (back + close + "open in browser") instead of the external browser.
+      - Android APK with the AndroidPage bridge: a native screen (bridge-free WebView, host allow-list). Older APKs: external browser (an iframe there would expose the native bridges to the site).
+      - Windows / browsers: an <iframe> in a full-screen layer (sandboxed, no top navigation). Sites that forbid framing (frame-ancestors / X-Frame-Options) stay blank: the "↗" button opens them outside.
+      - Only the hosts in OK are shown inside; every other link keeps opening outside. Hosts must also be in the CSP frame-src (top of the page).
+   2) fxEng.open(): the engineering library — open-licence (Creative Commons) books from OpenStax and LibreTexts Engineering, by speciality. Links only: nothing is copied. ===== */
+(function(){
+if(window.__fx34)return;window.__fx34=1;
+const OK=/^https:\/\/([a-z0-9-]+\.)*(shamela\.ws|imamhussain\.org|alkafeel\.net|rafed\.net|archive\.org|openstax\.org|libretexts\.org)(\/|\?|#|$)/i;
+const NOFRAME=/^https:\/\/(www\.)?alkafeel\.net(\/|$)/i; /* these pages send frame-ancestors 'self' https://ana.iq: only a native screen (Android) can show them */
+const nat=()=>!!(window.AndroidNet||window.AndroidSR||window.AndroidVideo||window.AndroidTTS);
+const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const css=document.createElement('style');css.textContent=`
+#f34v{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:#0f172a;color:#fff;direction:rtl}
+#f34v .h{display:flex;gap:6px;align-items:center;padding:8px calc(8px + env(safe-area-inset-right,0px)) 8px calc(8px + env(safe-area-inset-left,0px));background:#0e7c86;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+#f34v .h b{flex:1;min-width:0;text-align:center;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#f34v button{font:inherit;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:18px;padding:8px 14px;cursor:pointer;min-height:40px}
+#f34v .n{font-size:.78rem;padding:4px 10px;background:#1e293b;text-align:center}
+#f34v iframe{flex:1;border:0;background:#fff;width:100%}
+#f34h{position:fixed;inset:0;z-index:76;display:flex;flex-direction:column;background:Canvas;color:CanvasText;direction:rtl}
+#f34h *{box-sizing:border-box}
+#f34h .hd{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid color-mix(in srgb,CanvasText 18%,transparent)}
+#f34h .hd h2{margin:0;font-size:1.15rem;flex:1}
+#f34h button{font:inherit;color:inherit}
+#f34h .sm{padding:8px 14px;border-radius:12px;border:1px solid color-mix(in srgb,CanvasText 30%,transparent);background:color-mix(in srgb,CanvasText 7%,transparent);cursor:pointer;min-height:40px}
+#f34h .bd{flex:1;overflow:auto;padding:14px 16px}
+#f34h .wrap{max-width:980px;margin:0 auto}
+#f34h .nt{padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#0e7c86 14%,transparent);font-size:.88rem;line-height:1.7;margin:0 0 12px}
+#f34h .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:0 0 14px}
+#f34h .cat{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border:2px solid transparent;border-radius:16px;background:var(--c);color:#fff;font-weight:700;cursor:pointer;opacity:.72}
+#f34h .cat[aria-pressed="true"]{opacity:1;outline:4px solid color-mix(in srgb,var(--c) 35%,Canvas)}
+#f34h .cat span{font-size:1.7rem;line-height:1}
+#f34h .bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+#f34h .bk{display:flex;flex-direction:column;gap:6px;text-align:start;padding:14px;border:2px solid var(--c);border-radius:16px;background:color-mix(in srgb,var(--c) 7%,Canvas);cursor:pointer}
+#f34h .bk b{font-size:1rem;line-height:1.5;direction:ltr;text-align:left}
+#f34h .bk small{opacity:.8;font-size:.85rem;line-height:1.6}
+#f34h .bk i{font-style:normal;font-size:.75rem;opacity:.75}
+#f34h .ft{padding:8px 12px;border-top:1px solid color-mix(in srgb,CanvasText 18%,transparent);font-size:.78rem;opacity:.85}`;
+document.head.appendChild(css);
+function closeAll(){const v=document.getElementById('f34v');if(v)v.remove();document.removeEventListener('keydown',esc)}
+function esc(e){if(e.key==='Escape')closeAll()}
+function view(url,title){
+ url=String(url||'');
+ if(!OK.test(url)){try{window.open(url,'_blank','noopener')}catch(e){}return}
+ if(window.AndroidPage){try{AndroidPage.open(url,String(title||''));return}catch(e){console.warn('AndroidPage',e)}}
+ if(nat()){try{window.open(url,'_blank','noopener')}catch(e){}return}
+ closeAll();
+ const v=document.createElement('div');v.id='f34v';v.setAttribute('role','dialog');v.setAttribute('aria-label',title||'');
+ v.innerHTML='<div class="h"><button type="button" data-b>→ رجوع</button><b>'+E(title||'')+'</b><button type="button" data-o title="فتح في المتصفح" aria-label="فتح في المتصفح">↗</button><button type="button" data-x>✕ إغلاق</button></div><div class="n">إذا بقيت الصفحة فارغة فالموقع يمنع عرضه داخل التطبيق، اضغط ↗ لفتحه في المتصفح.</div><iframe title="'+E(title||'')+'" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads" referrerpolicy="no-referrer"></iframe>';
+ document.body.appendChild(v);
+ if(NOFRAME.test(url)){const f=v.querySelector('iframe'),m=document.createElement('div');m.style.cssText='flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;line-height:1.9';
+  m.innerHTML='<div style="font-size:2.4rem" aria-hidden="true">🔒</div><div>هذا الموقع يمنع عرض صفحاته داخل أي تطبيق (قرار من الموقع نفسه). يعمل العرض الداخلي له في تطبيق الأندرويد المحدَّث، وهنا يُفتح في المتصفح.</div><button type="button" data-o2>↗ فتح في المتصفح</button>';
+  f.replaceWith(m);v.querySelector('.n').remove();m.querySelector('[data-o2]').onclick=()=>{try{window.open(url,'_blank','noopener')}catch(e){}}}
+ else v.querySelector('iframe').src=url;
+ v.querySelector('[data-b]').onclick=closeAll;
+ v.querySelector('[data-o]').onclick=()=>{try{window.open(url,'_blank','noopener')}catch(e){}};
+ v.querySelector('[data-x]').onclick=()=>{closeAll();const h=document.getElementById('f34h');if(h)h.remove();const x=document.querySelector('#f24 [data-x]');if(x)x.click()};
+ document.addEventListener('keydown',esc)}
+window.fxView=view;
+/* links inside the Islamic / public library (fx24) that point to the allowed hosts open inside the app */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#f24 a[target="_blank"][href]');
+ if(!a||a.hasAttribute('download')||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||!OK.test(a.href))return;
+ e.preventDefault();e.stopPropagation();const t=a.querySelector('span:last-child');view(a.href,((t&&t.firstChild&&t.firstChild.textContent)||a.textContent||'').trim().slice(0,60))},true);
+/* ---- engineering library ---- */
+const LT='https://eng.libretexts.org/Bookshelves/',OS='https://openstax.org/details/books/';
+const ENG=[
+ {k:'civil',n:'مدنية',ic:'🏗️',c:'#b45309',b:[
+  ['Civil Engineering — full shelf','رف الهندسة المدنية الكامل في LibreTexts',LT+'Civil_Engineering','LibreTexts'],
+  ['Fundamentals of Foundation Engineering and their Applications','أساسات المنشآت وتطبيقاتها',LT+'Civil_Engineering/Fundamentals_of_Foundation_Engineering_and_their_Applications_2e','LibreTexts'],
+  ['Fundamentals of Transportation','أساسيات هندسة النقل والمرور',LT+'Civil_Engineering/Fundamentals_of_Transportation','LibreTexts']]},
+ {k:'elec',n:'كهرباء',ic:'⚡',c:'#a16207',b:[
+  ['Electrical Engineering — full shelf','رف الهندسة الكهربائية الكامل في LibreTexts',LT+'Electrical_Engineering','LibreTexts'],
+  ['Introductory Electrical Engineering','مدخل إلى الهندسة الكهربائية',LT+'Electrical_Engineering/Introductory_Electrical_Engineering','LibreTexts'],
+  ['Electronics','الإلكترونيات',LT+'Electrical_Engineering/Electronics','LibreTexts'],
+  ['Signal Processing and Modeling','معالجة الإشارات والنمذجة',LT+'Electrical_Engineering/Signal_Processing_and_Modeling','LibreTexts']]},
+ {k:'mech',n:'ميكانيك',ic:'⚙️',c:'#475569',b:[
+  ['Mechanical Engineering — full shelf','رف الهندسة الميكانيكية الكامل في LibreTexts',LT+'Mechanical_Engineering','LibreTexts'],
+  ['Strength of Materials','مقاومة المواد',LT+'Mechanical_Engineering/Strength_of_Materials','LibreTexts']]},
+ {k:'comp',n:'حاسوب',ic:'💻',c:'#0e7490',b:[
+  ['Computer Science — full shelf','رف علوم الحاسوب الكامل في LibreTexts',LT+'Computer_Science','LibreTexts'],
+  ['Programming and Computation Fundamentals','أساسيات البرمجة والحوسبة',LT+'Computer_Science/Programming_and_Computation_Fundamentals','LibreTexts'],
+  ['Networks','شبكات الحاسوب',LT+'Computer_Science/Networks','LibreTexts'],
+  ['Operating Systems','أنظمة التشغيل',LT+'Computer_Science/Operating_Systems','LibreTexts'],
+  ['Databases and Data Structures','قواعد البيانات وهياكل البيانات',LT+'Computer_Science/Databases_and_Data_Structures','LibreTexts'],
+  ['Introduction to Computer Science','مدخل إلى علوم الحاسوب',OS+'introduction-computer-science','OpenStax'],
+  ['Introduction to Python Programming','مدخل إلى البرمجة بلغة بايثون',OS+'introduction-python-programming','OpenStax']]},
+ {k:'chem',n:'كيمياوية',ic:'⚗️',c:'#15803d',b:[
+  ['Chemical Engineering — full shelf','رف الهندسة الكيمياوية الكامل في LibreTexts',LT+'Chemical_Engineering','LibreTexts'],
+  ['Chemistry 2e','الكيمياء العامة (أساس للهندسة الكيمياوية)',OS+'chemistry-2e','OpenStax']]},
+ {k:'base',n:'أساسيات',ic:'📐',c:'#6d28d9',b:[
+  ['Introduction to Engineering — Thinking Like an Engineer','مدخل إلى الهندسة وطريقة تفكير المهندس',LT+'Introductory_Engineering/Introduction_to_Engineering_-_Thinking_Like_an_Engineer','LibreTexts'],
+  ['CAD Skills for First-Year Engineers','مهارات الرسم بالحاسوب (CAD) للسنة الأولى',LT+'Introductory_Engineering/CAD_Skills_for_First-Year_Engineers%3A_A_Hands-On_Guide_to_Sketching_Drafting_and_Prototyping','LibreTexts'],
+  ['Calculus Volume 1','التفاضل والتكامل (الجزء 1)',OS+'calculus-volume-1','OpenStax'],
+  ['University Physics Volume 1','فيزياء الجامعة: الميكانيك والموجات',OS+'university-physics-volume-1','OpenStax'],
+  ['College Physics 2e','الفيزياء العامة',OS+'college-physics-2e','OpenStax']]}];
+function eng(){
+ const old=document.getElementById('f34h');if(old)old.remove();
+ const o=document.createElement('div');o.id='f34h';o.setAttribute('role','dialog');o.setAttribute('aria-label','المكتبة الهندسية');
+ o.innerHTML='<div class="hd"><button type="button" class="sm" data-x>✕ إغلاق</button><h2>🏗️ المكتبة الهندسية</h2></div><div class="bd"><div class="wrap"><p class="nt">كتب هندسية مفتوحة الترخيص (Creative Commons) من OpenStax وLibreTexts، مصنّفة حسب الاختصاص. تُفتح من موقعها الأصلي داخل التطبيق ولا يُنسخ منها شيء. ترخيص كل كتاب (CC BY أو BY-SA أو BY-NC-SA) مكتوب في صفحته. اللغة إنكليزية، وتناسب المرحلة الإعدادية فما فوق.</p><div class="cats"></div><div class="bks"></div></div></div><div class="ft">المصادر: openstax.org (Rice University) و eng.libretexts.org. اطلب مساعدة وليّ أمرك أو معلمك عند الحاجة.</div>';
+ document.body.appendChild(o);
+ const cats=o.querySelector('.cats'),bks=o.querySelector('.bks');let cur=ENG[0].k;
+ const draw=()=>{cats.innerHTML=ENG.map(c=>'<button type="button" class="cat" style="--c:'+c.c+'" data-k="'+c.k+'" aria-pressed="'+(c.k===cur)+'"><span aria-hidden="true">'+c.ic+'</span>'+E(c.n)+'</button>').join('');
+  const c=ENG.find(x=>x.k===cur);bks.innerHTML=c.b.map((b,i)=>'<button type="button" class="bk" style="--c:'+c.c+'" data-i="'+i+'"><b>'+E(b[0])+'</b><small>'+E(b[1])+'</small><i>المصدر: '+E(b[3])+' · ترخيص Creative Commons</i></button>').join('')};
+ draw();
+ cats.onclick=e=>{const b=e.target.closest('[data-k]');if(b){cur=b.dataset.k;draw()}};
+ bks.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const it=ENG.find(x=>x.k===cur).b[+b.dataset.i];view(it[2],it[0])};
+ o.querySelector('[data-x]').onclick=()=>o.remove()}
+window.fxEng={open:eng,data:ENG};
 })();
 </script>
 
