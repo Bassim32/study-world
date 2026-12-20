@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.72.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.73.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -4382,6 +4382,130 @@ function bookCard(){
 try{if(typeof COUNTRIES!=='undefined'&&!COUNTRIES.some(c=>c.code==='IR'))COUNTRIES.push({code:'IR',name:'إيران',flag:'🇮🇷',lat:32,lon:53,cur:'وزارة التربية والتعليم الإيرانية',pn:'مريم الحسيني',fact:'ألّف ابن سينا كتاب «القانون في الطب»، وظلّ يُدرَّس في جامعات العالم قرونًا، وتوفي في همدان.',tip:'قسّم دراستك إلى فترات قصيرة تتخللها استراحات؛ فهذا يساعد على التركيز والحفظ.'})}catch(e){console.warn('fx32 IR',e)}
 try{new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})}catch(e){}
 scan();
+})();
+</script>
+
+<script>
+/* ===== fx33 (v1.73.0, last inline block): phase 4 "attractiveness" — © Um Al-bnaeen Basim.
+   1 streak with rest days (2 per month, each covers one missed day, computed from S.log — no extra state; overrides __fxh.streak and the header chip),
+   2 effort badges S.b33 (never grades/rank), 3 "نور" points S.nur + levels (seed..orchard), 4 soft celebration (stars + message, no sound/confetti),
+   7 motion: easing touches + an in-app "calm motion" switch (localStorage fx33.calm → html.f33calm); the OS reduced-motion setting is always honoured.
+   Own data: S.nur (number), S.b33 (badge ids), S.f33 {gd:last goal date, goals:count}. Nothing is compared between students. ===== */
+(function(){
+if(window.__fx33)return;window.__fx33=1;
+const REST=2,LV=[[0,'بذرة','🌱'],[100,'برعم','🌿'],[300,'غصن','🌳'],[700,'شجرة','🌲'],[1500,'ثمرة','🍎'],[3000,'بستان','🏞️']];
+const P=n=>String(n).padStart(2,'0'),K=d=>d.getFullYear()+'-'+P(d.getMonth()+1)+'-'+P(d.getDate());
+const lsg=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const ok=()=>typeof S!=='undefined'&&S&&S.profile;
+const L=()=>Array.isArray(S.log)?S.log.filter(x=>x&&x.d):[];
+const sysCalm=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+const calm=()=>sysCalm()||lsg('fx33.calm','0')==='1';
+const applyCalm=()=>document.documentElement.classList.toggle('f33calm',lsg('fx33.calm','0')==='1');
+const E=s=>{try{return esc(s)}catch(e){return String(s)}};
+/* ---- 1. streak with rest days ---- */
+function info(){
+ const D=new Set(L().map(x=>x.d)),c=new Date();c.setHours(12,0,0,0);
+ const td=K(c);if(!D.has(td))c.setDate(c.getDate()-1);
+ let n=0,pend=[],rests=[],used={},prev=false;
+ for(let i=0;i<400;i++){const k=K(c);
+  if(D.has(k)){n++;rests=rests.concat(pend);pend=[];prev=false}
+  else{const m=k.slice(0,7);if(prev||(used[m]||0)>=REST)break;used[m]=(used[m]||0)+1;pend.push(k);prev=true}
+  c.setDate(c.getDate()-1)}
+ const ym=td.slice(0,7),usedNow=rests.filter(r=>r.startsWith(ym)).length;
+ return {n,rests,left:Math.max(0,REST-usedNow),today:D.has(td)}}
+try{window.__fxh=window.__fxh||{};window.__fxh.streak=()=>info().n}catch(e){}
+/* ---- 3. points and levels ---- */
+function nur(){if(typeof S.nur!=='number'){const a=L();S.nur=a.reduce((s,x)=>s+Math.floor((+x.m||0)/3),0)+5*new Set(a.map(x=>x.d)).size;try{save()}catch(e){}}return S.nur}
+function lvl(p){let i=0;LV.forEach((l,j)=>{if(p>=l[0])i=j});const nx=LV[i+1];return {i,name:LV[i][1],ic:LV[i][2],next:nx?nx[0]:null,nname:nx?nx[1]:'',pc:nx?Math.round((p-LV[i][0])/(nx[0]-LV[i][0])*100):100}}
+/* ---- 2. effort badges ---- */
+function weeks(){const m={};L().forEach(x=>{const t=new Date(x.d+'T12:00:00');t.setDate(t.getDate()-((t.getDay()+1)%7));const w=K(t),o=m[w]=m[w]||{d:new Set(),s:new Set()};o.d.add(x.d);if(x.s&&x.s!=='lab')o.s.add(x.s)});return m}
+const goals=()=>(S.f33&&S.f33.goals)||0;
+const BG=[
+['hr','⏱️','ساعة في يوم','درست ساعة كاملة في يوم واحد',()=>{const m={};L().forEach(x=>{m[x.d]=(m[x.d]||0)+(+x.m||0)});return Object.values(m).some(v=>v>=60)}],
+['w5','📅','خمسة أيام في أسبوع','درست 5 أيام في أسبوع واحد',()=>Object.values(weeks()).some(w=>w.d.size>=5)],
+['s3','📚','ثلاث مواد','درست 3 مواد مختلفة في أسبوع',()=>Object.values(weeks()).some(w=>w.s.size>=3)],
+['rs','🛡️','حفظتُ سلسلتي','استعملت يوم راحة وكمّلت',()=>info().rests.length>0],
+['bk','🌅','عودة موفقة','رجعت للدراسة بعد غياب',()=>{const a=[...new Set(L().map(x=>x.d))].sort();for(let i=1;i<a.length;i++)if((new Date(a[i]+'T12:00:00')-new Date(a[i-1]+'T12:00:00'))/864e5>=4)return true;return false}],
+['g1','🎯','هدف اليوم','أنهيت هدف اليوم',()=>goals()>=1],
+['g7','🏁','سبعة أهداف','أنهيت هدف اليوم 7 مرات',()=>goals()>=7],
+['n3','🌳','وصلت «غصن»','وصلت 300 نور',()=>nur()>=300],
+['n15','🍎','وصلت «ثمرة»','وصلت 1500 نور',()=>nur()>=1500]];
+function award(){const first=!Array.isArray(S.b33);S.b33=Array.isArray(S.b33)?S.b33:[];
+ const nw=BG.filter(b=>!S.b33.includes(b[0])&&b[4]());
+ nw.forEach(b=>S.b33.push(b[0]));
+ if(nw.length&&!first)S.nur=nur()+20*nw.length;   /* first run: old achievements are added silently, with no bonus or party */
+ if(nw.length||first)try{save()}catch(e){}
+ return first?[]:nw}
+/* ---- 4. soft celebration ---- */
+function soft(title,sub){
+ const old=document.getElementById('f33-ce');if(old)old.remove();
+ const o=document.createElement('div');o.id='f33-ce';o.setAttribute('role','status');o.setAttribute('aria-live','polite');
+ const stars=calm()?'':Array.from({length:16},(_,i)=>'<i style="left:'+((i*37+9)%100)+'%;animation-delay:'+((i*.17)%1.6).toFixed(2)+'s;animation-duration:'+(2.6+(i%4)*.5).toFixed(1)+'s" aria-hidden="true">★</i>').join('');
+ o.innerHTML=stars+'<div class="f33-card"><div class="f33-ic" aria-hidden="true">🌟</div><b>'+E(title)+'</b><span>'+E(sub)+'</span></div>';
+ o.onclick=()=>o.remove();document.body.appendChild(o);setTimeout(()=>{if(o.isConnected)o.remove()},4200)}
+window.fxSoftCelebrate=soft;
+const goalMin=()=>Math.max(15,Math.round((S.wg||5)*60/7/5)*5);
+function afterStudy(m,before,first,lv0){
+ const pts=Math.max(1,Math.floor(m/3))+(first?5:0);S.nur=nur()+pts;
+ const td=K(new Date()),total=before+Math.round(m),msg=[];S.f33=S.f33||{};
+ let hit=false;if(before<goalMin()&&total>=goalMin()&&S.f33.gd!==td){S.f33.gd=td;S.f33.goals=goals()+1;S.nur+=10;hit=true}
+ const nw=award();
+ try{save()}catch(e){}
+ try{toast('+'+(pts+(hit?10:0))+' نور ✨')}catch(e){}
+ if(hit)msg.push(['أحسنت! أنهيت هدف اليوم','بارك الله فيك، استمر']);
+ if(nw.length)msg.push(['وسام جديد',nw.map(b=>b[1]+' '+b[2]).join(' · ')]);
+ const l1=lvl(S.nur);if(l1.i>lv0)msg.push(['ارتفع مستواك','أنت الآن «'+l1.name+'» '+l1.ic]);
+ if(msg.length)setTimeout(()=>soft(msg[0][0],msg.slice(msg.length>1?1:0).map(x=>msg.length>1?x[0]+': '+x[1]:x[1]).join(' · ')),1400);
+ tick()}
+try{const FS=window.fxStudied;window.fxStudied=function(m,sub,lab){
+ let before=0,first=false,lv0=0;
+ try{const td=K(new Date()),a=L().filter(x=>x.d===td);before=a.reduce((s,x)=>s+(+x.m||0),0);first=!a.length;lv0=lvl(nur()).i}catch(e){}
+ const r=FS.apply(this,arguments);
+ try{afterStudy(+m||0,before,first,lv0)}catch(e){console.warn('fx33',e)}
+ return r}}catch(e){console.warn('fx33 hook',e)}
+/* ---- ui ---- */
+const css=document.createElement('style');css.textContent=`
+#f33-ce{position:fixed;inset:0;z-index:9700;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.18);overflow:hidden;direction:rtl}
+#f33-ce i{position:absolute;top:-30px;color:#f5b301;font-style:normal;font-size:22px;animation:f33fall linear both}
+.f33-card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:20px 26px;text-align:center;max-width:min(86vw,360px);box-shadow:0 18px 50px rgba(0,0,0,.28);display:grid;gap:6px}
+.f33-card b{font-size:1.15rem}.f33-card span{color:var(--ink2);font-size:.92rem;line-height:1.7}.f33-ic{font-size:2.4rem;line-height:1}
+@keyframes f33fall{to{transform:translateY(110vh) rotate(160deg);opacity:.25}}
+@keyframes f33pop{from{transform:scale(.88);opacity:0}to{transform:none;opacity:1}}
+@keyframes f33hop{40%{transform:translateY(-4px)}}
+.f33-lv .f30-row{align-items:center}.f33-lvic{font-size:2rem;line-height:1}
+.f33-bar{height:10px;border-radius:99px;background:var(--accent-soft);margin-top:10px;overflow:hidden}.f33-bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.f33-note{margin:8px 0 0;font-size:.82rem;color:var(--ink2)}
+.f33-tg{display:flex;gap:8px;align-items:center;margin-top:6px}
+@media(prefers-reduced-motion:no-preference){
+ .f33-card{animation:f33pop .3s ease both}
+ .f30-bar i{transition:width .6s cubic-bezier(.2,.7,.2,1)}
+ #fx30-bn a,#fx30-bn button{transition:color .18s,transform .18s}#fx30-bn [aria-current] .ic{animation:f33hop .38s ease}
+ .fx-ach div:not(.lock){animation:f33pop .4s ease both}
+ .f30-c:active,.btn:active,.fx-chip:active{transform:scale(.97)}}
+html.f33calm *,html.f33calm *::before,html.f33calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+html.f33calm #f33-ce i{display:none}`;
+document.head.appendChild(css);applyCalm();
+function restLine(f){const wk=new Date();wk.setDate(wk.getDate()-7);const rec=f.rests.some(r=>r>=K(wk));
+ return (rec?'يوم راحة حفظ سلسلتك. ':f.n&&!f.today?'ادرس اليوم لتحافظ على سلسلتك. ':'')+'أيام الراحة المتبقية هذا الشهر: '+f.left+' من '+REST}
+function lvHTML(){const p=nur(),l=lvl(p);
+ return '<div class="f30-row"><span class="f33-lvic" aria-hidden="true">'+l.ic+'</span><div><b>مستواك: '+l.name+'</b><small>'+p+' نور'+(l.next!=null?' · '+(l.next-p)+' للمستوى التالي «'+l.nname+'»':' · وصلت أعلى مستوى')+'</small></div></div><div class="f33-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+l.pc+'"><i style="width:'+l.pc+'%"></i></div>'}
+function chip(){const b=document.getElementById('fx-st');if(!b)return;const f=info(),t='🔥 '+f.n;if(b.textContent!==t)b.textContent=t;b.classList.toggle('hot',f.n>0);b.title='سلسلة أيام الدراسة · '+restLine(f)}
+function home(){const v=document.getElementById('view'),h=v&&v.querySelector('.f30 .f30-h');if(!h)return;
+ let c=document.getElementById('f33-lv');if(!c){c=document.createElement('section');c.id='f33-lv';c.className='f30-c f33-lv';h.after(c)}
+ const f=info(),html=lvHTML()+'<p class="f33-note">'+E(restLine(f))+'</p>';if(c.dataset.h!==html){c.dataset.h=html;c.innerHTML=html}}
+function rewards(){const r=document.getElementById('fx-rew');if(!r||r.querySelector('#f33-rw'))return;
+ const f=info(),sc=r.querySelector('.fx-streak');
+ if(sc){const h=sc.querySelector('h2'),p=sc.querySelector('p');if(h)h.textContent=f.n?f.n+' يوم متتالي':'ابدأ سلسلتك اليوم';if(p)p.textContent=restLine(f)+(f.n?'':' · جلسة واحدة اليوم تشعل الشعلة')}
+ const have=new Set(S.b33||[]),d=document.createElement('div');d.id='f33-rw';d.style.cssText='display:grid;gap:14px';
+ d.innerHTML='<div class="card f33-lv">'+lvHTML()+'<p class="f33-note">تُكسب نور من وقت دراستك (+1 لكل 3 دقائق)، و+5 لأول جلسة في اليوم، و+10 لهدف اليوم، و+20 لكل وسام. تقدّمك مع نفسك فقط.</p></div>'
+ +'<div class="card"><h2>🏅 أوسمة الجهد <span class="muted" style="font-size:.85rem">'+have.size+' / '+BG.length+'</span></h2><div class="fx-ach">'+BG.map(b=>'<div class="'+(have.has(b[0])?'':'lock')+'" title="'+E(b[3])+'"><b>'+b[1]+'</b>'+b[2]+'</div>').join('')+'</div></div>'
+ +'<div class="card"><h2>الحركة</h2><label class="f33-tg"><input type="checkbox" id="f33-calm" '+(lsg('fx33.calm','0')==='1'?'checked':'')+'> حركات هادئة (أقل حركة في كل التطبيق)</label>'+(sysCalm()?'<p class="f33-note">جهازك مضبوط أصلاً على تقليل الحركة، والتطبيق يحترم ذلك.</p>':'')+'</div>';
+ (sc||r.firstChild).after(d);
+ d.querySelector('#f33-calm').onchange=e=>{lss('fx33.calm',e.target.checked?'1':'0');applyCalm()}}
+let tm=0;function tick(){clearTimeout(tm);tm=setTimeout(()=>{try{if(!ok())return;nur();if(!Array.isArray(S.b33))award();chip();home();rewards()}catch(e){console.warn('fx33',e)}},80)}
+try{new MutationObserver(tick).observe(document.body,{childList:true,subtree:true})}catch(e){}
+addEventListener('hashchange',tick);tick();
+window.fx33={info,nur,lvl,award,soft,BG};
 })();
 </script>
 
