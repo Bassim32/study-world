@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.70.2"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.71.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 
 /* ---- native feel ---- */
@@ -3778,6 +3778,7 @@ const e_=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const norm=s=>String(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
 const CSS=`
+@font-face{font-family:"Amiri Quran";src:url(vendor/fonts/files/amiri-quran-arabic-400-normal.woff2) format("woff2");font-display:swap}
 #f24{position:fixed;inset:0;z-index:75;background:Canvas;color:CanvasText;display:flex;flex-direction:column;direction:rtl}
 #f24 *{box-sizing:border-box}
 #f24 button,#f24 select,#f24 input{font:inherit;max-width:100%}
@@ -3799,11 +3800,29 @@ const CSS=`
 #f24 .cats .big.on{opacity:1;outline:4px solid color-mix(in srgb,var(--c) 40%,Canvas)}
 #f24 h3{margin:16px 0 6px;font-size:1.05rem}
 #f24 .muted{opacity:.75;font-size:.88rem}
-#f24 .qt{font-family:"Amiri Quran","Amiri","Scheherazade New","Traditional Arabic","Noto Naskh Arabic",serif;line-height:2.4;text-align:justify;max-width:900px;margin:0 auto}
-#f24 .qt .sh{text-align:center;font-weight:700;margin:18px 0 6px;font-size:1.15em;border-block:1px solid color-mix(in srgb,CanvasText 25%,transparent);padding:4px}
+#f24 .mf{max-width:900px;margin:0 auto;padding:14px 18px 20px;border:3px double var(--mf);border-radius:16px;background:color-mix(in srgb,var(--mf) 4%,Canvas);position:relative}
+#f24 .mf::before,#f24 .mf::after{content:"۞";position:absolute;left:50%;transform:translateX(-50%);color:var(--mf);font-size:1.3rem;line-height:1;background:Canvas;padding:0 8px}
+#f24 .mf::before{top:-13px}#f24 .mf::after{bottom:-13px}
+#f24 .qt{font-family:"Amiri Quran","Amiri","Scheherazade New","Traditional Arabic","Noto Naskh Arabic",serif;line-height:2.4;text-align:justify;margin:0 auto}
+#f24 .qt .sh{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;font-weight:700;margin:14px 0 8px;font-size:1.15em;border-block:2px solid var(--mf);border-radius:10px;padding:2px 10px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--mf) 20%,Canvas),transparent)}
+#f24 .qt .sh small{font-size:.5em;font-weight:400;opacity:.8}
+#f24 .qt .bsm{text-align:center;margin:6px 0 4px}
 #f24 .qt .v{border-radius:10px;padding:2px 3px;cursor:pointer;transition:background .2s}
-#f24 .qt .v.on{background:#facc15;color:#111;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-#f24 .qt .vn{font-size:.62em;opacity:.7;white-space:nowrap}
+#f24 .qt .v.on{background:color-mix(in srgb,#facc15 40%,transparent);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#f24 .qt .vn{display:inline-flex;align-items:center;justify-content:center;min-width:1.9em;height:1.9em;margin:0 2px;border:2px solid var(--mf);border-radius:50%;line-height:1;white-space:nowrap;vertical-align:middle}
+#f24 .qt .vn b{font-weight:400;font-size:.62em;padding:0 2px}
+#f24{--mf:#a47a1e;--t-g:#c2410c;--t-q:#dc2626;--t-n:#1d4ed8;--t-p:#0284c7;--t-o:#9333ea;--t-m:#4c1d95;--t-f:#c026d3;--t-c:#db2777;--t-i:#a16207;--t-a:#16a34a;--t-u:#4d7c0f;--t-w:#0d9488;--t-d:#6b7280;--t-b:#6b7280;--t-h:#9ca3af;--t-s:#9ca3af;--t-l:#9ca3af}
+html[data-theme="dark"] #f24{--mf:#d4a93a;--t-g:#fb923c;--t-q:#f87171;--t-n:#7da2ff;--t-p:#38bdf8;--t-o:#c084fc;--t-m:#a78bfa;--t-f:#e879f9;--t-c:#f472b6;--t-i:#facc15;--t-a:#4ade80;--t-u:#a3e635;--t-w:#2dd4bf;--t-d:#9ca3af;--t-b:#9ca3af;--t-h:#6b7280;--t-s:#6b7280;--t-l:#6b7280}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) #f24{--mf:#d4a93a;--t-g:#fb923c;--t-q:#f87171;--t-n:#7da2ff;--t-p:#38bdf8;--t-o:#c084fc;--t-m:#a78bfa;--t-f:#e879f9;--t-c:#f472b6;--t-i:#facc15;--t-a:#4ade80;--t-u:#a3e635;--t-w:#2dd4bf;--t-d:#9ca3af;--t-b:#9ca3af;--t-h:#6b7280;--t-s:#6b7280;--t-l:#6b7280}}
+#f24 i[class^="t-"]{font-style:normal}
+#f24 .t-g{color:var(--t-g)}#f24 .t-q{color:var(--t-q)}#f24 .t-n{color:var(--t-n)}#f24 .t-p{color:var(--t-p)}#f24 .t-o{color:var(--t-o)}#f24 .t-m{color:var(--t-m)}#f24 .t-f{color:var(--t-f)}#f24 .t-c{color:var(--t-c)}#f24 .t-i{color:var(--t-i)}#f24 .t-a{color:var(--t-a)}#f24 .t-u{color:var(--t-u)}#f24 .t-w{color:var(--t-w)}#f24 .t-d{color:var(--t-d)}#f24 .t-b{color:var(--t-b)}#f24 .t-h{color:var(--t-h)}#f24 .t-s{color:var(--t-s)}#f24 .t-l{color:var(--t-l)}
+#f24 .lg{max-width:900px;margin:0 auto 12px;border:1px solid color-mix(in srgb,CanvasText 25%,transparent);border-radius:12px;padding:6px 12px}
+#f24 .lg summary{cursor:pointer;font-weight:700;padding:6px 0}
+#f24 .lg ul{list-style:none;margin:6px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 14px}
+#f24 .lg li{font-size:.9rem;line-height:1.7}
+#f24 .lg li b{font-family:"Amiri Quran","Amiri",serif;font-size:1.25em;font-weight:400}
+#f24 .sm.on{background:var(--mf);color:#fff;border-color:var(--mf)}
+#f24 .nt{max-width:900px;margin:0 auto 10px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#facc15 22%,transparent);font-size:.9rem}
 #f24 audio{width:100%}
 #f24 .bk{--c:#555;border-radius:20px;overflow:hidden;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 7%,Canvas);display:flex;flex-direction:column}
 #f24 .bk .top{display:flex;gap:10px;align-items:center;background:var(--c);color:#fff;padding:10px 12px}
@@ -3850,7 +3869,7 @@ function islamHub(){
  o.insertAdjacentHTML('beforeend','<div class="bd"><div class="wrap">'
   +(last&&NAMES&&NAMES[last.s-1]?'<div style="margin-bottom:12px">'+big('#0f766e','📍','أكمل القراءة','سورة '+e_(NAMES[last.s-1])+' — آية '+ar(last.a+1),'is-go')+'</div>':'')
   +'<div class="grid">'
-  +big('#15803d','📖','القرآن الكريم','بالسور والأجزاء + تكبير الخط + التلاوة بتلوين الآية','is-q')
+  +big('#15803d','📖','القرآن الكريم','تجويد ملوّن + بالسور والأجزاء + تكبير الخط + التلاوة بتلوين الآية','is-q')
   +big('#6d28d9','🤲','الأدعية','دعاء كميل والصباح والافتتاح…','is-d')
   +big('#0e7490','🕋','الزيارات','عاشوراء والجامعة وأمين الله…','is-z')
   +big('#b45309','🕌','تلاوات من العتبات المقدسة','روابط المواقع الرسمية للعتبتين الحسينية والعباسية','is-s')
@@ -3876,6 +3895,28 @@ function shrines(){const o=shell('🕌 تلاوات من العتبات المق
   +big('#0f766e','📖','بوابة القرآن — العتبة العباسية','الموقع الرسمي','', '', 'https://quran.alkafeel.net/')
   +'</div></div></div>')}
 
+/* ---- tajweed edition (api.alquran.cloud "quran-tajweed", v1.71.0): coloured text, every surah the student opens is kept in IndexedDB so it works offline ---- */
+const TJC=new Set('hslnpmoqcfwiaudbg'.split(''));
+function tj(t){let out='',st=0,i=0;const n=t.length;
+ while(i<n){const ch=t[i];
+  if(ch==='['){const m=/^\[([a-z])(?::\d+)?\[/.exec(t.slice(i,i+14));if(m){out+='<i class="'+(TJC.has(m[1])?'t-'+m[1]:'')+'">';st++;i+=m[0].length;continue}}
+  if(ch===']'&&st>0){out+='</i>';st--;i++;continue}
+  out+=e_(ch);i++}
+ while(st-->0)out+='</i>';return out}
+const TJ={};let tdbp=null;
+const TDB=()=>tdbp||(tdbp=new Promise((res,rej)=>{const r=indexedDB.open('fx31-tj',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+const tdo=(m,f)=>TDB().then(db=>new Promise((res,rej)=>{const t=db.transaction('s',m);const r=f(t.objectStore('s'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('abort'))}));
+const tdKeys=()=>tdo('readonly',o=>o.getAllKeys());
+async function loadTJ(s,len){if(TJ[s])return TJ[s];
+ let v=null;try{v=await tdo('readonly',o=>o.get(s))}catch(e){}
+ if(!(v&&Array.isArray(v.t)&&v.t.length===len)){
+  const get=async()=>{const r=await fetch('https://api.alquran.cloud/v1/surah/'+s+'/quran-tajweed');if(!r.ok)throw new Error('http '+r.status);return r.json()};
+  let j;try{j=await get()}catch(e){await new Promise(r=>setTimeout(r,800));j=await get()}
+  const ay=(j.data||{}).ayahs;
+  if(!Array.isArray(ay)||ay.length!==len||ay.some((x,i)=>typeof x.text!=='string'||x.numberInSurah!==i+1))throw new Error('bad data');
+  v={t:ay.map(x=>x.text),d:Date.now()};try{await tdo('readwrite',o=>o.put(v,s))}catch(e){}}
+ return TJ[s]=v.t}
+async function ensureTJ(list,q){const todo=list.filter(s=>!TJ[s]);for(let i=0;i<todo.length;i+=4)await Promise.all(todo.slice(i,i+4).map(s=>loadTJ(s,q[s].length)))}
 async function quran(){
  const o=shell('📖 القرآن الكريم',islamHub);
  o.insertAdjacentHTML('beforeend','<div class="bd"><p>جارٍ التحميل…</p></div>');
@@ -3886,20 +3927,32 @@ async function quran(){
  o.innerHTML='<div class="hd"><button class="sm" data-b>→ رجوع</button><button class="sm" data-x>✕</button><h2>📖 القرآن الكريم</h2>'
   +'<select id="q-m" aria-label="نمط القراءة"><option value="s">حسب السور</option><option value="j">حسب الأجزاء</option></select>'
   +'<select id="q-i" aria-label="السورة أو الجزء"></select>'
-  +'<button class="sm" data-f="-" aria-label="تصغير الخط">أ−</button><button class="sm" data-f="+" aria-label="تكبير الخط">أ＋</button></div>'
+  +'<button class="sm" data-f="-" aria-label="تصغير الخط">أ−</button><button class="sm" data-f="+" aria-label="تكبير الخط">أ＋</button>'
+  +'<button class="sm" id="q-c" aria-pressed="false" title="التبديل بين التلوين بأحكام التجويد والنص العادي">🎨 ملوّن</button></div>'
   +'<div class="row" id="q-a"></div><div class="bd" id="q-b"></div>'
-  +'<div class="ft">نص القرآن: <b>Tanzil Project</b> — <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a> (CC BY 3.0، يُعرض كما هو دون تعديل). <a href="#" id="q-n">إشعار الحقوق</a>. التلاوات وتوقيت الآيات: <a href="https://mp3quran.net" target="_blank" rel="noopener">mp3quran.net</a> — بثّ مباشر بلا تنزيل.</div>';
+  +'<div class="ft">النص العادي: <b>Tanzil Project</b> — <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a> (CC BY 3.0، يُعرض كما هو دون تعديل). <a href="#" id="q-n">إشعار الحقوق</a>. تلوين التجويد: <a href="https://alquran.cloud" target="_blank" rel="noopener">Al Quran Cloud (Islamic Network)</a>. الخط: Amiri Quran (رخصة SIL OFL). التلاوات وتوقيت الآيات: <a href="https://mp3quran.net" target="_blank" rel="noopener">mp3quran.net</a> — بثّ مباشر بلا تنزيل.</div>';
  o.querySelector('[data-x]').onclick=()=>close();o.querySelector('[data-b]').onclick=()=>{close(true);islamHub()};
  const mS=o.querySelector('#q-m'),iS=o.querySelector('#q-i'),B=o.querySelector('#q-b'),A=o.querySelector('#q-a');
- const fill=()=>{iS.innerHTML=mode==='s'?NAMES.map((n,i)=>'<option value="'+(i+1)+'">'+ar(i+1)+'. سورة '+e_(n)+'</option>').join(''):JUZ.map((_,i)=>'<option value="'+(i+1)+'">الجزء '+ar(i+1)+'</option>').join('');iS.value=mode==='s'?sur:juz};
- const verse=(s,a)=>'<span class="v" data-s="'+s+'" data-a="'+a+'">'+e_(q[s][a])+'</span> <span class="vn">﴿'+ar(a+1)+'﴾</span> ';
+ let col=ls('fx31.col','1')!=='0',dId=0,saved=new Set();
+ const fill=()=>{iS.innerHTML=mode==='s'?NAMES.map((n,i)=>'<option value="'+(i+1)+'">'+(saved.has(i+1)?'✓ ':'')+ar(i+1)+'. سورة '+e_(n)+'</option>').join(''):JUZ.map((_,i)=>'<option value="'+(i+1)+'">الجزء '+ar(i+1)+'</option>').join('');iS.value=mode==='s'?sur:juz};
+ const verse=(s,a,c)=>'<span class="v" data-s="'+s+'" data-a="'+a+'">'+(c&&TJ[s]&&TJ[s][a]!=null?tj(TJ[s][a]):e_(q[s][a]))+'</span> <span class="vn"><b>'+ar(a+1)+'</b></span> ';
+ const banner=(s,c)=>'<div class="sh"><span>سورة '+e_(NAMES[s-1])+'</span><small>'+ar(q[s].length)+' آية</small></div>'+(c&&s!==1&&s!==9?'<div class="bsm">'+e_(q[1][0])+'</div>':'');
+ const LEG=[['g','غنّة','نون أو ميم مشدّدة (حركتان)'],['q','قلقلة','اضطراب الصوت في «قطب جد» الساكنة'],['n','مدّ طبيعي','حركتان'],['p','مدّ جائز','عارض للسكون: ٢ أو ٤ أو ٦ حركات'],['o','مدّ متصل ومنفصل','٤ أو ٥ حركات'],['m','مدّ لازم','٦ حركات'],['f','إخفاء','نون ساكنة أو تنوين قبل حروف الإخفاء'],['c','إخفاء شفوي','ميم ساكنة قبل الباء'],['i','إقلاب','نون ساكنة أو تنوين قبل الباء'],['a','إدغام بغنّة','في «ينمو»'],['u','إدغام بلا غنّة','في اللام والراء'],['w','إدغام شفوي','ميم ساكنة قبل ميم'],['d','إدغام متجانسين','حرفان متّفقان مخرجاً'],['b','إدغام متقاربين','حرفان متقاربان مخرجاً'],['h','حرف لا يُنطق','همزة الوصل واللام الشمسية والحرف الصامت']];
+ const legend=()=>'<details class="lg"><summary>🎨 دليل الألوان</summary><ul>'+LEG.map(x=>'<li><b class="t-'+x[0]+'">'+e_(x[1])+'</b> — '+e_(x[2])+'</li>').join('')+'</ul><div class="muted">كما يصنّفها مصدر التلوين (Islamic Network). لونُ الرمادي يشمل ما لا يُنطق.</div></details>';
+ const range=()=>{if(mode==='s')return[sur];const st=JUZ[juz-1],en=JUZ[juz]||[115,1],r=[];for(let s=st[0];s<=Math.min(en[0],114);s++){if(s===en[0]&&en[1]===1)break;r.push(s)}return r};
+ const refreshSaved=async()=>{try{saved=new Set((await tdKeys()).map(Number));fill()}catch(e){}};
  let hi=null,TM=null,playSur=0,fol=null;
- const draw=(ayah)=>{let h='<div class="qt" style="font-size:'+fs+'px">';
-  if(mode==='s'){h+='<div class="sh">سورة '+e_(NAMES[sur-1])+'</div>';for(let a=0;a<q[sur].length;a++)h+=verse(sur,a)}
+ const draw=async(ayah)=>{const id=++dId;let c=col,msg='';const R=range();
+  if(c){B.innerHTML='<p class="muted" style="text-align:center">جارٍ تحميل تلوين التجويد…</p>';
+   try{await ensureTJ(R,q)}catch(e){console.warn('fx31 tajweed',e);c=false;msg='تعذّر تحميل التجويد الملوّن (يلزم اتصال بالإنترنت مرة واحدة لكل سورة). يُعرض النص العادي.'}
+   if(id!==dId)return}
+  let h=(msg?'<div class="nt">'+msg+'</div>':'')+(c?legend():'')+'<div class="mf"><div class="qt" style="font-size:'+fs+'px">';
+  if(mode==='s'){h+=banner(sur,c);for(let a=0;a<q[sur].length;a++)h+=verse(sur,a,c)}
   else{const st=JUZ[juz-1],en=JUZ[juz]||[115,1];let s=st[0],a=st[1]-1;
-   while(s<en[0]||(s===en[0]&&a<en[1]-1)){if(s>114)break;if(a===0||(s===st[0]&&a===st[1]-1))h+='<div class="sh">سورة '+e_(NAMES[s-1])+'</div>';h+=verse(s,a);a++;if(a>=q[s].length){s++;a=0}}}
-  B.innerHTML=h+'</div>';hi=null;B.scrollTop=0;
+   while(s<en[0]||(s===en[0]&&a<en[1]-1)){if(s>114)break;if(a===0||(s===st[0]&&a===st[1]-1))h+=banner(s,c&&a===0);h+=verse(s,a,c);a++;if(a>=q[s].length){s++;a=0}}}
+  B.innerHTML=h+'</div></div>'+(c?'<div class="muted" style="text-align:center;margin-top:14px">✓ محفوظة للقراءة بدون إنترنت</div>':'');hi=null;B.scrollTop=0;
   if(ayah>0){const el=B.querySelector('.v[data-a="'+ayah+'"]');if(el)el.scrollIntoView({block:'start'})}
+  if(c)refreshSaved();
   audioBar()};
  /* remember the first verse on screen (surah + ayah) */
  let tm=0;const savePos=()=>{const top=B.getBoundingClientRect().top+4;for(const el of B.querySelectorAll('.v')){if(el.getBoundingClientRect().bottom>top){jset('fx24.q',{s:+el.dataset.s,a:+el.dataset.a});if(mode==='s')lset('fx22.s',el.dataset.s);return}}};
@@ -3933,6 +3986,9 @@ async function quran(){
  mS.onchange=()=>{mode=mS.value;if(au){au.pause();au.removeAttribute('src')}TM=null;fill();draw(0)};
  iS.onchange=()=>{if(mode==='s'){sur=+iS.value;lset('fx22.s',sur);jset('fx24.q',{s:sur,a:0})}else{juz=+iS.value;lset('fx22.j',juz)}if(au){au.pause();au.removeAttribute('src')}TM=null;draw(0)};
  o.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{fs=Math.max(18,Math.min(64,fs+(b.dataset.f==='+'?3:-3)));lset('fx24.fs',fs);const t=B.querySelector('.qt');if(t)t.style.fontSize=fs+'px'});
+ const cB=o.querySelector('#q-c'),cUp=()=>{cB.classList.toggle('on',col);cB.setAttribute('aria-pressed',col?'true':'false');cB.textContent=col?'🎨 ملوّن':'📄 عادي'};
+ cUp();cB.onclick=()=>{savePos();const p=jget('fx24.q',null);col=!col;lset('fx31.col',col?'1':'0');cUp();draw(mode==='s'&&p&&p.s===sur?p.a:0)};
+ refreshSaved();
  o.querySelector('#q-n').onclick=ev=>{ev.preventDefault();const t=document.createElement('pre');t.style.cssText='white-space:pre-wrap;direction:ltr;text-align:left;font-size:.8rem;max-width:900px;margin:0 auto';t.textContent=NOTE;B.innerHTML='';B.appendChild(t)}}
 
 window.fxIslam={open:k=>k==='q'?quran():k==='d'?soon('🤲 الأدعية'):k==='z'?soon('🕋 الزيارات'):islamHub(),close};
@@ -4229,6 +4285,21 @@ function inject(){
 let t=0;const tick=()=>{clearTimeout(t);t=setTimeout(()=>{try{sync();inject()}catch(e){console.warn(e)}},60)};
 try{new MutationObserver(tick).observe(document.body,{childList:true,subtree:true})}catch(e){}
 addEventListener('hashchange',tick);apply();tick();
+})();
+</script>
+<script>
+/* ===== fx31 (v1.71.0) © Um Al-bnaeen Basim: الصف الثاني المتوسط (m2) = مادتان إضافيتان: الاجتماعيات + التربية الفنية.
+   subjectsFor() (app.js, obfuscated) gives m1/m2/m3 the same "mid" list, so it is wrapped: only 'm2' gets 'social' and 'art' (both already exist in SUBJECTS/subjList with lessons).
+   Everything that lists a grade's subjects calls subjectsFor() (timetable, organizer, assistant, solve-a-problem, library), so they all pick them up.
+   Books: 'social' is found automatically on b2sc.haltaelam.com (igb2sc, "كتاب الاجتماعيات"); no book for 'art' exists on that site, so the library shows its usual "not on the grade page" message. ===== */
+(function(){
+if(typeof subjectsFor!=='function')return;
+const orig=subjectsFor,EXTRA=['social','art'];
+subjectsFor=function(g){const r=orig.apply(this,arguments);
+ if(g!=='m2'||!Array.isArray(r))return r;
+ const out=r.slice();let i=out.findIndex(s=>s&&s.id==='sport');if(i<0)i=out.length;
+ for(const id of EXTRA){if(out.some(s=>s&&s.id===id))continue;const s=(typeof subjList!=='undefined'?subjList:[]).find(y=>y.id===id);if(s)out.splice(i++,0,s)}
+ return out};
 })();
 </script>
 
