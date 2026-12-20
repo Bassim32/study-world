@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.71.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.72.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -1416,7 +1416,7 @@ function wpBuild(hrs,subs,ws){
 }
 function weekPlan(rebuild){
  const ws=wkStart();let P=S.wp&&S.wp.ws===ws?S.wp:null;
- const sAll=subjectsFor(S.profile.grade);
+ const sAll=subjectsFor(S.profile.grade,'*plan');
  if(!P||rebuild==='edit'){
   const hrs=P?P.hrs:[2,2,2,2,2,1,0],sel=P?P.subs:sAll.slice(0,6).map(s=>s.id);
   const d=openModal(`<h2>📅 خطتي الأسبوعية الذكية</h2><p class="muted">اختر ساعاتك لكل يوم والمواد، فأوزّع الدراسة حسب امتحاناتك ونقاط ضعفك.</p><div style="display:grid;gap:6px">${DAYN.map((n,i)=>`<div class="row" style="justify-content:space-between"><span>${n}</span><select data-h="${i}">${[0,.5,1,1.5,2,3,4,5].map(v=>`<option value="${v}" ${v===hrs[i]?'selected':''}>${v} ساعة</option>`).join('')}</select></div>`).join('')}</div><h4>المواد</h4><div class="row" style="flex-wrap:wrap;gap:6px">${sAll.map(s=>`<label class="pill"><input type="checkbox" data-s="${s.id}" ${sel.includes(s.id)?'checked':''}> ${esc(s.name)}</label>`).join('')}</div><button class="btn primary big" id="wp-go" style="width:100%;margin-top:10px">أنشئ الخطة</button>`,{wide:true});
@@ -1690,7 +1690,7 @@ function todayList(){return classesOf(dayIdx())}
 function tomorrowIds(){const d=new Date();d.setDate(d.getDate()+1);return classesOf(dayIdx(d)).map(subjId).filter(Boolean)}
 function ttLine(){const a=todayList(),d=new Date();d.setDate(d.getDate()+1);const b=classesOf(dayIdx(d));if(!tt().some(r=>r.some(Boolean)))return '🗓️ أضف جدول حصصك ليظهر هنا حصص اليوم';return (a.length?'📚 حصص اليوم: '+[...new Set(a)].join(' · '):'🎉 لا حصص اليوم')+(b.length?' — غداً: '+[...new Set(b)].join(' · '):'')}
 function ttOpen(){
- const subs=(()=>{try{return subjectsFor(S.profile.grade).map(s=>s.name)}catch(e){return[]}})(),T=tt();
+ const subs=(()=>{try{return subjectsFor(S.profile.grade,'*plan').map(s=>s.name)}catch(e){return[]}})(),T=tt();
  const d=openModal(`<h2>🗓️ جدول الحصص</h2><p class="muted">اكتب مادة كل حصة (الأحد إلى الخميس). تظهر حصص اليوم في الصفحة الرئيسية، وتُحسب مواد الغد في خطتك الأسبوعية.</p><datalist id="tt-sub">${window.fx20?fx20.opts():subs.map(x=>`<option value="${esc(x)}">`).join('')}</datalist><div style="overflow-x:auto"><table id="tt-t" style="border-collapse:collapse;min-width:640px;width:100%;text-align:center"><thead><tr><th style="border:1px solid var(--line);padding:4px;font-size:.75rem">اليوم / الحصة</th>${PER.map(p=>`<th style="border:1px solid var(--line);padding:4px;font-size:.78rem;background:color-mix(in srgb,var(--accent,#7c5cff) 12%,transparent)">${p}</th>`).join('')}</tr></thead><tbody>${DAYS.map((n,i)=>`<tr><th style="border:1px solid var(--line);padding:4px;font-size:.85rem;background:color-mix(in srgb,var(--accent,#7c5cff) 12%,transparent)">${n}</th>${PER.map((_,k)=>`<td style="border:1px solid var(--line);padding:0"><input list="tt-sub" data-i="${i}" data-k="${k}" value="${esc(T[i][k])}" style="width:100%;min-width:78px;border:0;background:transparent;text-align:center;font-size:.85rem;padding:9px 3px"></td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="row" style="margin-top:10px;gap:6px;flex-wrap:wrap"><button class="btn primary" id="tt-img">🖼️ حفظ كصورة</button><button class="btn" id="tt-ph">📷 استورد من صورة</button><button class="btn" id="tt-ex">📋 مثال جاهز</button><button class="btn" id="tt-cl">🗑 مسح</button></div><div id="tt-imp" style="margin-top:8px"></div>`,{wide:true});
  d.addEventListener('input',e=>{const t=e.target.closest('input[data-i]');if(t){tt()[+t.dataset.i][+t.dataset.k]=t.value.trim();save();refreshLine()}});
  $('tt-ex').onclick=()=>{S.tt=EX.map(r=>r.slice());save();closeModal();ttOpen();refreshLine()};
@@ -1808,7 +1808,7 @@ function paint(td,v){const c=colorOf(v);td.style.background=c?`color-mix(in srgb
 function legend(box){const seen=new Map();tt().forEach(r=>r.slice(0,N()).forEach(v=>{const k=keyOf(v);if(k&&!seen.has(k))seen.set(k,v)}));
  box.innerHTML=seen.size?[...seen].map(([k,v])=>`<label title="غيّر لون ${esc(v)}"><input type="color" data-k="${esc(k)}" value="${colorOf(v)}">${esc(v)}</label>`).join(''):'<span class="muted">اكتب المواد في الجدول، وسيظهر هنا لون كل مادة لتغييره.</span>'}
 function render(body){
- const T=tt(),n=N(),td0=todayIdx(),subs=(()=>{try{return subjectsFor(S.profile.grade).map(s=>s.name)}catch(e){return[]}})();
+ const T=tt(),n=N(),td0=todayIdx(),subs=(()=>{try{return subjectsFor(S.profile.grade,'*plan').map(s=>s.name)}catch(e){return[]}})();
  body.innerHTML=`<section class="card"><div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><div><h2 style="font-size:1.1rem;margin:0">🗓️ جدول الحصص الأسبوعي</h2><p class="muted" style="margin:4px 0 0">اكتب مادة كل حصة. ${td0<0?'اليوم عطلة 🎉':'حصص اليوم مميّزة باللون.'} يُحفظ على جهازك تلقائياً.</p></div>
   <label class="row" style="align-items:center;gap:6px">عدد الحصص <select id="tt11-n">${[4,5,6,7,8,9,10].map(k=>`<option value="${k}"${k===n?' selected':''}>${k}</option>`).join('')}</select></label></div>
   <datalist id="tt11-sub">${window.fx20?fx20.opts():subs.map(x=>`<option value="${esc(x)}">`).join('')}</datalist><div class="muted" id="tt11-gr" style="font-size:.8rem;margin-top:6px">المواد المقترحة: ${esc(window.fx20?gradeName(fx20.gradeNow()):'')} — واكتب أي مادة أخرى يدوياً</div>
@@ -2718,7 +2718,7 @@ const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch
 /* ---------- the grade the student picked in the library (country + grade); the profile grade until they pick one ---------- */
 const gradeNow=()=>{try{if(typeof LIB==='object'&&LIB&&LIB.grade)return LIB.grade}catch(e){}return (S.profile&&S.profile.grade)||'m3'};
 const countryNow=()=>{try{if(typeof LIB==='object'&&LIB&&LIB.country)return LIB.country}catch(e){}return (S.profile&&S.profile.country)||'IQ'};
-const gradeList=()=>{try{return subjectsFor(gradeNow())}catch(e){return[]}};
+const gradeList=p=>{try{return subjectsFor(gradeNow(),p?'*plan':undefined)}catch(e){return[]}};
 const gName=g=>{try{return gradeName(g)}catch(e){return String(g)}};
 /* ---------- text helpers ---------- */
 const nz=t=>String(t||'').normalize('NFKC').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase();
@@ -2728,13 +2728,13 @@ const toks=t=>(nz(t).match(/[a-z0-9]{2,}|[؀-ۿ]{2,}/g)||[]).map(w=>w.replace(/^
 /* colloquial names students actually write in the table; they map back to the grade's subject id */
 const ALIAS={islamic:['اسلامية','اسلام'],arab:['عربي'],eng:['انكليزي','انجليزي'],kurd:['كردية','كردي'],sport:['رياضة'],art:['فنية'],bio:['احياء'],chem:['كيمياء'],physics:['فيزياء'],comp:['حاسوب','كمبيوتر'],voc:['مهنية'],moral:['اخلاق'],social:['اجتماعيات'],soc:['اجتماع'],hist:['تاريخ'],geo:['جغرافية'],econ:['اقتصاد'],french:['فرنسي'],math:['رياضيات'],pmath:['رياضيات'],sci:['علوم'],read:['قراءة'],act_eng:['نشاط انكليزي'],act_sci:['نشاط علوم']};
 function shortName(s){const a=ALIAS[s.id];return a&&a[0]}
-function opts(){const L=gradeList(),seen=new Set(),out=[];
+function opts(){const L=gradeList(1),seen=new Set(),out=[];
  /* v1.60.1: the official name only, once per subject (no short alias beside it) */
  const add=v=>{const k=nz(v).replace(/^ال/,'');if(!v||seen.has(k))return;seen.add(k);out.push(`<option value="${esc(v)}">`)};
  L.forEach(s=>add(s.name));
  return out.join('')}
 function idOf(text){const t=nz(text).replace(/^ال/,'').trim();if(!t)return null;
- for(const s of gradeList()){if(nz(s.name).replace(/^ال/,'')===t)return s.id;if((ALIAS[s.id]||[]).some(a=>nz(a)===t))return s.id}return null}
+ for(const s of gradeList(1)){if(nz(String(s.name).replace(/\s*\(.*\)\s*$/,'')).replace(/^ال/,'')===t||nz(s.name).replace(/^ال/,'')===t)return s.id;if((ALIAS[s.id]||[]).some(a=>nz(a)===t))return s.id}return null}
 function refreshLists(){const h=opts();['tt11-sub','tt-sub'].forEach(id=>{const l=$(id);if(l&&l.__g!==gradeNow()+h.length){l.innerHTML=h;l.__g=gradeNow()+h.length}});
  const n=$('tt11-gr');if(n)n.textContent='المواد المقترحة: '+gName(gradeNow())+' — واكتب أي مادة أخرى يدوياً'}
 ['focusin','pointerdown'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t&&t.matches&&t.matches('input[list="tt11-sub"],input[list="tt-sub"]'))refreshLists()},true));
@@ -4300,6 +4300,88 @@ subjectsFor=function(g){const r=orig.apply(this,arguments);
  const out=r.slice();let i=out.findIndex(s=>s&&s.id==='sport');if(i<0)i=out.length;
  for(const id of EXTRA){if(out.some(s=>s&&s.id===id))continue;const s=(typeof subjList!=='undefined'?subjList:[]).find(y=>y.id===id);if(s)out.splice(i++,0,s)}
  return out};
+})();
+</script>
+
+<script>
+/* ===== fx32 (v1.72.0) © Um Al-bnaeen Basim: مسار «المتميزين» + التربية الفنية والرياضية في الجدول والمنظّم.
+   - 6 صفوف جديدة (m1x m2x m3x g4ss g5ss g6ss) تُضاف إلى GRADE_GROUPS/GRADES (app.js) فتظهر في قوائم الصف؛ زر «عادي | متميزين» يرشّح القائمة ويبدّل الصف المقابل.
+   - subjectsFor() مغلّفة: صفوف المتميزين لها قائمتها بأسماء عربي (English)؛ التربية الفنية والرياضية تُضاف (إن لم تكن موجودة) فقط عند الطلب '*plan' أو أثناء رسم صفحة المنظّم، أي: جدول الحصص والمنظّم لا المساعد ولا حل المسألة ولا المكتبة.
+   - كتب المتميزين: روابط تحميل أصلية (bkN.shr4.com عبر ملازمنا) تُفتح من المكتبة؛ لا تُنسخ الملفات إلى GitHub. ===== */
+(function(){
+if(typeof subjectsFor!=='function'||typeof GRADE_GROUPS==='undefined'||typeof GRADES==='undefined')return;
+const GIFT={m1:'m1x',m2:'m2x',m3:'m3x',g4s:'g4ss',g5s:'g5ss',g6s:'g6ss'},REG={};Object.keys(GIFT).forEach(k=>REG[GIFT[k]]=k);
+const GNAME={m1x:'الأول المتوسط (متميزين)',m2x:'الثاني المتوسط (متميزين)',m3x:'الثالث المتوسط (متميزين)',g4ss:'الرابع العلمي (متميزين)',g5ss:'الخامس العلمي (متميزين)',g6ss:'السادس العلمي (متميزين)'};
+const GG=[['المرحلة المتوسطة — المتميزين',[['m1x',GNAME.m1x],['m2x',GNAME.m2x],['m3x',GNAME.m3x]]],['المرحلة الإعدادية العلمي — المتميزين',[['g4ss',GNAME.g4ss],['g5ss',GNAME.g5ss],['g6ss',GNAME.g6ss]]]];
+if(!GRADES.some(x=>x[0]==='m1x')){GG.forEach(g=>{GRADE_GROUPS.push(g);g[1].forEach(x=>GRADES.push(x))})}
+const BI={math:'الرياضيات (Mathematics)',bio:'الأحياء (Biology)',chem:'الكيمياء (Chemistry)',physics:'الفيزياء (Physics)',islamic:'التربية الإسلامية (Islamic Education)',arab:'اللغة العربية (Arabic)',eng:'اللغة الإنكليزية (English)',social:'الاجتماعيات (Social Studies)',comp:'الحاسوب (Computer)',french:'اللغة الفرنسية (French)',kurd:'اللغة الكردية (Kurdish)',earth:'علم الأرض (Earth Science)',art:'التربية الفنية (Art Education)',sport:'التربية الرياضية (Physical Education)'};
+const M=['math','bio','chem','physics','islamic','arab','eng'];
+const LISTS={m1x:M.concat(['social','comp','french']),m2x:M.concat(['social','comp','french']),m3x:M.concat(['social','french']),g4ss:M.concat(['comp','kurd','french']),g5ss:M.concat(['comp','kurd','french','earth']),g6ss:M.concat(['french'])};
+/* علم الأرض: مادة جديدة بدرسين مبسّطين (الخامس العلمي المتميزين) */
+try{if(typeof subjList!=='undefined'&&!subjList.some(s=>s.id==='earth')){const o={id:'earth',name:'علم الأرض',color:'#8a6d3b',lessons:[
+{id:'layers',title:'طبقات الأرض',note:['تتكوّن الأرض من ثلاث طبقات رئيسة: القشرة والستار واللب.','القشرة هي الطبقة الخارجية الرقيقة الصلبة التي نعيش عليها.','الستار هو الطبقة الوسطى، وهو أكبر الطبقات حجمًا.','اللب في المركز، وينقسم إلى لب خارجي سائل ولب داخلي صلب.'],ex:'مثال: القشرة هي أرقّ طبقات الأرض.',mcq:[['الطبقة الخارجية الرقيقة من الأرض:',['القشرة','الستار','اللب الخارجي','اللب الداخلي'],0,'القشرة هي الطبقة الخارجية.'],['أكبر طبقات الأرض حجمًا:',['القشرة','الستار','اللب','الغلاف الجوي'],1,'الستار هو الأكبر حجمًا.'],['اللب الداخلي للأرض:',['سائل','غازي','صلب','فارغ'],2,'اللب الداخلي صلب.']]},
+{id:'rocks',title:'أنواع الصخور',note:['الصخور ثلاثة أنواع: نارية ورسوبية ومتحولة.','النارية تتكوّن من تبرّد الصهارة وتصلّبها.','الرسوبية تتكوّن من تراكم الرواسب وتماسكها عبر الزمن.','المتحولة تتكوّن من تغيّر صخور أخرى بالحرارة والضغط.'],ex:'مثال: الجرانيت صخر ناري، والحجر الجيري رسوبي، والرخام متحول.',mcq:[['الصخر الذي يتكوّن من تبرّد الصهارة:',['رسوبي','ناري','متحول','طيني'],1,'هو الصخر الناري.'],['الحجر الجيري صخر:',['ناري','رسوبي','متحول','بركاني'],1,'الحجر الجيري رسوبي.'],['الرخام صخر:',['ناري','رسوبي','متحول','غازي'],2,'الرخام صخر متحول.']]}]};
+subjList.push(o);if(typeof SUBJECTS!=='undefined')SUBJECTS.earth={name:o.name,color:o.color,lessons:o.lessons}}}catch(e){console.warn('fx32 earth',e)}
+const subjOf=id=>{try{return subjList.find(s=>s.id===id)}catch(e){return null}};
+const named=id=>{const s=subjOf(id);return s?Object.assign({},s,{name:BI[id]||s.name}):null};
+const PL={n:0};
+const orig=subjectsFor;
+subjectsFor=function(g,x){
+ let r;
+ if(LISTS[g]){r=LISTS[g].map(named).filter(Boolean);
+  if(x&&x!=='*plan'&&typeof SUBJECTS!=='undefined'&&SUBJECTS[x]&&!r.some(s=>s.id===x)){const s=named(x);if(s)r.push(s)}}
+ else r=orig.apply(this,arguments);
+ if(!Array.isArray(r))return r;
+ if(x==='*plan'||PL.n>0){const out=r.slice();for(const id of ['art','sport']){if(out.some(s=>s&&s.id===id))continue;const s=named(id);if(s)out.push(s)}return out}
+ return r};
+/* جدول الحصص + المنظّم: صفحة المنظّم ترسم قوائمها وقت رسمها */
+try{if(typeof VIEWS==='object'&&typeof VIEWS.plan==='function'){const vp=VIEWS.plan;VIEWS.plan=function(){PL.n++;try{return vp.apply(this,arguments)}finally{PL.n--}}}}catch(e){}
+window.fx32={isGift:g=>!!REG[g],regular:g=>REG[g]||g,gifted:g=>GIFT[g]||null,lists:LISTS,names:BI};
+/* ---------- كتب المتميزين: روابط التحميل الأصلية ---------- */
+const BK={m1x:{math:[['الكتاب',4,'المتميزين/الأول-المتوسط-المتميزين/2025/الرياضيات/كتاب-الرياضيات-الاول-متميزين-tfc6tbf.pdf']],bio:[['الكتاب',4,'المتميزين/الأول-المتوسط-المتميزين/2025/الأحياء/كتاب-الاحياء-الاول-متميزين-ee5ydet.pdf']],chem:[['الكتاب',4,'المتميزين/الأول-المتوسط-المتميزين/2025/الكيمياء/كتاب-الكيمياء-الاول-متميزين-e8xdp63.pdf']],physics:[['الكتاب',4,'المتميزين/الأول-المتوسط-المتميزين/2025/الفيزياء/كتاب-الفيزياء-الاول-متميزين-kubqyjw.pdf']],islamic:[['الكتاب',2,'الدراسة-المتوسطة/الأول-المتوسط/2025/الإسلامية/كتاب-الاسلامية-اول-متوسط-e1esmmr.pdf']],arab:[['الجزء الأول',2,'الدراسة-المتوسطة/الأول-المتوسط/2025/العربي/كتاب-العربي-اول-متوسط-الجزء-الاول-i4p3fqe.pdf'],['الجزء الثاني',2,'الدراسة-المتوسطة/الأول-المتوسط/2025/العربي/كتاب-العربي-اول-متوسط-الجزء-الثاني-hpeobai.pdf']],eng:[['كتاب الطالب',2,'الدراسة-المتوسطة/الأول-المتوسط/2025/الإنكليزي/كتاب-الانكليزي-الطالب-الاول-المتوسط-psyszed.pdf'],['كتاب النشاط',2,'الدراسة-المتوسطة/الأول-المتوسط/2025/نشاط-الإنكليزي/كتاب-الانكليزي-النشاط-الاول-المتوسط-xclk1vy.pdf']],social:[['الكتاب',2,'الدراسة-المتوسطة/الأول-المتوسط/2025/الاجتماعيات/كتاب-الاجتماعيات-اول-متوسط-npbpwln.pdf']],comp:[['الكتاب',2,'الدراسة-المتوسطة/الأول-المتوسط/2025/الحاسوب/كتاب-الحاسوب-اول-متوسط-nlaj2jy.pdf']],french:[['كتاب الطالب',2,'الدراسة-المتوسطة/الأول-المتوسط/2025/الفرنسي/كتاب-الطالب-الفرنسي-الاول-متوسط-المنهج-الجديد-aqwrwfx.pdf'],['كتاب النشاط',2,'الدراسة-المتوسطة/الأول-المتوسط/2025/نشاط-الفرنسي/كتاب-النشاط-الفرنسي-الاول-متوسط-المنهج-الجديد-ak41xy4.pdf']]},
+m2x:{math:[['الكتاب',4,'المتميزين/الثاني-المتوسط-المتميزين/2025/الرياضيات/كتاب-الرياضيات-الثاني-متميزين-ybt0f3l.pdf']],bio:[['الكتاب',4,'المتميزين/الثاني-المتوسط-المتميزين/2025/الأحياء/كتاب-الاحياء-الثاني-متميزين-hm7hy6t.pdf']],chem:[['الكتاب',4,'المتميزين/الثاني-المتوسط-المتميزين/2025/الكيمياء/كتاب-الكيمياء-الثاني-متميزين-k7kdhku.pdf']],physics:[['الكتاب',4,'المتميزين/الثاني-المتوسط-المتميزين/2025/الفيزياء/كتاب-الفيزياء-الثاني-متميزين-okjdxl7.pdf']],islamic:[['الكتاب',2,'الدراسة-المتوسطة/الثاني-المتوسط/2025/الإسلامية/كتاب-الاسلامية-الثاني-متوسط-mvxdyer.pdf']],arab:[['الجزء الأول',2,'الدراسة-المتوسطة/الثاني-المتوسط/2025/العربي/كتاب-العربي-الثاني-المتوسط-الجزء-الاول-bail2jm.pdf'],['الجزء الثاني',2,'الدراسة-المتوسطة/الثاني-المتوسط/2025/العربي/كتاب-العربي-الثاني-المتوسط-الجزء-الثاني-cozua4d.pdf']],eng:[['كتاب الطالب',2,'الدراسة-المتوسطة/الثاني-المتوسط/2025/الإنكليزي/كتاب-الانكليزي-الطالب-الثاني-المتوسط-a2q8hvo.pdf']],social:[['الكتاب',2,'الدراسة-المتوسطة/الثاني-المتوسط/2025/الاجتماعيات/كتاب-الاجتماعيات-الثاني-المتوسط-tl3psif.pdf']],comp:[['الكتاب',2,'الدراسة-المتوسطة/الثاني-المتوسط/2025/الحاسوب/كتاب-الحاسوب-الثاني-المتوسط-cgcfgv9.pdf']],french:[['كتاب الطالب',2,'الدراسة-المتوسطة/الثاني-المتوسط/2025/الفرنسي/كتاب-الطالب-الفرنسي-الثاني-متوسط-المنهج-الجديد-ajhgsuv.pdf'],['كتاب النشاط',2,'الدراسة-المتوسطة/الثاني-المتوسط/2025/نشاط-الفرنسي/كتاب-النشاط-الفرنسي-الثاني-متوسط-المنهج-الجديد-kdplt3c.pdf']]},
+m3x:{math:[['الكتاب',4,'المتميزين/الثالث-المتوسط-المتميزين/2025/الرياضيات/كتاب-الرياضيات-الثالث-متميزين-tz4ui8w.pdf']],bio:[['الكتاب',4,'المتميزين/الثالث-المتوسط-المتميزين/2025/الأحياء/كتاب-الاحياء-الثالث-متميزين-q8b2nns.pdf']],chem:[['الكتاب',4,'المتميزين/الثالث-المتوسط-المتميزين/2025/الكيمياء/كتاب-الكيمياء-الثالث-متميزين-hlcyzh3.pdf']],physics:[['الكتاب',4,'المتميزين/الثالث-المتوسط-المتميزين/2025/الفيزياء/كتاب-الفيزياء-الثالث-متميزين-rfe20bn.pdf']],islamic:[['الكتاب',2,'الدراسة-المتوسطة/الثالث-المتوسط/2025/الإسلامية/كتاب-اسلامية-ثالث-متوسط-htedhnf.pdf']],arab:[['الجزء الأول',2,'الدراسة-المتوسطة/الثالث-المتوسط/2025/العربي/كتاب-العربي-الثالث-متوسط-الجزء-الاول-yfgelsi.pdf'],['الجزء الثاني',2,'الدراسة-المتوسطة/الثالث-المتوسط/2025/العربي/كتاب-العربي-الثالث-متوسط-الجزء-الثاني-4t6q8q7.pdf']],eng:[['كتاب الطالب',2,'الدراسة-المتوسطة/الثالث-المتوسط/2023/الإنكليزي/كتاب-انكليزي-الطالب-ثالث-متوسط-07fzt92.pdf']],social:[['الكتاب',2,'الدراسة-المتوسطة/الثالث-المتوسط/2025/الاجتماعيات/كتاب-الاجتماعيات-الثالث-متوسط-fhtvy8e.pdf']],french:[['كتاب الطالب',2,'الدراسة-المتوسطة/الثالث-المتوسط/2025/الفرنسي/كتاب-الفرنسي-الطالب-الثالث-متوسط-xq04ffu.pdf'],['كتاب النشاط',2,'الدراسة-المتوسطة/الثالث-المتوسط/2025/نشاط-الفرنسي/كتاب-الفرنسي-النشاط-الثالث-متوسط-lxyxnez.pdf']]},
+g4ss:{math:[['الكتاب',4,'المتميزين/الرابع-العلمي-المتميزين/2026/الرياضيات/كتاب-الرياضيات-الرابع-المتميزين-الفصل-الاول-eipk8cf.pdf']],bio:[['الكتاب',4,'المتميزين/الرابع-العلمي-المتميزين/2025/الأحياء/كتاب-الاحياء-الرابع-متميزين-fvs1acr.pdf']],chem:[['الكتاب',4,'المتميزين/الرابع-العلمي-المتميزين/2025/الكيمياء/كتاب-الكيمياء-الرابع-متميزين-izizuls.pdf']],physics:[['الكتاب',4,'المتميزين/الرابع-العلمي-المتميزين/2025/الفيزياء/كتاب-الفيزياء-الرابع-متميزين-agtcwqt.pdf']],islamic:[['الكتاب',3,'الدراسة-الاعدادية/الرابع-العلمي/2025/الإسلامية/كتاب-الاسلامية-الرابع-الاعدادي-pl3eddj.pdf']],arab:[['الجزء الأول',3,'الدراسة-الاعدادية/الرابع-العلمي/2025/العربي/كتاب-العربي-الرابع-اعدادي-جزء-اول-uku7sdl.pdf'],['الجزء الثاني',3,'الدراسة-الاعدادية/الرابع-العلمي/2025/العربي/كتاب-العربي-الرابع-اعدادي-جزء-ثاني-w2vsvfi.pdf']],eng:[['كتاب الطالب',3,'الدراسة-الاعدادية/الرابع-العلمي/2023/الإنكليزي/كتاب-الانكليزي-الطالب-الرابع-الاعدادي-x0qkrtq.pdf'],['كتاب النشاط',3,'الدراسة-الاعدادية/الرابع-العلمي/2023/نشاط-الإنكليزي/كتاب-الانكليزي-النشاط-الرابع-الاعدادي-dss7rqu.pdf']],comp:[['الكتاب',3,'الدراسة-الاعدادية/الرابع-العلمي/2025/الحاسوب/كتاب-الحاسوب-الرابع-الاعدادي-phjblgj.pdf']],kurd:[['الكتاب',3,'الدراسة-الاعدادية/الرابع-العلمي/2025/الكردي/كتاب-الكردي-الرابع-الاعدادي-vmazkqx.pdf']],french:[['المنهج الجديد',3,'الدراسة-الاعدادية/الرابع-العلمي/2025/الفرنسي/كتاب-الفرنسي-المنهج-الجديد-الرابع-والخامس-والسادس-الاعدادي-j6p4up3.pdf'],['المنهج القديم',3,'الدراسة-الاعدادية/الرابع-العلمي/2023/الفرنسي/كتاب-الفرنسي-الرابع-الاعدادي-sgozc7e.pdf']]},
+g5ss:{math:[['الكتاب',4,'المتميزين/الخامس-العلمي-المتميزين/2025/الرياضيات/كتاب-الرياضيات-الخامس-متميزين-dhosizf.pdf']],bio:[['الكتاب',4,'المتميزين/الخامس-العلمي-المتميزين/2025/الأحياء/كتاب-الاحياء-الخامس-متميزين-3tfgwxu.pdf']],chem:[['الكتاب',4,'المتميزين/الخامس-العلمي-المتميزين/2025/الكيمياء/كتاب-الكيمياء-الخامس-متميزين-wkkztwx.pdf']],physics:[['الكتاب',4,'المتميزين/الخامس-العلمي-المتميزين/2025/الفيزياء/كتاب-الفيزياء-الخامس-متميزين-ekwpapi.pdf']],islamic:[['الكتاب',3,'الدراسة-الاعدادية/الخامس-العلمي/2025/الإسلامية/كتاب-الاسلامية-الخامس-الاعدادي-sztqkbw.pdf']],arab:[['الجزء الأول',3,'الدراسة-الاعدادية/الخامس-العلمي/2025/العربي/كتاب-العربي-الخامس-الاعدادي-الجزء-الاول-imdqvdd.pdf'],['الجزء الثاني',3,'الدراسة-الاعدادية/الخامس-العلمي/2025/العربي/كتاب-العربي-الخامس-الاعدادي-الجزء-الثاني-0doeien.pdf']],eng:[['كتاب الطالب',3,'الدراسة-الاعدادية/الخامس-العلمي/2025/الإنكليزي/كتاب-الطالب-الانكليزي-الخامس-الاعدادي-xrpxauy.pdf'],['كتاب النشاط',3,'الدراسة-الاعدادية/الخامس-العلمي/2025/نشاط-الإنكليزي/كتاب-نشاط-الانكليزي-الخامس-الاعدادي-uqyfyi1.pdf']],earth:[['الكتاب',3,'الدراسة-الاعدادية/الخامس-العلمي/2024/علم-الأرض/كتاب-علم-الارض-الخامس-العلمي-ustt2dt.pdf']],comp:[['الكتاب',3,'الدراسة-الاعدادية/الخامس-العلمي/2025/الحاسوب/كتاب-الحاسوب-الخامس-الاعدادي-dbmvwbf.pdf']],kurd:[['الكتاب',3,'الدراسة-الاعدادية/الخامس-العلمي/2025/الكردي/كتاب-الكردي-الخامس-الاعدادي-fazsid7.pdf']],french:[['المنهج الجديد',3,'الدراسة-الاعدادية/الخامس-العلمي/2025/الفرنسي/كتاب-الفرنسي-المنهج-الجديد-الرابع-والخامس-والسادس-الاعدادي-dxvzhrx.pdf'],['المنهج القديم',3,'الدراسة-الاعدادية/الخامس-العلمي/2023/الفرنسي/كتاب-الفرنسي-الخامس-الاعدادي-rvljalc.pdf']]},
+g6ss:{math:[['الكتاب',4,'المتميزين/السادس-العلمي-المتميزين/2025/الرياضيات/كتاب-الرياضيات-السادس-المتميزين-gkfkyfi.pdf']],bio:[['الكتاب',4,'المتميزين/السادس-العلمي-المتميزين/2025/الأحياء/كتاب-الاحياء-السادس-المتميزين-erwtmjq.pdf']],chem:[['الكتاب',4,'المتميزين/السادس-العلمي-المتميزين/2025/الكيمياء/كتاب-الكيمياء-السادس-المتميزين-0bewgcy.pdf']],physics:[['الكتاب',4,'المتميزين/السادس-العلمي-المتميزين/2025/الفيزياء/كتاب-الفيزياء-السادس-المتميزين-zen5os8.pdf']],islamic:[['الكتاب',3,'الدراسة-الاعدادية/السادس-العلمي/2025/الإسلامية/كتاب-الاسلامية-السادس-الاعدادي-wmsut6c.pdf']],arab:[['الجزء الأول',3,'الدراسة-الاعدادية/السادس-العلمي/2025/العربي/كتاب-العربي-السادس-الاعدادي-الجزء-الاول-g1wxqls.pdf'],['الجزء الثاني',3,'الدراسة-الاعدادية/السادس-العلمي/2025/العربي/كتاب-العربي-السادس-الاعدادي-الجزء-الثاني-cvul4na.pdf']],eng:[['كتاب الطالب',3,'الدراسة-الاعدادية/السادس-العلمي/2025/الإنكليزي/كتاب-الطالب-السادس-الاعدادي-hmzvbf6.pdf']],french:[['المنهج القديم',3,'الدراسة-الاعدادية/السادس-العلمي/2023/الفرنسي/كتاب-الفرنسي-السادس-الاعدادي-suzmt9v.pdf']]}};
+const urlOf=b=>'https://bk'+b[1]+'.shr4.com/books/'+b[2].split('/').map(encodeURIComponent).join('/');
+const books=(g,s)=>((BK[g]||{})[s]||[]).map(b=>({t:b[0],u:urlOf(b)}));
+window.fx32.books=books;
+/* التحميل التلقائي (أندرويد/ويندوز عند توفر الجسر): الكتاب الأول من الروابط نفسها */
+try{const d=window.desktop;if(d&&typeof d.findBook==='function'&&typeof d.download==='function'){const of=d.findBook;d.findBook=async function(p){try{if(p&&REG[p.gradeId]){const l=books(p.gradeId,p.subjectId);if(!l.length)return{error:'لا يوجد كتاب لهذه المادة في مسار المتميزين'};const r=await d.download(l[0].u);return r&&r.data?{data:r.data,from:'mlazemna'}:(r||{error:'تعذّر التحميل'})}}catch(e){return{error:String(e.message||e)}}return of.apply(this,arguments)}}}catch(e){}
+/* ---------- زر «عادي | متميزين» ---------- */
+const CSS=document.createElement('style');CSS.textContent='.fx32-tr{display:flex;gap:6px;margin:0 0 6px}.fx32-tr button{flex:1;padding:7px 10px;border-radius:999px;border:1px solid var(--line,#cbd5d8);background:transparent;color:inherit;font:inherit;font-size:.9rem;cursor:pointer}.fx32-tr button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink,#fff);border-color:var(--accent)}#fx32-bk{margin-bottom:10px;border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px}#fx32-bk a{display:inline-block;margin:2px 0 2px 6px;padding:7px 12px;border-radius:10px;border:1px solid var(--accent);text-decoration:none;color:inherit}#fx32-bk .nt{font-size:.82rem;opacity:.75;margin:0}';document.head.appendChild(CSS);
+function setup(sel){
+ if(sel.dataset.fx32)return;sel.dataset.fx32='1';
+ const groups=[...sel.querySelectorAll('optgroup')];
+ const isG=g=>!!REG[g];const gg=groups.filter(o=>[...o.querySelectorAll('option')].some(x=>isG(x.value))),rg=groups.filter(o=>!gg.includes(o));
+ let track=isG(sel.value)?'g':'r';
+ const bar=document.createElement('div');bar.className='fx32-tr';bar.setAttribute('role','group');bar.setAttribute('aria-label','مسار الدراسة');
+ const mk=(k,t)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.k=k;return b};
+ const bR=mk('r','عادي'),bG=mk('g','⭐ متميزين');bar.append(bR,bG);
+ const show=()=>{bR.setAttribute('aria-pressed',track==='r');bG.setAttribute('aria-pressed',track==='g');
+  const cur=sel.value;sel.replaceChildren(...(track==='g'?gg:rg));if([...sel.options].some(o=>o.value===cur))sel.value=cur};
+ const go=k=>{if(k===track)return;track=k;const cur=sel.value;let nv;
+  if(k==='g')nv=GIFT[cur]||'m1x';else nv=REG[cur]||'p1';
+  show();sel.value=nv;sel.dispatchEvent(new Event('change',{bubbles:true}))};
+ bR.onclick=()=>go('r');bG.onclick=()=>go('g');
+ sel.parentNode.insertBefore(bar,sel);show();
+}
+function scan(){document.querySelectorAll('select#pf-grade,select#lib-g,select#ob-grade').forEach(setup);bookCard()}
+/* ---------- بطاقة الكتاب في المكتبة ---------- */
+function bookCard(){
+ const host=document.getElementById('myfiles');let c=document.getElementById('fx32-bk');
+ let g,s;try{g=LIB.grade;s=LIB.subj}catch(e){}
+ if(!host||!REG[g]){if(c)c.remove();return}
+ const key=g+'|'+s;if(c&&c.dataset.k===key)return;if(c)c.remove();
+ const l=books(g,s);c=document.createElement('div');c.id='fx32-bk';c.dataset.k=key;
+ const esc2=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+ c.innerHTML='<b>⭐ كتاب المتميزين</b>'+(l.length?'<div>'+l.map(b=>'<a href="'+b.u+'" target="_blank" rel="noopener noreferrer">⬇️ '+esc2(b.t)+'</a>').join('')+'</div><p class="nt">التحميل من الرابط الأصلي في موقع «ملازمنا». بعد التحميل اضغط «أضف ملف PDF» ليبقى الكتاب داخل التطبيق.</p>':'<p class="nt">لا يوجد كتاب لهذه المادة في مسار المتميزين.</p>');
+ host.insertBefore(c,host.firstChild)}
+/* دولة جديدة: الجمهورية الإسلامية الإيرانية (تظهر في قوائم الدول بعد العراق وبقية الدول) */
+try{if(typeof COUNTRIES!=='undefined'&&!COUNTRIES.some(c=>c.code==='IR'))COUNTRIES.push({code:'IR',name:'إيران',flag:'🇮🇷',lat:32,lon:53,cur:'وزارة التربية والتعليم الإيرانية',pn:'مريم الحسيني',fact:'ألّف ابن سينا كتاب «القانون في الطب»، وظلّ يُدرَّس في جامعات العالم قرونًا، وتوفي في همدان.',tip:'قسّم دراستك إلى فترات قصيرة تتخللها استراحات؛ فهذا يساعد على التركيز والحفظ.'})}catch(e){console.warn('fx32 IR',e)}
+try{new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})}catch(e){}
+scan();
 })();
 </script>
 
