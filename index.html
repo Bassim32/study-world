@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.69.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.70.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -4086,6 +4086,149 @@ function inject(){document.querySelectorAll('.ai-form,#sa-form').forEach(f=>{if(
  const b=document.createElement('button');b.type='button';b.className='fx28-cam';b.title='صوّر سؤالك';b.setAttribute('aria-label','صوّر سؤالك لحلّه من كتاب صفك');b.textContent='📷';f.insertBefore(b,send)})}
 try{new MutationObserver(inject).observe(document.body,{childList:true,subtree:true})}catch(e){}
 inject();
+})();
+</script>
+
+<style>
+/* fx30 (v1.70.0, roadmap phase 3) © Um Al-bnaeen Basim: design system layer. Everything here reads the existing tokens (--bg --surface --ink --ink2 --line --accent --accent-soft --accent-ink), so every colour theme AND dark mode work in both looks. */
+.f30 .f30-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 14px}
+.f30 h1{font-family:var(--display);font-size:1.45rem;line-height:1.5;margin:0}
+.f30 h2.f30-t{font-size:1rem;margin:16px 0 8px}
+.f30 .f30-d{margin:0;color:var(--ink2);font-size:.9rem}
+.f30-chip{display:inline-flex;gap:6px;align-items:center;background:var(--accent-soft);color:var(--accent);padding:6px 12px;border-radius:999px;font-weight:600;font-size:.85rem;white-space:nowrap}
+.f30-c{display:block;width:100%;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 10px;color:var(--ink);font:inherit;box-shadow:var(--shadow)}
+button.f30-c{cursor:pointer}
+.f30-row{display:flex;gap:12px;align-items:center}
+.f30-row svg{color:var(--accent);flex:none}
+.f30-row small{display:block;color:var(--ink2);font-size:.85rem;margin-top:2px}
+.f30-bar{height:10px;border-radius:99px;background:var(--accent-soft);margin-top:10px;overflow:hidden}
+.f30-bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.f30-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px}
+.f30-g a{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--ink);text-decoration:none;font-weight:500}
+.f30-g a svg{color:var(--accent);flex:none}
+.f30-b{display:none}
+html[data-look="b"] .f30-a{display:none}
+html[data-look="b"] .f30-b{display:block}
+html[data-look="b"] .f30 .f30-h{background:var(--accent);color:var(--accent-ink);padding:16px;border-radius:22px;margin:4px 0 14px}
+html[data-look="b"] .f30 .f30-h .f30-d{color:inherit;opacity:.85}
+html[data-look="b"] .f30 .f30-chip{background:transparent;color:inherit;border:2px solid currentColor}
+.f30-tl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.f30-tl>button{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 8px;color:var(--ink);font:inherit;cursor:pointer;box-shadow:var(--shadow)}
+.f30-tl svg{color:var(--accent)}.f30-tl small{color:var(--ink2);font-size:.82rem}
+#fx30-bn{display:none}
+.f30-seg{display:flex;gap:6px;flex-wrap:wrap}
+.f30-seg button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit;cursor:pointer}
+.f30-seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.f30-p{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+@media(max-width:860px){
+ html.f30on #nav{display:none!important}
+ html.f30on #fx30-bn{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:35;background:var(--surface);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));justify-content:space-around}
+ #fx30-bn>*{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-size:.72rem;color:var(--ink2);background:none;border:0;padding:6px 2px;border-radius:12px;text-decoration:none;min-width:0;cursor:pointer}
+ #fx30-bn [aria-current="page"]{color:var(--accent);font-weight:700}
+ #fx30-bn .ic{display:flex}
+ #fx30-bn [data-k="today"]{order:1}#fx30-bn [data-k="library"]{order:2}#fx30-bn [data-k="rooms"]{order:3}#fx30-bn [data-k="ai"]{order:4}#fx30-bn [data-k="acc"]{order:5}
+ html[data-look="b"].f30on main{padding-bottom:140px}
+ html[data-look="b"].f30on #fx30-bn{inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding-bottom:6px}
+ html[data-look="b"] #fx30-bn [data-k="ai"]{order:3}html[data-look="b"] #fx30-bn [data-k="rooms"]{order:4}
+ html[data-look="b"] #fx30-bn [data-k="ai"] .ic{width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--accent-ink);align-items:center;justify-content:center;margin-top:-22px;box-shadow:var(--shadow)}
+}
+</style>
+<script>
+/* ===== fx30 (v1.70.0, roadmap phase 3) © Um Al-bnaeen Basim: "Yawmi" (today) home, 5-section bottom bar, two looks (a = calm cards, default; b = bold board), night mode and font size in both.
+   - app.js draws '#home' with VIEWS.room, so that is what is wrapped: on '#home' it draws Yawmi (the new landing page); '#room' and the "زميل دراسة (الكرة)" tile (sets window.__f30g once) still get the original page with the globe.
+   - Looks / font size are kept in localStorage (fx30.look, fx30.fs) and mirrored in S.ui30; night mode is the app's own S.mode + applyTheme().
+   - Phone: the old 8-link #nav is hidden and replaced by #fx30-bn; the other sections stay one tap away from Yawmi ("كل الأقسام"). Desktop keeps the top #nav (+ an "اليوم" link). ===== */
+(function(){
+if(window.__fx30)return;window.__fx30=1;
+const lsg=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),dkf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const IC={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ book:'<path d="M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h10"/>',
+ users:'<circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 14.5c3 0 5.5 1.7 5.5 4.5"/>',
+ spark:'<path d="M12 3l2 5.5L19.5 10.5 14 12.5 12 18l-2-5.5L4.5 10.5 10 8.5z"/><path d="M19 16v4M17 18h4"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+ flame:'<path d="M12 3c1 3 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
+ repeat:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+ camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>',
+ timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
+ quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ plan:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3"/>'};
+const svg=(n,s)=>'<svg width="'+(s||22)+'" height="'+(s||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>';
+/* ---- preferences ---- */
+const look=()=>lsg('fx30.look','a')==='b'?'b':'a';
+const fsv=()=>{const f=parseFloat(lsg('fx30.fs','1'));return f===1.15||f===1.3?f:1};
+function apply(){const h=document.documentElement;h.setAttribute('data-look',look());h.style.fontSize=Math.round(fsv()*100)+'%'}
+function fromS(){try{if(typeof S!=='undefined'&&S.ui30&&lsg('fx30.look',null)===null&&lsg('fx30.fs',null)===null){lss('fx30.look',S.ui30.look==='b'?'b':'a');lss('fx30.fs',String(S.ui30.fs||1));apply()}}catch(e){}}
+function setPref(k,v){
+ if(k==='mode'){try{S.mode=v;if(v==='auto')document.documentElement.removeAttribute('data-theme');applyTheme();save()}catch(e){}return}
+ lss('fx30.'+k,String(v));try{S.ui30={look:look(),fs:fsv()};save()}catch(e){}apply()}
+const curMode=()=>{try{return S.mode==='dark'||S.mode==='light'?S.mode:'auto'}catch(e){return 'auto'}};
+function prefsHTML(){const seg=(k,arr,cur)=>'<div class="f30-seg" role="group" data-k="'+k+'">'+arr.map(a=>'<button type="button" data-v="'+a[0]+'" aria-pressed="'+(String(cur)===a[0])+'">'+a[1]+'</button>').join('')+'</div>';
+ return '<b>شكل الواجهة</b>'+seg('look',[['a','أ: بطاقات هادئة'],['b','ب: لوحة بارزة']],look())
+  +'<b>الوضع</b>'+seg('mode',[['auto','تلقائي'],['light','نهاري'],['dark','ليلي']],curMode())
+  +'<b>حجم الخط</b>'+seg('fs',[['1','عادي'],['1.15','كبير'],['1.3','كبير جداً']],fsv())}
+function bindPrefs(root){root.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.f30-seg button');if(!b)return;const g=b.parentElement;setPref(g.dataset.k,b.dataset.v);g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))})}
+/* ---- Yawmi ---- */
+const minsOn=pred=>(Array.isArray(S.log)?S.log:[]).filter(pred).reduce((a,x)=>a+(+x.m||0),0);
+function today(v){
+ const nm=esc((S.profile&&S.profile.name)||''),h=new Date().getHours();
+ let dt='';try{dt=new Date().toLocaleDateString('ar-IQ',{weekday:'long',day:'numeric',month:'long'})}catch(e){}
+ const td=dkf(new Date()),ws=(()=>{const x=new Date();x.setDate(x.getDate()-((x.getDay()+1)%7));return dkf(x)})();
+ const goal=Math.max(15,Math.round((S.wg||5)*60/7/5)*5),m=minsOn(x=>x.d===td),wk=minsOn(x=>x.d>=ws),pc=Math.min(100,Math.round(m/goal*100));
+ let cls=[];try{cls=window.fxTT?fxTT.today():[]}catch(e){}
+ let due=0;try{due=window.fxTB?fxTB.due():0}catch(e){}
+ let st=0;try{st=window.__fxh?__fxh.streak():0}catch(e){}
+ const clsT=cls.length?cls.map(esc).join(' · '):'أضف جدول حصصك ليظهر هنا',dueT=due?due+' بطاقة تنتظرك':'لا بطاقات مستحقة اليوم',
+  fmt=x=>x>=60?Math.floor(x/60)+' س '+(x%60?x%60+' د':''):x+' د';
+ const head='<header class="f30-h"><div><h1>'+(h<12?'صباح الخير':'مساء الخير')+(nm?'، '+nm:'')+'</h1><p class="f30-d">'+esc(dt)+'</p></div><span class="f30-chip">'+svg('flame',18)+' '+st+' يوم</span></header>';
+ const secs=[['room','timer','ندرس مع الذكاء'],['quiz','quiz','اختبارات'],['plan','plan','المنظّم'],['cal','cal','التقويم'],['rewards','star','المكافآت'],['home','globe','زميل دراسة (الكرة)']];
+ v.innerHTML='<div class="in f30">'+head
+ +'<div class="f30-a"><section class="f30-c"><div class="f30-row">'+svg('target')+'<div><b>هدف اليوم</b><small>'+fmt(m)+' من '+fmt(goal)+'</small></div></div><div class="f30-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pc+'"><i style="width:'+pc+'%"></i></div></section>'
+ +'<button type="button" class="f30-c f30-row" data-go="plan">'+svg('cal')+'<div><b>دروس اليوم</b><small>'+clsT+'</small></div></button>'
+ +'<button type="button" class="f30-c f30-row" data-act="review">'+svg('repeat')+'<div><b>مراجعة اليوم</b><small>'+dueT+'</small></div></button></div>'
+ +'<div class="f30-b"><div class="f30-tl"><button type="button" data-go="plan">'+svg('cal',28)+'<b>الدروس</b><small>'+(cls.length?cls.length+' اليوم':'أضف جدولك')+'</small></button>'
+ +'<button type="button" data-act="review">'+svg('repeat',28)+'<b>المراجعة</b><small>'+(due?due+' بطاقة':'لا شيء مستحق')+'</small></button>'
+ +'<button type="button" data-go="plan">'+svg('target',28)+'<b>الهدف</b><small>'+pc+'%</small></button>'
+ +'<button type="button" data-act="photo">'+svg('camera',28)+'<b>حلّ مسألة</b><small>صوّر السؤال</small></button></div>'
+ +'<div class="f30-bar" style="margin:0 0 10px" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pc+'"><i style="width:'+pc+'%"></i></div><p class="f30-d" style="margin:0 0 4px">هذا الأسبوع: '+fmt(wk)+' · هدف اليوم '+fmt(goal)+'</p></div>'
+ +'<h2 class="f30-t">كل الأقسام</h2><div class="f30-g">'+secs.map(s=>'<a href="#'+s[0]+'"'+(s[0]==='home'?' data-globe':'')+'>'+svg(s[1],22)+'<span>'+s[2]+'</span></a>').join('')+'</div></div>';
+ v.onclick=e=>{const g=e.target.closest&&e.target.closest('[data-globe]');if(g){e.preventDefault();window.__f30g=true;go('home');return}
+  const b=e.target.closest&&e.target.closest('[data-go],[data-act]');if(!b)return;
+  if(b.dataset.go){location.hash='#'+b.dataset.go;return}
+  try{if(b.dataset.act==='review')fxTB.review();else if(b.dataset.act==='photo')fxMore.photoSolve()}catch(er){console.warn(er)}}}
+try{const oh=VIEWS.room;window.__f30g=false;VIEWS.room=function(v){const h=location.hash;if(h===''||h==='#home'){if(!window.__f30g){try{return today(v)}catch(e){console.warn(e)}}window.__f30g=false}return oh.apply(this,arguments)}}catch(e){}
+/* ---- bottom bar (phone) + "اليوم" link (desktop) ---- */
+const BN=[['today','sun','اليوم','#home'],['library','book','دروسي','#library'],['rooms','users','غرف','#rooms'],['ai','spark','المساعد','#ai'],['acc','user','حسابي','']];
+function bar(){let n=document.getElementById('fx30-bn');if(n)return n;n=document.createElement('nav');n.id='fx30-bn';n.setAttribute('aria-label','التنقل السريع');
+ n.innerHTML=BN.map(b=>b[3]?'<a href="'+b[3]+'" data-k="'+b[0]+'"><span class="ic">'+svg(b[1])+'</span><span>'+b[2]+'</span></a>':'<button type="button" data-k="'+b[0]+'"><span class="ic">'+svg(b[1])+'</span><span>'+b[2]+'</span></button>').join('');
+ n.querySelector('[data-k="acc"]').onclick=()=>{const p=document.getElementById('prof-btn');if(p)p.click()};document.body.appendChild(n);return n}
+const KEY={today:['#home','#plan','#cal','#quiz','#rewards'],library:['#library'],rooms:['#rooms','#room'],ai:['#ai']};
+function sync(){
+ fromS();apply();
+ const nav=document.getElementById('nav'),on=!!nav&&typeof S!=='undefined'&&!!S.profile;
+ document.documentElement.classList.toggle('f30on',on);
+ if(!on)return;
+ const n=bar(),h=location.hash||'#home';
+ n.querySelectorAll('[data-k]').forEach(a=>{const k=a.dataset.k,cur=(KEY[k]||[]).includes(h);if(cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(!document.getElementById('fx30-dn')){const a=document.createElement('a');a.id='fx30-dn';a.href='#home';a.title='اليوم';a.setAttribute('aria-label','اليوم');a.innerHTML=svg('sun',20)+'<span class="nl">اليوم</span><span class="ns">اليوم</span>';nav.prepend(a)}
+ const dn=document.getElementById('fx30-dn');if(dn){if(h==='#home')dn.setAttribute('aria-current','page');else dn.removeAttribute('aria-current')}
+ if(h==='#home'){const c=nav.querySelector('a[aria-current]:not(#fx30-dn)');if(c)c.removeAttribute('aria-current')}}
+/* the same hash does not fire hashchange: from the globe page, "اليوم" must still redraw Yawmi */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#fx30-bn a[href="#home"],#fx30-dn,#hdr .brand');if(a&&location.hash==='#home'&&e.button===0){e.preventDefault();window.__f30g=false;try{go('home')}catch(er){}}},true);
+/* ---- settings panel in the account dialog and in the colours popover ---- */
+function inject(){
+ const d=document.getElementById('dlg-body'),a=d&&(d.querySelector('#fx26-bk')||d.querySelector('#fx-delacc'));
+ if(a&&!d.querySelector('.f30-p')){const s=document.createElement('div');s.className='f30-p';s.innerHTML=prefsHTML();bindPrefs(s);a.before(s)}
+ const p=document.getElementById('fx-pop');
+ if(p&&!p.querySelector('.f30-p')){const s=document.createElement('div');s.className='f30-p';s.innerHTML=prefsHTML();bindPrefs(s);p.appendChild(s)}}
+let t=0;const tick=()=>{clearTimeout(t);t=setTimeout(()=>{try{sync();inject()}catch(e){console.warn(e)}},60)};
+try{new MutationObserver(tick).observe(document.body,{childList:true,subtree:true})}catch(e){}
+addEventListener('hashchange',tick);apply();tick();
 })();
 </script>
 
