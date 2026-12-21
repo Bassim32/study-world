@@ -1,5 +1,5 @@
 /* © Um Al-bnaeen Basim. All rights reserved. */
-const V='sat-1.76.1';
+const V='sat-1.76.2';
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('message',e=>{if(e.data==='skipWaiting')self.skipWaiting()});
