@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.75.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.76.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com https://shamela.ws https://*.shamela.ws https://imamhussain.org https://*.imamhussain.org https://alkafeel.net https://*.alkafeel.net https://rafed.net https://*.rafed.net https://archive.org https://*.archive.org https://openstax.org https://*.openstax.org https://libretexts.org https://*.libretexts.org; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -1967,6 +1967,7 @@ async function wipeCloud(uid,tok){
  const dv=await fetch(FS()+'/users/'+encodeURIComponent(uid)+'/devices?pageSize=300',{headers:{authorization:'Bearer '+tok}});
  if(dv.ok){const j=await dv.json().catch(()=>({}));for(const d of (j.documents||[]))await fsDel('https://firestore.googleapis.com/v1/'+d.name,tok)}
  for(const s of ['s0','s1','s2'])await fsDel(FS()+'/users/'+encodeURIComponent(uid)+'/backups/'+s,tok); /* v1.69.0: automatic cloud backups (fixed slots; the rules do not allow listing) */
+ try{if(S.par39&&S.par39.code)await fsDel(FS()+'/parentShares/'+encodeURIComponent(S.par39.code),tok)}catch(e){} /* v1.76.0: the parent-page summary dies with the account */
  await fsDel(FS()+'/members/'+encodeURIComponent(uid),tok);
  await fsDel(FS()+'/users/'+encodeURIComponent(uid),tok)}
 async function wipeLocal(){
@@ -2756,7 +2757,7 @@ const MEM=new Map();let tdb=null;
 const tOpen=()=>tdb||(tdb=new Promise((res,rej)=>{const q=indexedDB.open('fx20-txt',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}));
 async function pagesOf(rec){const k=rec.id+':'+rec.size+':'+rec.added;if(MEM.has(k))return MEM.get(k);
  try{const db=await tOpen(),v=await new Promise(r=>{const q=db.transaction('p').objectStore('p').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)});if(v){MEM.set(k,v);return v}}catch(e){}
- const pg=await pdfPages(await rec.blob.arrayBuffer());MEM.set(k,pg);
+ const pg=await (window.__pdfPagesRaw||pdfPages)(await rec.blob.arrayBuffer());MEM.set(k,pg);
  try{const db=await tOpen();db.transaction('p','readwrite').objectStore('p').put(pg,k)}catch(e){}
  return pg}
 function rank(pages,terms){const docs=pages.map(p=>{const m=new Map();toks(p.t).forEach(w=>m.set(w,(m.get(w)||0)+1));return m});
@@ -2795,6 +2796,7 @@ function photoSolve(){
  <label for="ps-s" style="font-weight:700">المادة</label>
  <select id="ps-s" style="width:100%">${subs.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select>
  <div class="ps-bk muted" id="ps-bk">…أفحص كتبك</div>
+ <details id="ps-pgd" style="margin:0 0 8px"><summary class="muted" style="cursor:pointer">📷 كتابي صفحاته صور؟ أدخل رقم صفحة الدرس</summary><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><input id="ps-pg" type="number" min="1" placeholder="رقم الصفحة" style="width:110px"><span class="muted" style="font-size:.82rem">رقمها كما يظهر في عارض الـPDF. أقرأ هذه الصفحة وما قبلها وما بعدها بالذكاء الاصطناعي (مرة واحدة، وتُحفظ على جهازك).</span></div></details>
  <input id="ps-t" type="text" placeholder="ملاحظة (اختياري): أي فرع أو ما الذي لم تفهمه" style="width:100%;margin-bottom:8px">
  <button class="btn primary big" id="ps-go" disabled style="width:100%">حلّ السؤال</button><div id="ps-o" style="margin-top:10px"></div></div>`,{wide:true});
  const cv=$('ps-cv'),cx=cv.getContext('2d'),w=$('ps-w'),sel=$('ps-sel');let box=null,pdf=null,have=false,files=[],lastCtx=null;
@@ -2859,13 +2861,23 @@ function photoSolve(){
    /* 1) read the question + find the lesson's keywords */
    let terms=[],qText='',pagesTxt='',srcs=[],found=true,scanned=false;
    if(recs.length&&!noBook){
+    /* v1.76.0 (fx36): the book's pages are read first, so a picture-only (scanned) book is noticed before any paid call */
+    status('…أفحص الكتاب');
+    const pages=[];for(const r of recs){let pg=[];try{pg=await pagesOf(r)}catch(e){}pg.forEach((t,i)=>{if(t&&t.trim())pages.push({f:r,i:i+1,t:String(t)})})}
+    const hint=Math.floor(+($('ps-pg')&&$('ps-pg').value)||0);
+    if(!pages.length&&window.fxOcr&&!hint){const dt=$('ps-pgd');if(dt)dt.open=true;
+     O().innerHTML='<div class="ps-warn">📷 كتاب «'+esc(recs[0].name.replace(/\.pdf$/i,''))+'» صفحاته صور (ممسوح ضوئياً). اكتب <b>رقم صفحة الدرس</b> في الخانة أسفل «المادة» (رقمها في عارض الـPDF) لأقرأ تلك الصفحة بالذكاء الاصطناعي وأحلّ منها.</div>';$('ps-go').disabled=false;return}
     status('…أقرأ السؤال');
     const j=parseJ(await ask({system:'اقرأ الصورة (سؤال مدرسي لطالب '+gn+' في مادة '+sn+'). أجب بـ JSON فقط بلا أي نص آخر: {"clear":true أو false (false إن كانت الصورة غير واضحة أو السؤال مقطوعاً أو لا يُقرأ),"question":"نص السؤال كما هو","topic":"موضوع الدرس بمصطلحات المنهج العراقي","keywords":["8 إلى 12 كلمة مفتاحية بالعربية أو الإنجليزية كما قد ترد في الكتاب"]}',messages:[{role:'user',content:'اقرأ السؤال في الصورة.'}],image:{mime,data:b64},max:700}));
     if(j&&j.clear===false){O().innerHTML=`<div class="ps-warn">🔍 الصورة غير واضحة، فلم أقرأ السؤال بثقة. صوّر السؤال مرة أخرى بإضاءة جيدة وبدون اهتزاز، وقرّب الكاميرا من السؤال أو قصّه بالمربع الأصفر.</div>`;$('ps-go').disabled=false;return}
     if(j){qText=String(j.question||'');terms=toks([j.topic,(j.keywords||[]).join(' '),qText].join(' '))}
     status('…أبحث في كتاب صفك');
-    const pages=[];for(const r of recs){let pg=[];try{pg=await pagesOf(r)}catch(e){}pg.forEach((t,i)=>{if(t&&t.trim())pages.push({f:r,i:i+1,t:String(t)})})}
-    if(!pages.length){scanned=true;found=false}
+    if(!pages.length){scanned=true;found=false;
+     if(hint&&window.fxOcr){const rec=recs.find(r=>r.kind==='book')||recs[0],want=[hint,hint+1,hint-1].filter(n=>n>=1);
+      status('…أقرأ الصفحة '+hint+' من الكتاب المصوّر');
+      const rd=await fxOcr.read(rec,want,(i,t)=>status('…أقرأ الصفحات المصوّرة '+i+'/'+t));
+      want.sort((a,b)=>a-b).forEach(n=>{const x=String(rd.text[n]||'');if(x.replace(/\s+/g,'').length>=25){pagesTxt+='\n\n[المصدر: '+(rec.kind==='book'?'كتاب':'ملزمة')+' «'+rec.name.replace(/\.pdf$/i,'')+'» — صفحة '+n+']\n'+x.slice(0,2600);srcs.push(n)}});
+      pagesTxt=pagesTxt.slice(0,9500);if(pagesTxt){scanned=false;found=true}}}
     else{const R=rank(pages,terms),top=R.filter(x=>x.hit>0).slice(0,3);
      found=top.length>0&&top[0].hit>=Math.min(2,Math.max(1,new Set(terms).size));
      top.forEach(x=>{const tag='[المصدر: '+(x.p.f.kind==='book'?'كتاب':'ملزمة')+' «'+x.p.f.name.replace(/\.pdf$/i,'')+'» — صفحة '+x.p.i+']';pagesTxt+='\n\n'+tag+'\n'+x.p.t.slice(0,2600);srcs.push(tag)});pagesTxt=pagesTxt.slice(0,9500)}
@@ -4772,6 +4784,290 @@ addEventListener('hashchange',tick);
 try{const FS=window.fxStudied;window.fxStudied=function(){const r=FS.apply(this,arguments);setTimeout(()=>{try{wkCheck();paint()}catch(e){}},4700);return r}}catch(e){console.warn('fx35 hook',e)}
 tick();
 window.fx35={wk,gardenInfo,wkModal,gardenModal,TYPES};
+})();
+</script>
+<script>
+/* ===== fx36 (v1.76.0; last inline block) — © Um Al-bnaeen Basim.
+   Picture-only (scanned) books: the pages the student asks for are drawn to JPEG with pdf.js and sent to Gemini through the Worker (`images`), which writes their text back.
+   Limits: at most 6 NEW pages per request, 2 pages per Worker call, 80 new pages per day per device (localStorage `fx36.day`); every page is read once and kept in IndexedDB `fx36-ocr` (key "<file fingerprint>:<page>").
+   window.fxOcr.read(rec,[pages],onProgress) -> {text:{page:string},done,left}. Used by "حل مسألة" (fx20, page-number box) and by every saBook picker (اسأل الكتاب، التلخيص…) through a wrapper of saBook.pick. ===== */
+(function(){
+if(window.__fx36)return;window.__fx36=1;
+const MAXP=6,PER_CALL=2,DAY=80,MAXB64=7e5;
+const need=t=>String(t||'').replace(/\s+/g,'').length<25;
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
+const today=()=>new Date().toISOString().slice(0,10);
+const used=()=>{try{const o=JSON.parse(lsGet('fx36.day','{}'));return o.d===today()?(+o.n||0):0}catch(e){return 0}};
+const addUsed=n=>{try{localStorage.setItem('fx36.day',JSON.stringify({d:today(),n:used()+n}))}catch(e){}};
+/* fingerprint of a PDF: size + a sample of its bytes (cheap, stable for the same file) */
+async function fp(buf){const u=new Uint8Array(buf),n=u.length;let h=2166136261>>>0;const f=i=>{h^=u[i];h=Math.imul(h,16777619)>>>0};
+ for(let i=0;i<Math.min(n,4096);i++)f(i);for(let i=Math.max(0,n-4096);i<n;i++)f(i);const st=Math.max(1,Math.floor(n/2048));for(let i=0;i<n;i+=st)f(i);return n+'-'+h.toString(36)}
+let dbp=null;const open=()=>dbp||(dbp=new Promise((res,rej)=>{const q=indexedDB.open('fx36-ocr',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}));
+const putP=async(k,v)=>{try{const d=await open();d.transaction('p','readwrite').objectStore('p').put(v,k)}catch(e){}};
+const cached=async k=>{try{const d=await open();return await new Promise(r=>{const o={},q=d.transaction('p').objectStore('p').openCursor(IDBKeyRange.bound(k+':',k+':\uffff'));q.onsuccess=()=>{const c=q.result;if(c){o[+String(c.key).slice(k.length+1)]=c.value;c.continue()}else r(o)};q.onerror=()=>r({})})}catch(e){return{}}};
+/* one page -> JPEG base64 under MAXB64 (the Worker refuses a whole request over about 2.5 MB) */
+async function render(doc,n){const pg=await doc.getPage(n),v1=pg.getViewport({scale:1});let side=1800,out='';
+ for(let t=0;t<5;t++){const v=pg.getViewport({scale:side/Math.max(v1.width,v1.height)}),c=document.createElement('canvas');c.width=Math.max(1,Math.round(v.width));c.height=Math.max(1,Math.round(v.height));
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:v}).promise;
+  for(const q of [.8,.68,.56]){out=c.toDataURL('image/jpeg',q);if(out.length<=MAXB64)return out.split(',')[1]}
+  side=Math.round(side*.8)}
+ return out.split(',')[1]}
+async function ask(imgs,pages){const sys='أنت قارئ نصوص (OCR) دقيق. المرفق صور لصفحات من كتاب مدرسي بالترتيب وأرقامها: '+pages.join('، ')+'. انسخ النص المطبوع في كل صفحة كما هو بدقة وبلغته (عربية أو إنكليزية) دون شرح أو تلخيص أو إضافة أو تصحيح. اكتب المعادلات والجداول والأرقام نصاً عادياً بلا LaTeX. تجاهل الصور والرسوم. قبل نص كل صفحة اكتب سطراً مستقلاً بالشكل «=== N ===» حيث N رقم الصفحة. وإن كانت الصفحة بلا نص فاكتب سطر الرقم وحده.';
+ const r=await fetch(window.SA_PROXY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({cid:lsGet('sat.cid',''),book:true,system:sys,messages:[{role:'user',content:'انسخ نص هذه الصفحات.'}],images:imgs.map(d=>({mime:'image/jpeg',data:d})),max:3000})});
+ let j={};try{j=await r.json()}catch(e){}
+ if(r.status===413)throw new Error('الصفحة كبيرة جداً على الخدمة. جرّب صفحة أخرى.');
+ if(!r.ok||j.error)throw new Error((j.error&&(j.error.message||j.error))||('HTTP '+r.status));
+ return String(j.text||'')}
+function split(t,pages){const o={},re=/^[ \t]*={2,}[ \t]*(\d+)[ \t]*={2,}[ \t]*$/gm,m=[];let x;while((x=re.exec(t)))m.push({n:+x[1],i:x.index,e:re.lastIndex});
+ m.forEach((k,j)=>{if(pages.includes(k.n))o[k.n]=t.slice(k.e,j+1<m.length?m[j+1].i:undefined).trim()});
+ if(!m.length&&pages.length===1)o[pages[0]]=String(t).trim();return o}
+async function read(rec,list,onp){
+ const buf=await rec.blob.arrayBuffer(),key=await fp(buf),have=await cached(key),res={},miss=[];
+ [...new Set(list)].forEach(n=>{if(have[n]!=null)res[n]=have[n];else miss.push(n)});
+ if(!miss.length)return{text:res,done:0,left:0};
+ const room=Math.max(0,DAY-used());if(room<=0)throw new Error('وصلتَ اليوم إلى الحدّ الأقصى لقراءة الصفحات المصوّرة ('+DAY+' صفحة). جرّب غداً.');
+ if(!window.SA_PROXY)throw new Error('الخدمة غير متاحة الآن');
+ const lib=await loadPdfJs(),doc=await lib.getDocument({data:buf.slice(0)}).promise;
+ const pick=miss.filter(n=>n>=1&&n<=doc.numPages).slice(0,Math.min(MAXP,room));
+ for(let i=0;i<pick.length;i+=PER_CALL){const grp=pick.slice(i,i+PER_CALL);if(onp)onp(i,pick.length);
+  const imgs=[];for(const n of grp)imgs.push(await render(doc,n));
+  const o=split(await ask(imgs,grp),grp);
+  for(const n of grp)if(o[n]!=null){res[n]=o[n];await putP(key+':'+n,o[n])}
+  addUsed(grp.length)}
+ if(onp)onp(pick.length,pick.length);
+ return{text:res,done:pick.length,left:miss.length-pick.length}}
+const idb=()=>new Promise((res,rej)=>{const q=indexedDB.open('sat-files');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+async function files(){try{const d=await idb();return await new Promise(r=>{const q=d.transaction('pdfs').objectStore('pdfs').getAll();q.onsuccess=()=>r(q.result||[]);q.onerror=()=>r([])})}catch(e){return[]}}
+/* saBook pickers: pages whose text is empty are read by `read` before the question goes out */
+(function(){const sb=window.saBook;if(!sb||sb.__f36||typeof sb.pick!=='function')return;sb.__f36=1;const orig=sb.pick;
+ sb.pick=async function(root,px){const g=await orig.apply(this,arguments);if(typeof g!=='function'||typeof g.pages!=='function')return g;
+  const q=id=>root.querySelector('#'+px+'-'+id),op=g.pages;let filled=false;
+  const pages=async()=>{filled=false;const arr=await op();const sel=q('f'),id=sel&&sel.value;if(!id)return arr;
+   const bad=arr.filter(x=>need(x.t));if(!bad.length)return arr;
+   const rec=(await files()).find(r=>String(r.id)===id);if(!rec)return arr;
+   const n=q('n'),say=t=>{if(n)n.textContent=t};
+   try{say('📷 صفحاتٌ مصوّرة؛ أقرؤها بالذكاء الاصطناعي…');
+    const r=await read(rec,bad.map(x=>x.p),(i,t)=>say('📷 أقرأ الصفحات المصوّرة… '+i+'/'+t));
+    arr.forEach(x=>{if(need(x.t)&&r.text[x.p]&&!need(r.text[x.p])){x.t=String(r.text[x.p]).slice(0,1800);filled=true}});
+    say(r.left?'📷 قرأتُ '+r.done+' صفحات (الحدّ '+MAXP+' في الطلب الواحد). اسأل مرة أخرى لقراءة الباقي أو ضيّق المدى.':(r.done?'📷 قُرئت الصفحات المصوّرة وحُفظت على جهازك.':''))}
+   catch(e){say('⚠️ '+String((e&&e.message)||'تعذّرت قراءة الصفحات المصوّرة'))}
+   return arr};
+  const str=async()=>{const arr=await pages();if(!filled)return g();return arr.map(x=>x.t).join('\n').slice(0,6000)};
+  return Object.assign(str,g,{pages})}})();
+/* saved OCR pages also fill pdfPages' empty pages (only what was already read; no network). The raw function stays in __pdfPagesRaw for callers that keep their own cache. */
+if(typeof window.pdfPages==='function'&&!window.__pdfPagesRaw){const raw=window.pdfPages;window.__pdfPagesRaw=raw;
+ window.pdfPages=async function(buf){let k=null;try{k=await fp(buf)}catch(e){}const arr=await raw.apply(this,arguments);
+  if(k&&Array.isArray(arr)&&arr.some(need)){const c=await cached(k);arr.forEach((t,i)=>{if(need(t)&&c[i+1]&&!need(c[i+1]))arr[i]=c[i+1]})}return arr}}
+window.fxOcr={read,need,limits:{page:MAXP,call:PER_CALL,day:DAY},usedToday:used};
+})();
+</script>
+<script>
+/* ===== fx37 (v1.76.0; last inline block) — © Um Al-bnaeen Basim.
+   "اختبار من الكتاب": the student picks subject + book + page range (saBook picker, which also reads picture-only pages through fx36) or pastes a text;
+   one Worker call (book:true, up to 3000 tokens) makes 5 or 10 questions (multiple choice + true/false) from THAT text only, each with a short explanation and the page.
+   Answer feedback is shown after every question. Points: effort only — fxStudied(minutes) gives نور/streak/goal like any study session
+   (minutes = time spent, at least half the number of questions, at most one per question), never a mark; no ranking, no sharing. Wrong questions go to "دفتر أخطائي". ===== */
+(function(){
+if(window.__fx37)return;window.__fx37=1;
+const $=id=>document.getElementById(id);
+const subName=id=>{try{const s=subjectsFor(S.profile.grade).find(x=>x.id===id);return s?s.name:id}catch(e){return id||''}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function parse(t){let a=null;try{const m=String(t).match(/\[[\s\S]*\]/);a=m?JSON.parse(m[0]):null}catch(e){}
+ if(!Array.isArray(a))return[];
+ return a.map(q=>{if(!q||!q.q)return null;
+  if(q.t==='tf'){const s=String(q.a).trim();if(!['true','false','صح','خطأ'].includes(s))return null;return{t:'tf',q:String(q.q),o:['صح','خطأ'],a:(s==='true'||s==='صح')?0:1,e:String(q.e||''),p:+q.p||0}}
+  if(!Array.isArray(q.o)||q.o.length<3||!Number.isInteger(q.a)||q.a<0||q.a>=q.o.length)return null;
+  const o=q.o.slice(0,4).map(String),ok=o[q.a],sh=shuf(o);
+  return{t:'mcq',q:String(q.q),o:sh,a:sh.indexOf(ok),e:String(q.e||''),p:+q.p||0}}).filter(Boolean)}
+async function gen(sys){
+ const r=await fetch(window.SA_PROXY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({cid:(function(){try{return localStorage.getItem('sat.cid')||''}catch(e){return''}})(),book:true,system:sys,messages:[{role:'user',content:'ابدأ'}],max:3000})});
+ let j={};try{j=await r.json()}catch(e){}
+ if(!r.ok||j.error)throw new Error((j.error&&(j.error.message||j.error))||('HTTP '+r.status));
+ return String(j.text||'')}
+const SYS=(n,sub,text)=>{const m=Math.ceil(n*.6),k=n-m;
+ return 'أنت معلم عراقي يضع اختباراً قصيراً لطالب '+gradeName(S.profile.grade)+' في مادة «'+sub+'». من نص الكتاب التالي فقط (لا تستعمل معلومات من خارجه) اصنع '+n+' أسئلة: '+m+' أسئلة اختيار من متعدد (4 خيارات وجواب صحيح واحد) و'+k+' أسئلة صح/خطأ. اكتب بعربية فصحى مبسطة مناسبة للأطفال والطلاب، بصعوبة متنوعة، وتغطي أجزاء مختلفة من النص، ولا تسأل عن أرقام الصفحات أو عناوين الدروس. لكل سؤال شرح قصير (جملة أو جملتان) يبيّن سبب الجواب من النص، وحقل p برقم الصفحة من وسم [صفحة N] الذي أخذت منه السؤال (أو 0 إن لم يوجد وسم). لا تُدرج أي محتوى مخالف للآداب الإسلامية أو مخيف للأطفال. أجب JSON فقط بلا أي نص آخر: [{"t":"mcq","q":"","o":["","","",""],"a":0,"e":"","p":0},{"t":"tf","q":"عبارة تحتمل الصح أو الخطأ","a":true,"e":"","p":0}] حيث a في mcq رقم الخيار الصحيح وفي tf القيمة true أو false.\n\nالنص:\n'+text}
+function open(){
+ const d=openModal('<div class="bq37"><h2>📖 اختبار من الكتاب</h2><p class="muted" style="margin:0 0 8px">اختر المادة والكتاب والصفحات (أو الصق نصاً)، وأصنع لك أسئلة من نص الكتاب نفسه، وأصحّحها لك مع الشرح.</p>'
+  +(window.saBook?window.saBook.html('qb'):'<select id="qb-sub"></select>')
+  +'<textarea id="qb-t" rows="3" placeholder="أو الصق هنا نص الدرس (اختياري)" style="width:100%;margin-top:8px"></textarea>'
+  +'<div class="row" style="gap:8px;margin:10px 0;align-items:center"><label for="qb-n2">عدد الأسئلة</label><select id="qb-n2"><option value="5">5</option><option value="10">10</option></select></div>'
+  +'<button class="btn primary big" id="qb-go" style="width:100%">ابدأ الاختبار</button><p class="muted" id="qb-m" style="margin:8px 0 0"></p></div>',{wide:true});
+ let getter=null;(async()=>{try{if(window.saBook)getter=await window.saBook.pick(d,'qb')}catch(e){}})();
+ $('qb-go').onclick=async()=>{const m=$('qb-m'),btn=$('qb-go');if(btn.disabled)return;
+  const sub=($('qb-sub')||{}).value||'',n=+$('qb-n2').value||5,typed=($('qb-t').value||'').trim();
+  btn.disabled=true;m.textContent='…أجهّز نص الكتاب';
+  try{
+   let pg=[];try{if(getter&&getter.pages)pg=await getter.pages()}catch(e){}
+   let txt='',used=0;for(const x of pg){const t=String(x.t||'').trim();if(t.replace(/\s+/g,'').length<25)continue;const seg='[صفحة '+x.p+']\n'+t+'\n\n';if((txt+seg).length>11000)break;txt+=seg;used++}
+   if(typed)txt=(txt+'\n'+typed).slice(0,11000);
+   if(txt.replace(/\s+/g,'').length<120){m.textContent=pg.length?'لم أجد نصاً كافياً في هذه الصفحات (قد تكون صوراً: انتظر قراءتها ثم أعد المحاولة، أو اختر صفحات أخرى).':'اختر كتاباً وصفحاته، أو الصق نص الدرس أولاً.';btn.disabled=false;return}
+   m.textContent='…أصنع الأسئلة من '+(used?used+' صفحة':'النص');
+   let qs=[];for(let k=0;k<2&&qs.length<Math.min(n,4);k++){try{qs=parse(await gen(SYS(n,subName(sub),txt)))}catch(e){if(k)throw e}}
+   const seen=new Set();qs=qs.filter(q=>!seen.has(q.q)&&seen.add(q.q));
+   if(qs.length<3){m.textContent='تعذّر تجهيز الأسئلة الآن. جرّب مرة أخرى أو غيّر الصفحات.';btn.disabled=false;return}
+   run(d,shuf(qs).slice(0,n),sub,txt,n)
+  }catch(e){m.textContent='تعذّر: '+String((e&&e.message)||e);btn.disabled=false}}}
+function run(root,qs,sub,txt,n){
+ let i=0;const ans=new Array(qs.length).fill(-1),t0=Date.now();
+ const draw=()=>{const q=qs[i],done=ans[i]>=0;
+  root.innerHTML='<div class="bq37"><div class="row" style="justify-content:space-between"><b>سؤال '+(i+1)+' / '+qs.length+'</b><span class="pill">'+(q.t==='tf'?'صح أم خطأ':'اختيار من متعدد')+'</span></div>'
+   +'<h3 style="margin:10px 0;line-height:1.7">'+esc(q.q)+'</h3><div style="display:grid;gap:8px;'+(q.t==='tf'?'grid-template-columns:1fr 1fr':'')+'" id="bq-o">'
+   +q.o.map((o,k)=>{let st='';if(done){if(k===q.a)st='background:rgba(27,138,90,.18);border-color:#1b8a5a';else if(k===ans[i])st='background:rgba(200,70,60,.16);border-color:#c8463c'}
+     return '<button class="btn" data-o="'+k+'" style="text-align:start;'+st+'" '+(done?'disabled':'')+'>'+esc(o)+'</button>'}).join('')+'</div>'
+   +(done?'<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent,#0e7c86) 10%,transparent)"><b>'+(ans[i]===q.a?'✅ أحسنت، إجابتك صحيحة':'💡 الجواب الصحيح: '+esc(q.o[q.a]))+'</b>'+(q.e?'<p style="margin:6px 0 0">'+esc(q.e)+'</p>':'')+(q.p?'<p class="muted" style="margin:4px 0 0">📖 صفحة '+q.p+'</p>':'')+'</div>'
+     +'<button class="btn primary big" id="bq-nx" style="width:100%;margin-top:10px">'+(i<qs.length-1?'التالي':'عرض النتيجة')+'</button>':'')+'</div>';
+  const o=root.querySelector('#bq-o');if(!done)o.onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;ans[i]=+b.dataset.o;draw()};
+  const nx=root.querySelector('#bq-nx');if(nx)nx.onclick=()=>{if(i<qs.length-1){i++;draw()}else fin()}};
+ function fin(){
+  const ok=qs.filter((q,k)=>ans[k]===q.a).length,bad=qs.map((q,k)=>ans[k]!==q.a?q:null).filter(Boolean);
+  bad.forEach(q=>{try{if(window.saMis)saMis.add({sub,q:q.q,ans:q.o[q.a],expl:q.e})}catch(e){}});
+  const el=(Date.now()-t0)/60000,mins=Math.min(qs.length,Math.max(Math.ceil(qs.length/2),Math.round(el)));
+  let gain=0;try{const b0=(window.fx33&&fx33.nur)?fx33.nur():(S.nur||0);fxStudied(mins,sub);gain=((window.fx33&&fx33.nur)?fx33.nur():(S.nur||0))-b0}catch(e){}
+  const msg=ok===qs.length?'ما شاء الله، كل إجاباتك صحيحة! 🌟':ok>=qs.length/2?'أحسنت، استمر على هذا الجهد 👏':'محاولة جميلة. الأخطاء هي طريق التعلّم، راجعها وأعد المحاولة 💪';
+  root.innerHTML='<div class="bq37"><h2>📖 نتيجة الاختبار</h2><div style="text-align:center;margin:10px 0"><div style="font-size:2.3rem;font-weight:800">'+ok+' من '+qs.length+'</div><div class="muted">'+msg+'</div>'+(gain>0?'<div style="margin-top:6px">✨ +'+gain+' نور على جهدك</div>':'')+'</div>'
+   +qs.map((q,k)=>{const g=ans[k]===q.a;return '<details style="border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0" '+(g?'':'open')+'><summary>'+(g?'✅':'❌')+' '+esc(q.q)+'</summary><p style="margin:6px 0">إجابتك: '+esc(q.o[ans[k]]||'—')+'</p><p style="margin:6px 0">الصحيح: <b>'+esc(q.o[q.a])+'</b></p>'+(q.e?'<p class="muted" style="margin:6px 0">'+esc(q.e)+'</p>':'')+(q.p?'<p class="muted" style="margin:4px 0">📖 صفحة '+q.p+'</p>':'')+'</details>'}).join('')
+   +(bad.length?'<p class="muted">حُفظت الأسئلة الخاطئة في «دفتر أخطائي» لتراجعها لاحقاً.</p>':'')
+   +'<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">'+(bad.length?'<button class="btn" id="bq-rw">🔁 أعد الأسئلة الخاطئة</button>':'')+'<button class="btn primary" id="bq-nw">اختبار جديد</button></div></div>';
+  const rw=root.querySelector('#bq-rw');if(rw)rw.onclick=()=>run(root,bad.map(q=>Object.assign({},q)),sub,txt,bad.length);
+  root.querySelector('#bq-nw').onclick=()=>{try{closeModal()}catch(e){}open()}}
+ draw()}
+/* entry points: organizer "أدوات الدراسة" (next to the mock exam) and the "كل الأقسام" grid of the home page */
+const ICON='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>';
+function inject(){const ex=$('tl-ex');if(ex&&!$('tl-bq')){const b=document.createElement('button');b.type='button';b.className='btn';b.id='tl-bq';b.textContent='📖 اختبار من الكتاب';b.onclick=()=>{try{open()}catch(e){console.warn(e);toast('غير متاح الآن')}};ex.after(b)}
+ const g=document.querySelector('.f30-g');if(g&&!g.querySelector('[data-bq]')){const a=document.createElement('a');a.href='#';a.setAttribute('data-bq','1');a.innerHTML=ICON+'<span>اختبار من الكتاب</span>';a.onclick=e=>{e.preventDefault();e.stopPropagation();try{open()}catch(x){console.warn(x)}};g.appendChild(a)}}
+let raf=0;new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;try{inject()}catch(e){}})}).observe(document.body,{childList:true,subtree:true});inject();
+window.fxMore=window.fxMore||{};window.fxMore.bookQuiz=open;window.fx37={open,parse};
+})();
+</script>
+<script>
+/* ===== fx38 (v1.76.0; last inline block) — © Um Al-bnaeen Basim. Reminders the student controls (S.rm38, synced with the account; everything is OFF until they switch it on):
+   st = "تذكير الدراسة اللطيف": ONE gentle message per day at the chosen time, only if no study minutes are logged today; a short message with no blame; stops by itself after 7 days without opening the app.
+   ex = "تذكير الامتحان": ONE message the evening before each exam in S.plan.exams (the organizer / calendar exams), at the chosen time.
+   Android (AndroidNotif.scheduleAt/cancelAt, already in the APK): the next 7 nudges + every coming exam are scheduled natively, so they arrive with the app closed; they are re-planned whenever the app is open, and today's nudge is cancelled the moment the student studies.
+   Windows app / browser: a 30 s in-app timer shows a system notification (Notification API) while the app is open (minimised is fine); nothing can run when it is closed.
+   Replaces the old "تذكير يومي" switch of the المظهر pop-up (its saved choice is migrated once). ===== */
+(function(){
+if(window.__fx38)return;window.__fx38=1;
+const $=id=>document.getElementById(id);
+const lsr=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsw=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const hhmm=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||''));return m&&+m[1]<24&&+m[2]<60?[+m[1],+m[2]]:[17,0]};
+const atDay=(d,t)=>{const [h,m]=hhmm(t);return new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m,0,0)};
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const hasAlarm=()=>{try{return !!(window.AndroidNotif&&typeof AndroidNotif.scheduleAt==='function')}catch(e){return false}};
+const isDesktop=()=>/Electron/i.test(navigator.userAgent||'');
+function cfg(){let c=S.rm38;if(!c||typeof c!=='object'){c=S.rm38={st:{on:0,t:'17:00'},ex:{on:0,t:'17:00'}};
+  /* one-time migration of the old daily reminder switch */
+  try{if(lsr('fx.nt')==='1'){c.st={on:1,t:lsr('fx.nth')||'17:00'};if(window.fxNotif)fxNotif.set(false)}}catch(e){}
+  try{save()}catch(e){}}
+ ['st','ex'].forEach(k=>{if(!c[k]||typeof c[k]!=='object')c[k]={on:0,t:'17:00'}});return c}
+const studiedOn=k=>(S.log||[]).some(x=>x&&x.d===k&&(+x.m||0)>0);
+const subName=id=>{try{const s=subjectsFor(S.profile.grade).find(x=>x.id===id);if(s)return String(s.name).replace(/\s*\(.*\)\s*$/,'')}catch(e){}return String(id||'')};
+const NUDGE=['جلسة دراسة قصيرة اليوم تكفي 🌱 ابدأ بخطوة صغيرة','وقتك الهادئ للدراسة حان 📚 عشر دقائق تصنع فرقاً','نورك ينتظرك ✨ راجع درساً واحداً فقط','لا بأس، ابدأ الآن بدرس خفيف وبارك الله فيك 💚'];
+const TITLE='دراسة حول العالم';
+const examMsg=(x)=>({title:'غداً امتحان '+subName(x.s)+' 📝',text:'راجع دروسك بهدوء ونَم مبكراً. بالتوفيق إن شاء الله'+(x.tm?' · الساعة '+x.tm:'')});
+/* the list of notifications that should exist from now on */
+function planned(){const c=cfg(),now=Date.now(),t0=new Date(),L=[];
+ if(c.st.on)for(let d=0;d<7;d++){const day=addDays(t0,d),w=atDay(day,c.st.t).getTime();if(w<=now+5000)continue;if(d===0&&studiedOn(ymd(day)))continue;
+  L.push({id:'n38@'+ymd(day),when:w,title:TITLE,text:NUDGE[(day.getDate()+day.getMonth())%NUDGE.length]})}
+ if(c.ex.on)((S.plan&&S.plan.exams)||[]).forEach(x=>{if(!x||!/^\d{4}-\d{2}-\d{2}$/.test(String(x.d||'')))return;const [y,m,d]=x.d.split('-').map(Number),eve=atDay(new Date(y,m-1,d-1),c.ex.t).getTime();
+  if(eve<=now+5000||eve>now+60*864e5)return;const g=examMsg(x);L.push({id:'x38@'+(x.id||x.s)+'@'+x.d,when:eve,title:g.title,text:g.text})});
+ return L.sort((a,b)=>a.when-b.when).slice(0,60)}
+function syncNative(){if(!hasAlarm())return;try{
+ let old=[];try{old=JSON.parse(lsr('fx38.al')||'[]')}catch(e){}old.forEach(i=>{try{AndroidNotif.cancelAt(i)}catch(e){}});
+ const L=planned();L.forEach(u=>AndroidNotif.scheduleAt(u.id,u.when,u.title,u.text));lsw('fx38.al',JSON.stringify(L.map(u=>u.id)))}catch(e){console.warn('fx38',e)}}
+function notify(title,text){
+ try{if(window.AndroidNotif){AndroidNotif.show(title,text);return 'native'}}catch(e){}
+ try{if('Notification' in window&&Notification.permission==='granted'){new Notification(title,{body:text,icon:'icon.png'});return 'system'}}catch(e){}
+ try{toast('🔔 '+title+' — '+text,8000)}catch(e){}return 'toast'}
+function askPerm(){try{if(window.AndroidNotif){AndroidNotif.ask();return}}catch(e){}try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
+/* in-app timer (Windows app, browsers, and an APK too old to schedule alarms): one message per day / per exam, with catch-up when the app is opened late */
+function tick(){if(hasAlarm())return;const c=cfg(),now=new Date(),k=ymd(now);let f={};try{f=JSON.parse(lsr('fx38.fired')||'{}')}catch(e){}let ch=0;
+ if(c.st.on&&!f['n@'+k]&&now>=atDay(now,c.st.t)&&now<=atDay(now,'21:30')){f['n@'+k]=1;ch=1;if(!studiedOn(k))notify(TITLE,NUDGE[(now.getDate()+now.getMonth())%NUDGE.length])}
+ if(c.ex.on&&now>=atDay(now,c.ex.t))((S.plan&&S.plan.exams)||[]).forEach(x=>{if(!x||!x.d)return;const tm=addDays(now,1);if(x.d!==ymd(tm))return;const key='x@'+(x.id||x.s)+'@'+x.d;if(f[key])return;f[key]=1;ch=1;const g=examMsg(x);notify(g.title,g.text)});
+ Object.keys(f).forEach(q=>{const d=q.split('@').pop();if(/^\d{4}-/.test(d)&&d<ymd(addDays(now,-3))){delete f[q];ch=1}});
+ if(ch)lsw('fx38.fired',JSON.stringify(f))}
+let sig='';function check(force){try{const s=JSON.stringify([cfg(),(S.plan&&S.plan.exams)||[],studiedOn(ymd(new Date())),ymd(new Date())]);if(force||s!==sig){sig=s;syncNative()}tick()}catch(e){console.warn('fx38',e)}}
+/* the settings pop-up */
+function open(){const c=cfg();
+ const note=hasAlarm()?'📱 تصلك التذكيرات حتى لو كان التطبيق مغلقاً، وتُجدَّد كل مرة تفتح فيها التطبيق (أسبوعاً كاملاً قدّام).':isDesktop()?'🖥️ تظهر التذكيرات كإشعارات ويندوز عندما يكون التطبيق مفتوحاً (يكفي أن يكون مصغّراً). إن أغلقتَه تماماً لن تصل.':'🌐 تظهر التذكيرات عندما تكون الصفحة مفتوحة. للتذكيرات مع إغلاق التطبيق استعمل تطبيق الأندرويد.';
+ const row=(k,ic,ti,de)=>'<div class="card" style="margin:8px 0;padding:12px"><label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="rm-'+k+'" '+(c[k].on?'checked':'')+' style="margin-top:4px"><span><b>'+ic+' '+ti+'</b><br><small class="muted">'+de+'</small></span></label><div class="row" style="gap:8px;margin-top:8px;align-items:center"><label for="rm-'+k+'-t">الوقت</label><input type="time" id="rm-'+k+'-t" value="'+c[k].t+'" '+(c[k].on?'':'disabled')+'></div></div>';
+ const d=openModal('<div class="rm38"><h2>🔔 التذكيرات</h2><p class="muted" style="margin:0 0 6px">أنت من يقرّر: كلها مطفأة حتى تشغّلها، وتقدر تطفئها بأي وقت.</p>'
+  +row('st','🌱','تذكير الدراسة اللطيف','رسالة واحدة في اليوم بالوقت الذي تختاره، وتصلك فقط إن لم تدرس اليوم بعد.')
+  +row('ex','📝','تذكير الامتحان','رسالة واحدة في مساء اليوم السابق لكل امتحان تضيفه في المنظّم أو التقويم.')
+  +'<p class="muted" id="rm-n" style="margin:8px 0">'+note+'</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="rm-test">جرّب إشعاراً الآن</button></div><p class="muted" id="rm-m" style="margin:8px 0 0"></p></div>',{wide:true});
+ const m=$('rm-m'),perm=()=>{try{if(!window.AndroidNotif&&'Notification' in window&&Notification.permission==='denied')m.textContent='⚠️ الإشعارات محجوبة في هذا المتصفح/التطبيق، فسيظهر التذكير داخل الصفحة فقط.'}catch(e){}};
+ ['st','ex'].forEach(k=>{const cb=$('rm-'+k),tm=$('rm-'+k+'-t');
+  cb.onchange=()=>{c[k].on=cb.checked?1:0;tm.disabled=!cb.checked;if(cb.checked){askPerm();if(k==='st'){try{if(window.fxNotif)fxNotif.set(false)}catch(e){}
+    /* switched on after today's time: the first message is tomorrow's, not an immediate one */
+    try{const now=new Date();if(now>=atDay(now,c.st.t)){let f={};try{f=JSON.parse(lsr('fx38.fired')||'{}')}catch(e){}f['n@'+ymd(now)]=1;lsw('fx38.fired',JSON.stringify(f))}}catch(e){}}}try{save()}catch(e){}check(true);perm();m.textContent=cb.checked?'✅ فُعّل. يمكنك تغيير الوقت أو الإطفاء متى شئت.':'تم الإطفاء.'};
+  tm.onchange=()=>{if(!/^\d{2}:\d{2}$/.test(tm.value))return;c[k].t=tm.value;try{save()}catch(e){}check(true);m.textContent='✅ حُفظ الوقت '+tm.value}});
+ $('rm-test').onclick=()=>{askPerm();const r=notify(TITLE,'هكذا ستصلك تذكيراتك 🔔');m.textContent=r==='toast'?'ظهر التنبيه داخل الصفحة لأن إشعارات النظام غير مفعّلة.':'أُرسل الإشعار.'};
+ perm()}
+/* entry points: the old reminder row in the المظهر pop-up and the organizer's planning section */
+function inject(){const old=$('fxp-n');if(old&&!$('fxp-rm38')){const row=old.closest('.fx-row');if(row){const b=document.createElement('div');b.className='fx-row';b.innerHTML='<button type="button" class="btn" id="fxp-rm38" style="width:100%">🔔 التذكيرات (الدراسة والامتحانات)</button>';b.firstChild.onclick=()=>{const p=$('fx-pop');if(p)p.remove();open()};row.replaceWith(b)}}
+ const g=$('tl-gl');if(g&&!$('tl-rm')){const b=document.createElement('button');b.type='button';b.className='btn';b.id='tl-rm';b.textContent='🔔 التذكيرات';b.onclick=()=>{try{open()}catch(e){console.warn(e);toast('غير متاح الآن')}};g.after(b)}}
+let raf=0;new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;try{inject()}catch(e){}})}).observe(document.body,{childList:true,subtree:true});inject();
+try{const FS=window.fxStudied;window.fxStudied=function(){const r=FS.apply(this,arguments);setTimeout(()=>check(),50);return r}}catch(e){console.warn('fx38 hook',e)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+setInterval(()=>check(),30000);setTimeout(()=>check(true),1500);
+window.fxRem={open,check,planned,notify};
+})();
+</script>
+<script>
+/* ===== fx39 (v1.76.0; last inline block) — © Um Al-bnaeen Basim. "صفحة ولي الأمر":
+   the student makes a share code (26 random letters/digits, S.par39 = {code,at}); the app keeps ONE small summary document parentShares/<code> up to date
+   (Net.saveParent): study minutes today and in the last 7 days, streak, level, upcoming exams (subject name + date). Nothing else: no name, email, grade, notes, messages or marks.
+   The parent opens parent.html#<code> (no sign-in; it reads that one document). The student revokes any time = the document is deleted (Net.delParent), or makes a new code.
+   Rules: firestore.rules.phase5 (get by exact code only, list closed, only the owner writes/deletes). Replaces the old "رابط للأهل" (fxMore.parentLink), whose snapshot sat inside the URL. ===== */
+(function(){
+if(window.__fx39)return;window.__fx39=1;
+const $=id=>document.getElementById(id);
+const BASE='https://bassim32.github.io/study-world/parent.html#';
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+let uid=null,busy=false,lastPush=0,timer=0,lastErr='';
+try{if(Net.configured())Net.onAuth(u=>{uid=u&&u.uid||null;if(uid&&S.par39&&S.par39.code)setTimeout(()=>push(true),3000)})}catch(e){}
+const subName=id=>{try{const s=subjectsFor(S.profile.grade).find(x=>x.id===id);if(s)return String(s.name).replace(/\s*\(.*\)\s*$/,'')}catch(e){}return String(id||'')};
+const mkCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',b=new Uint8Array(26*2);crypto.getRandomValues(b);let o='',i=0;while(o.length<26){const x=b[i++];if(i>=b.length){crypto.getRandomValues(b);i=0}if(x<A.length*4)o+=A[x%A.length]}return o};
+/* exactly what the parent page is allowed to show */
+function summary(){const t=new Date(),days=[];
+ for(let i=6;i>=0;i--){const k=ymd(new Date(t.getFullYear(),t.getMonth(),t.getDate()-i));days.push((S.log||[]).filter(x=>x&&x.d===k).reduce((a,x)=>a+(+x.m||0),0))}
+ let st=0;try{st=+__fxh.streak()||0}catch(e){}
+ let lv={i:0,name:'',ic:''};try{lv=fx33.lvl(fx33.nur())}catch(e){}
+ const today=ymd(t),ex=((S.plan&&S.plan.exams)||[]).filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.d||''))&&x.d>=today).sort((a,b)=>a.d<b.d?-1:1).slice(0,6).map(x=>({s:subName(x.s),d:x.d}));
+ return{v:1,upd:Date.now(),today:Math.round(days[6]),week:Math.round(days.reduce((a,b)=>a+b,0)),days:days.map(Math.round),streak:st,lv:lv.i|0,ln:String(lv.name||'').slice(0,20),li:String(lv.ic||'').slice(0,8),exams:ex}}
+async function push(force){const p=S.par39;if(!p||!p.code||!uid||busy)return false;if(!force&&Date.now()-lastPush<20000)return false;
+ busy=true;try{await Net.saveParent(p.code,Object.assign({uid},summary()));lastPush=Date.now();lastErr='';return true}
+ catch(e){lastErr=String((e&&(e.code||e.message))||e);return false}finally{busy=false}}
+const later=()=>{if(timer)return;timer=setTimeout(()=>{timer=0;push(false)},15000)};
+async function create(){if(!Net.configured||!Net.configured()||!uid)throw new Error('سجّل الدخول بحسابك أولاً لإنشاء رابط الأهل.');
+ const code=mkCode();S.par39={code,at:Date.now()};try{save()}catch(e){}
+ const ok=await push(true);if(!ok){S.par39=null;try{save()}catch(e){}throw new Error(/permission/i.test(lastErr)?'قواعد Firebase الجديدة (phase5) لم تُنشر بعد، فلا يمكن إنشاء الرابط الآن.':'تعذّر إنشاء الرابط الآن ('+lastErr+'). تأكد من الاتصال وحاول مرة أخرى.')}}
+async function revoke(){const p=S.par39;if(!p||!p.code)return;
+ try{await Net.delParent(p.code)}catch(e){const c=String((e&&(e.code||e.message))||e);if(!/not-found|NOT_FOUND/i.test(c))throw new Error('تعذّر إلغاء الرابط الآن ('+c+'). تأكد من الاتصال وحاول مرة أخرى.')}
+ S.par39=null;try{save()}catch(e){}}
+function open(){
+ const p=S.par39,link=p&&p.code?BASE+p.code:'';
+ const sm=summary();
+ const seen=()=>'<details style="margin:8px 0"><summary class="muted" style="cursor:pointer">ماذا يرى وليّ الأمر بالضبط؟</summary><ul style="margin:6px 0">'
+  +'<li>دقائق الدراسة اليوم: <b>'+sm.today+'</b> ولآخر 7 أيام: <b>'+sm.week+'</b></li><li>السلسلة: <b>'+sm.streak+'</b> يوماً</li><li>المستوى: <b>'+esc(sm.li+' '+sm.ln)+'</b></li>'
+  +'<li>الامتحانات القادمة: '+(sm.exams.length?sm.exams.map(x=>'<b>'+esc(x.s)+'</b> ('+esc(x.d)+')').join('، '):'لا يوجد')+'</li></ul><p class="muted" style="margin:0">لا يرى اسمك ولا بريدك ولا رسائلك ولا ملاحظاتك ولا درجاتك، ولا يقارنك بأحد.</p></details>';
+ const d=openModal('<div class="par39"><h2>👪 صفحة ولي الأمر</h2><p class="muted" style="margin:0 0 8px">أنشئ رابطاً خاصاً تعطيه لوليّ أمرك ليرى ملخّص دراستك (الدقائق، السلسلة، المستوى، الامتحانات القادمة). الرابط لك أنت: تقدر تلغيه بأي وقت.</p>'
+  +(link?'<div class="card" style="padding:12px"><b>✅ الرابط فعّال</b><input id="pr-l" readonly dir="ltr" value="'+esc(link)+'" style="width:100%;margin:8px 0;font-size:.85rem"><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn primary" id="pr-c">📋 نسخ الرابط</button><button class="btn" id="pr-s">📤 مشاركة</button></div></div>'
+    +seen()+'<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" id="pr-n">🔁 رابط جديد (يُلغي القديم)</button><button class="btn" id="pr-x" style="color:var(--bad,#c8463c)">⛔ إلغاء الرابط</button></div>'
+   :seen()+'<button class="btn primary big" id="pr-mk" style="width:100%;margin-top:6px">إنشاء رابط لوليّ الأمر</button>')
+  +'<p class="muted" id="pr-m" style="margin:8px 0 0"></p></div>',{wide:true});
+ const m=$('pr-m'),say=t=>{if(m)m.textContent=t};
+ const redo=()=>{try{closeModal()}catch(e){}setTimeout(open,50)};
+ const mk=$('pr-mk');if(mk)mk.onclick=async()=>{mk.disabled=true;say('…أجهّز الرابط');try{await create();redo()}catch(e){say(e.message);mk.disabled=false}};
+ const c=$('pr-c');if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(link);say('✅ نُسخ الرابط')}catch(e){const i=$('pr-l');i.select();say('حدّد الرابط وانسخه يدوياً')}};
+ const s=$('pr-s');if(s)s.onclick=async()=>{try{if(navigator.share)await navigator.share({title:'تقرير دراستي',text:'رابط لمتابعة دراستي',url:link});else{await navigator.clipboard.writeText(link);say('✅ نُسخ الرابط')}}catch(e){}};
+ const x=$('pr-x');if(x)x.onclick=async()=>{if(!confirm('إلغاء الرابط؟ لن يستطيع وليّ أمرك فتحه بعد الآن.'))return;x.disabled=true;say('…ألغي الرابط');try{await revoke();say('✅ أُلغي الرابط');setTimeout(redo,700)}catch(e){say(e.message);x.disabled=false}};
+ const n=$('pr-n');if(n)n.onclick=async()=>{if(!confirm('سيتوقف الرابط القديم عن العمل. متابعة؟'))return;n.disabled=true;say('…أجهّز رابطاً جديداً');try{await revoke();await create();redo()}catch(e){say(e.message);n.disabled=false}}}
+/* keep the summary fresh while a link exists */
+try{const FS=window.fxStudied;window.fxStudied=function(){const r=FS.apply(this,arguments);later();return r}}catch(e){console.warn('fx39 hook',e)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.par39&&S.par39.code&&Date.now()-lastPush>6e5)push(true)});
+window.fxMore=window.fxMore||{};window.fxMore.parentLink=open;window.fxParent={open,summary,push,revoke,create};
 })();
 </script>
 
