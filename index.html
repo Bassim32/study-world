@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.87.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})});setInterval(()=>r.update().catch(()=>{}),36e5);let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.88.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})});setInterval(()=>r.update().catch(()=>{}),36e5);let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com https://shamela.ws https://*.shamela.ws https://imamhussain.org https://*.imamhussain.org https://alkafeel.net https://*.alkafeel.net https://rafed.net https://*.rafed.net https://archive.org https://*.archive.org https://openstax.org https://*.openstax.org https://libretexts.org https://*.libretexts.org; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -3541,7 +3541,24 @@ window.fxTB={open,review,due:()=>dueList().length,count:()=>store().length};
 .fz-float .fz-pct{min-width:46px;font-size:.85rem}
 .fz-role{position:relative;order:1;flex:none;z-index:6;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-start;padding:2px 10px;background:var(--surface2,#e9eff0);border-bottom:1px solid var(--line,#0002);color:var(--ink,#1b2b2e);font-size:.78rem;line-height:1.2;direction:rtl}
 .fz-role .btn{min-height:26px!important;padding:0 10px!important;font-size:.76rem!important}
-.zm-present>.zp-bar{order:0}#fx41-bx{position:sticky!important;inset-block-start:auto!important;inset-inline-end:0!important;order:99;flex:none;width:30px;height:30px;min-height:0;padding:0!important;margin-inline-start:auto;border-radius:50%!important;font-size:.95rem;line-height:1;box-shadow:none!important;display:inline-flex;align-items:center;justify-content:center}.zm-present>.zp-stage{order:2}
+.zm-present>.zp-bar{order:0}.zm-present>.zp-bar{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:2px!important;padding:0!important;overflow:visible!important;position:relative;order:0}
+.zp-bar>:not(.fz-tt):not(.fz-r2):not(.fz-tp){display:none!important}
+.fz-tt{display:flex;align-items:center;gap:6px;padding:4px 8px 0;min-width:0}
+.zp-bar .fz-tt .zp-name{flex:1 1 auto!important;max-width:none!important;min-width:0;font-size:.74rem;font-weight:600;line-height:1.25;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;cursor:pointer;text-overflow:ellipsis}
+.zp-bar .fz-tt .zp-name.open{-webkit-line-clamp:unset;display:block}
+#fx41-bx{position:static!important;flex:none;width:26px;height:26px;min-height:0;padding:0!important;margin:0;border-radius:50%!important;font-size:.85rem;line-height:1;box-shadow:none!important;display:inline-flex;align-items:center;justify-content:center}
+.fz-r2{display:flex;align-items:center;flex-wrap:wrap;gap:4px 5px;padding:2px 6px 4px;direction:rtl}
+.fz-nav{display:flex;align-items:center;gap:3px;white-space:nowrap;direction:rtl}
+.fz-nav>span{display:inline-flex;align-items:center;gap:3px;font-size:.82rem}
+.zm .zp-bar .fz-nav input[type=number]{width:40px!important;min-width:0!important;max-width:40px!important;min-height:28px!important;padding:0 2px!important;font-size:.85rem;text-align:center}
+.fz-nav>span{direction:ltr}
+.zp-bar .fz-nav .btn{min-height:28px;min-width:26px;padding:0 4px}
+.zp-bar .fz-tb{min-height:28px;padding:0 7px;font-size:.74rem;white-space:nowrap}
+.fz-tp{position:absolute;z-index:9;top:100%;inset-inline:6px;display:flex!important;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;background:var(--surface,#fff);border:1px solid var(--line,#0002);border-radius:12px;box-shadow:0 6px 20px #0003}
+.fz-tp[hidden]{display:none!important}
+.fz-tp .zp-pen{display:flex!important;flex-wrap:wrap;gap:8px;align-items:center}
+.fz-r2 .fz-role{margin-inline-start:auto;padding:0;border:0;background:none;order:0;flex-wrap:nowrap;white-space:nowrap;font-size:.66rem;gap:3px}
+.fz-r2 .fz-role .btn{min-height:24px!important;padding:0 7px!important;font-size:.68rem!important}.zm-present>.zp-stage{order:2}
 .fz-role .btn,.fz-pop .btn{min-height:32px;padding:2px 10px;border-radius:999px;background:#34363a;border:none;color:#f2f3f5;font-size:.82rem}
 .fz-role .btn{background:var(--accent-soft,#d4eceb);color:var(--accent,#0e7c86)}
 .fz-pop{position:absolute;top:44px;right:10px;left:auto;z-index:7;display:flex;flex-direction:column;gap:5px;max-height:45%;overflow:auto;padding:8px;background:rgba(20,21,23,.97);border:1px solid #ffffff2a;border-radius:14px;color:#f2f3f5;min-width:170px;direction:rtl}
@@ -3715,9 +3732,9 @@ function refreshRole(){
  const sh=document.getElementById('g-shared');if(!sh)return;
  const old=sh.querySelector('.fz-role');
  if(!SH||!SH.fid||String(SH.fid).startsWith('board')){if(old)old.remove();return}
- let r=old;if(!r){r=document.createElement('div');r.className='fz-role';sh.appendChild(r);r.onclick=roleClick}
+ let r=old;if(!r){r=document.createElement('div');r.className='fz-role';(sh.querySelector('.fz-r2')||sh).appendChild(r);r.onclick=roleClick}
  const me=isHost(),hn=SH.hn||SH.by||'المقدّم',can=!me&&(myUid()===SH.byUid||!hostOnline());
- r.innerHTML=me?'<span>🎙️ أنت المقدّم</span><button class="btn" data-r="pass">تسليم الدور</button>'
+ r.innerHTML=me?'<span>🎙️ أنت المقدّم ·</span><button class="btn" data-r="pass">تسليم الدور</button>'
   :'<span>🎙️ '+E(hn)+'</span>'+(free?'<button class="btn" data-r="follow">↩️ اتبع المقدّم</button>':'<button class="btn" data-r="free">🔓 تصفّح حر</button>')+(can?'<button class="btn" data-r="take">تولَّ التقديم</button>':'')}
 function roleClick(e){
  const b=e.target.closest('button');if(!b)return;const sh=document.getElementById('g-shared'),a=b.dataset.r;
@@ -3731,7 +3748,7 @@ function roleClick(e){
   const pop=document.createElement('div');pop.className='fz-pop';
   pop.innerHTML=list.length?'<b>سلّم الدور إلى:</b>'+list.map(p=>'<button class="btn" data-u="'+E(p.uid)+'" data-n="'+E(p.name||'طالب')+'">'+E(p.name||'طالب')+'</button>').join(''):'<span>لا يوجد طلاب آخرون متصلون الآن</span>';
   pop.onclick=ev=>{const x=ev.target.closest('button');if(!x)return;send({host:x.dataset.u,hc:'',hn:x.dataset.n,sv:Date.now()});closePop()};
-  const rr=sh.querySelector('.fz-role');if(rr)pop.style.top=(rr.offsetTop+rr.offsetHeight+4)+'px';sh.appendChild(pop)}
+  const rr=sh.querySelector('.fz-role');if(rr)pop.style.top=(rr.getBoundingClientRect().bottom-sh.getBoundingClientRect().top+4)+'px';sh.appendChild(pop)}
 }
 function roomEnh(wrap){
  wrap.dataset.fz='1';
@@ -5244,12 +5261,27 @@ function arm(w){if(w.__fx41)return;w.__fx41=1;const o=w.querySelector('.o');if(!
  o.addEventListener('click',e=>{if(mv){e.stopImmediatePropagation();e.preventDefault();mv=false}},true)}
 addEventListener('resize',()=>{const w=document.getElementById('fx-owl');if(w)place(w)});
 /* ---- board close ---- */
+function normPage(bar){const n=bar.querySelector('#sh-n');if(!n||!n.parentElement)return;
+ n.parentElement.childNodes.forEach(t=>{if(t.nodeType===3){const v=t.data.replace(/صفحة\s*/,'').replace(/\s*من\s*/,' / ');if(v!==t.data)t.data=v}})}
 function board(){const g=document.getElementById('g-shared');if(!g||g.hidden)return;
- const nm=g.querySelector('.zp-name'),stop=g.querySelector('#sh-stop'),old=g.querySelector('#fx41-bx');
- const isB=nm&&nm.textContent.trim()==='السبورة'&&stop;
- if(!isB){if(old)old.remove();return}
- if(old)return;const b=document.createElement('button');b.type='button';b.id='fx41-bx';b.textContent='✕';b.title='إغلاق السبّورة';b.setAttribute('aria-label','إغلاق السبّورة');
- b.onclick=()=>{const s=g.querySelector('#sh-stop');if(s)s.click()};(g.querySelector('.zp-bar')||g).appendChild(b)}
+ const bar=g.querySelector('.zp-bar');if(!bar)return;
+ normPage(bar);
+ if(bar.dataset.fzt==='1'){const r2=bar.querySelector('.fz-r2'),ro=g.querySelector('.fz-role');if(r2&&ro&&ro.parentNode!==r2)r2.appendChild(ro);return}
+ const nm=bar.querySelector('.zp-name'),stop=bar.querySelector('#sh-stop'),pen=bar.querySelector('.zp-pen'),pn=bar.querySelector('#sh-n'),pv=bar.querySelector('#sh-prev'),nx=bar.querySelector('#sh-next');
+ if(!nm)return;bar.dataset.fzt='1';
+ const tt=document.createElement('div');tt.className='fz-tt';tt.appendChild(nm);nm.title=nm.textContent.trim();nm.onclick=()=>nm.classList.toggle('open');
+ if(stop){const b=document.createElement('button');b.type='button';b.id='fx41-bx';b.textContent='✕';b.title='إيقاف المشاركة / إغلاق';b.setAttribute('aria-label','إغلاق');
+  b.onclick=()=>{const s=g.querySelector('#sh-stop');if(s)s.click()};tt.appendChild(b)}
+ const r2=document.createElement('div');r2.className='fz-r2';
+ if(pn&&pv&&nx){const nav=document.createElement('div');nav.className='fz-nav';nav.append(pv,pn.parentElement,nx);r2.appendChild(nav)}
+ let tp=null;
+ if(pen){const tb=document.createElement('button');tb.type='button';tb.className='btn fz-tb';tb.textContent='✏️ أدوات';
+  tp=document.createElement('div');tp.className='fz-tp';tp.hidden=true;tp.appendChild(pen);
+  tb.onclick=e=>{e.stopPropagation();tp.hidden=!tp.hidden};
+  document.addEventListener('click',e=>{if(!tp.hidden&&!tp.contains(e.target)&&e.target!==tb)tp.hidden=true});
+  r2.appendChild(tb)}
+ const ro=g.querySelector('.fz-role');if(ro)r2.appendChild(ro);
+ bar.append(tt,r2);if(tp)bar.appendChild(tp)}
 function tick(){const w=document.getElementById('fx-owl');if(w)arm(w);board()}
 try{new MutationObserver(tick).observe(document.body,{childList:true,subtree:true})}catch(e){}
 tick();
