@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1700,height:860},deviceScaleFactor:1.2});await p.goto('file:///home/user/study-world/mockup/mock.html');await p.waitForTimeout(500);await p.screenshot({path:'/home/user/study-world/mockup/room-mockup.png'});await b.close()})()
