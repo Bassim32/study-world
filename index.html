@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.80.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.81.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com https://shamela.ws https://*.shamela.ws https://imamhussain.org https://*.imamhussain.org https://alkafeel.net https://*.alkafeel.net https://rafed.net https://*.rafed.net https://archive.org https://*.archive.org https://openstax.org https://*.openstax.org https://libretexts.org https://*.libretexts.org; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -2920,7 +2920,7 @@ function photoSolve(){
  window.fxZ.gestures(w,zc,{onpin:()=>{try{w.dispatchEvent(new PointerEvent('pointercancel',{bubbles:true}))}catch(e){}}});
  w.addEventListener('scroll',drawSel,{passive:true});
  $('ps-zb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='m')zc.set(zc.z/1.25);else if(a==='p')zc.set(zc.z*1.25);else zc.fit()};
- if(chat&&chat.file)loadImg(chat.file);
+ if(chat&&chat.file)(chat.file.type==='application/pdf'||/\.pdf$/i.test(chat.file.name||'')?loadPdf:loadImg)(chat.file);
  /* ---- solve ---- */
  const O=()=>$('ps-o'),status=t=>{O().innerHTML='<span class="muted">'+esc(t)+'</span>'};SAY=status;
  const RULES=(gn,sn,noBook)=>'أنت معلّم عراقي صبور لطالب '+gn+' في مادة «'+sn+'». الصورة المرفقة فيها سؤال الطالب.\n'+
@@ -4194,8 +4194,10 @@ window.fxLib={open:libHome,close,books:BOOKS};
 /* ===== fx28 (v1.68.0): 📷 button in the AI helper ===== */
 .fx28-cam{flex:none;width:48px;min-height:44px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--surface2,transparent);color:inherit;font-size:1.3rem;line-height:1;cursor:pointer}
 .fx28-cam:focus-visible{outline:3px solid var(--accent,#0e7c86);outline-offset:2px}
-#fx28-menu{position:fixed;z-index:100000;display:grid;gap:6px;min-width:190px;padding:8px;border-radius:14px;border:1px solid var(--line);background:var(--bg,#fff);color:var(--ink,inherit);box-shadow:0 8px 28px rgba(0,0,0,.28)}
-#fx28-menu button{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2,transparent);color:inherit;font:inherit;text-align:start;cursor:pointer}
+#fx28-menu{position:fixed;z-index:100000;display:grid;gap:6px;min-width:230px;padding:10px;border-radius:16px;border:1px solid var(--line);background:var(--surface,var(--bg,#fff));color:var(--ink,inherit);box-shadow:0 10px 30px rgba(0,0,0,.28)}
+#fx28-menu .fx28-t{font-weight:700;font-size:.95rem;padding:2px 4px 6px;color:var(--ink2,inherit)}
+#fx28-menu button{min-height:46px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface2,transparent);color:inherit;font:inherit;text-align:start;cursor:pointer}
+#fx28-menu button:focus-visible{outline:3px solid var(--accent,#0e7c86);outline-offset:2px}
 </style>
 <script>
 /* ===== fx28 (v1.68.0) © Um Al-bnaeen Basim: "📷" next to the text box of the AI helper (المساعد الذكي).
@@ -4205,7 +4207,7 @@ window.fxLib={open:libHome,close,books:BOOKS};
 (function(){
 if(window.__fx28)return;window.__fx28=1;
 const native=()=>!!(window.AndroidNet||window.AndroidSecure);
-let back=false,peer=false,cam=null,gal=null,PEER=null;
+let back=false,peer=false,cam=null,gal=null,pdfI=null,PEER=null;
 /* "زميلك من الذكاء الاصطناعي" (assistant.js) keeps its chat in private variables, so the only way to put the grade-book solution into its conversation is through its own form:
    the question is sent like a typed message, and the next chat request it makes to the Worker is answered locally with the solution (no second AI call). */
 const F=window.fetch.bind(window);
@@ -4220,27 +4222,26 @@ window.fx28={
  peerReady:()=>!!(document.getElementById('sa-form')&&document.getElementById('sa-in'))&&!peerBusy(),
  peerSend:(text,sol)=>{const f=document.getElementById('sa-form'),i=document.getElementById('sa-in');if(!f||!i||peerBusy())return false;
   PEER={sol:String(sol),t:Date.now()};i.value=text;if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));return true}};
-const mk=c=>{const i=document.createElement('input');i.type='file';i.accept='image/*';if(c)i.setAttribute('capture','environment');i.hidden=true;i.tabIndex=-1;
+const mk=c=>{const i=document.createElement('input');i.type='file';i.accept=c==='pdf'?'application/pdf,.pdf':'image/*';if(c===true)i.setAttribute('capture','environment');i.hidden=true;i.tabIndex=-1;
  i.onchange=()=>{const f=i.files[0];i.value='';if(f)go(f)};document.body.appendChild(i);return i};
 function go(f){try{if(window.fxMore&&fxMore.photoSolveChat){fxMore.photoSolveChat(f,back,peer);return}}catch(e){console.warn(e)}try{toast('تعذّر فتح حلّ المسائل')}catch(e){}}
 function closeMenu(){const m=document.getElementById('fx28-menu');if(m)m.remove()}
 function menu(btn){closeMenu();const m=document.createElement('div');m.id='fx28-menu';m.setAttribute('role','menu');
- m.innerHTML='<button type="button" role="menuitem" data-k="c">📷 التقاط صورة</button><button type="button" role="menuitem" data-k="g">🖼️ من المعرض</button>';
+ m.setAttribute('aria-label','إضافة ملف أو صورة');m.innerHTML='<div class="fx28-t">إضافة ملف أو صورة</div><button type="button" role="menuitem" data-k="c">📷 التقاط صورة</button><button type="button" role="menuitem" data-k="g">🖼️ من المعرض</button><button type="button" role="menuitem" data-k="p">📄 ملف PDF</button>';
  document.body.appendChild(m);const r=btn.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;
  m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';m.style.top=Math.max(8,r.top-h-8)+'px';
- m.onclick=e=>{const b=e.target.closest('button');if(!b)return;closeMenu();(b.dataset.k==='c'?(cam=cam||mk(true)):(gal=gal||mk(false))).click()};
- const f=m.querySelector('button');if(f)f.focus()}
+ m.onclick=e=>{const b=e.target.closest('button');if(!b)return;closeMenu();(b.dataset.k==='c'?(cam=cam||mk(true)):b.dataset.k==='p'?(pdfI=pdfI||mk('pdf')):(gal=gal||mk(false))).click()};
+ const f=m.querySelector('button[data-k]');if(f)f.focus()}
 document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('.fx28-cam');
  if(!b){if(!(e.target&&e.target.closest&&e.target.closest('#fx28-menu')))closeMenu();return}
  e.preventDefault();
  peer=!!b.closest('#sa-form');
  try{if(peer?peerBusy():(typeof AI==='object'&&AI&&AI.busy)){toast('انتظر انتهاء الردّ الحالي');return}}catch(x){}
  back=!peer&&!!b.closest('#modal');
- if(native()){(cam=cam||mk(true)).click();return}
  menu(b)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 function inject(){document.querySelectorAll('.ai-form,#sa-form').forEach(f=>{if(f.querySelector('.fx28-cam'))return;const send=f.querySelector('button');if(!send)return;
- const b=document.createElement('button');b.type='button';b.className='fx28-cam';b.title='صوّر سؤالك';b.setAttribute('aria-label','صوّر سؤالك لحلّه من كتاب صفك');b.textContent='📷';f.insertBefore(b,send)})}
+ const b=document.createElement('button');b.type='button';b.className='fx28-cam';b.title='إضافة ملف أو صورة';b.setAttribute('aria-label','إضافة ملف أو صورة');b.textContent='📷';f.insertBefore(b,send)})}
 try{new MutationObserver(inject).observe(document.body,{childList:true,subtree:true})}catch(e){}
 inject();
 })();
