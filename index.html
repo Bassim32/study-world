@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.76.3"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.77.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com https://shamela.ws https://*.shamela.ws https://imamhussain.org https://*.imamhussain.org https://alkafeel.net https://*.alkafeel.net https://rafed.net https://*.rafed.net https://archive.org https://*.archive.org https://openstax.org https://*.openstax.org https://libretexts.org https://*.libretexts.org; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -1168,7 +1168,7 @@ function runExam(root,qs,mins,sub){
  const draw=()=>{const q=qs[i];root.innerHTML=`<div class="row" style="justify-content:space-between"><b>سؤال ${i+1} / ${qs.length}</b><span class="pill" id="xm-t">⏱️ ${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}</span></div><h3 style="margin:10px 0">${esc(q.q)}</h3><div style="display:grid;gap:8px" id="xm-o">${q.o.map((o,k)=>`<button class="btn ${A[i]===k?'primary':''}" data-o="${k}">${esc(o)}</button>`).join('')}</div><div class="row" style="margin:12px 0;gap:4px;flex-wrap:wrap">${qs.map((_,k)=>`<button class="btn ${k===i?'primary':''}" data-g="${k}" style="min-width:34px;padding:4px 8px;${A[k]>=0&&k!==i?'opacity:.6':''}">${k+1}</button>`).join('')}</div><div class="row" style="justify-content:space-between"><button class="btn" id="xm-p" ${i?'':'disabled'}>→ السابق</button>${i<qs.length-1?'<button class="btn" id="xm-nx">التالي ←</button>':'<button class="btn primary" id="xm-fin">✅ تسليم الامتحان</button>'}</div>`;
   $('xm-o').onclick=e=>{const b=e.target.closest('[data-o]');if(b){A[i]=+b.dataset.o;draw()}};
   root.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{i=+b.dataset.g;draw()});
-  $('xm-p').onclick=()=>{i--;draw()};const nx=$('xm-nx');if(nx)nx.onclick=()=>{i++;draw()};const fn=$('xm-fin');if(fn)fn.onclick=()=>{const un=A.filter(x=>x<0).length;if(!un||confirm('بقيت '+un+' أسئلة بلا إجابة. تسليم؟'))finish()}};
+  $('xm-p').onclick=()=>{i--;draw()};const nx=$('xm-nx');if(nx)nx.onclick=()=>{i++;draw()};const fn=$('xm-fin');if(fn)fn.onclick=()=>{const un=A.filter(x=>x<0).length;if(!un)finish();else fxAsk('بقيت '+un+' أسئلة بلا إجابة. تسليم؟',{ok:'تسليم',cancel:'ارجع للأسئلة',danger:false}).then(y=>{if(y)finish()})}};
  const tm=setInterval(()=>{if(!$('xm-t')&&!done){clearInterval(tm);return}left--;const t=$('xm-t');if(t)t.textContent='⏱️ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(Math.max(0,left)%60).padStart(2,'0');if(left<=0)finish()},1000);
  draw();
 }
@@ -1698,7 +1698,7 @@ function ttOpen(){
  const d=openModal(`<h2>🗓️ جدول الحصص</h2><p class="muted">اكتب مادة كل حصة (الأحد إلى الخميس). تظهر حصص اليوم في الصفحة الرئيسية، وتُحسب مواد الغد في خطتك الأسبوعية.</p><datalist id="tt-sub">${window.fx20?fx20.opts():subs.map(x=>`<option value="${esc(x)}">`).join('')}</datalist><div style="overflow-x:auto"><table id="tt-t" style="border-collapse:collapse;min-width:640px;width:100%;text-align:center"><thead><tr><th style="border:1px solid var(--line);padding:4px;font-size:.75rem">اليوم / الحصة</th>${PER.map(p=>`<th style="border:1px solid var(--line);padding:4px;font-size:.78rem;background:color-mix(in srgb,var(--accent,#7c5cff) 12%,transparent)">${p}</th>`).join('')}</tr></thead><tbody>${DAYS.map((n,i)=>`<tr><th style="border:1px solid var(--line);padding:4px;font-size:.85rem;background:color-mix(in srgb,var(--accent,#7c5cff) 12%,transparent)">${n}</th>${PER.map((_,k)=>`<td style="border:1px solid var(--line);padding:0"><input list="tt-sub" data-i="${i}" data-k="${k}" value="${esc(T[i][k])}" style="width:100%;min-width:78px;border:0;background:transparent;text-align:center;font-size:.85rem;padding:9px 3px"></td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="row" style="margin-top:10px;gap:6px;flex-wrap:wrap"><button class="btn primary" id="tt-img">🖼️ حفظ كصورة</button><button class="btn" id="tt-ph">📷 استورد من صورة</button><button class="btn" id="tt-ex">📋 مثال جاهز</button><button class="btn" id="tt-cl">🗑 مسح</button></div><div id="tt-imp" style="margin-top:8px"></div>`,{wide:true});
  d.addEventListener('input',e=>{const t=e.target.closest('input[data-i]');if(t){tt()[+t.dataset.i][+t.dataset.k]=t.value.trim();save();refreshLine()}});
  $('tt-ex').onclick=()=>{S.tt=EX.map(r=>r.slice());save();closeModal();ttOpen();refreshLine()};
- $('tt-cl').onclick=()=>{if(confirm('مسح الجدول بالكامل؟')){S.tt=emptyTT();save();closeModal();ttOpen();refreshLine()}};
+ $('tt-cl').onclick=()=>{fxAsk('مسح الجدول بالكامل؟',{ok:'مسح'}).then(y=>{if(y){S.tt=emptyTT();save();closeModal();ttOpen();refreshLine()}})};
  $('tt-img').onclick=ttPng;
  $('tt-ph').onclick=()=>{$('tt-imp').innerHTML='<div class="row" style="gap:6px;flex-wrap:wrap;align-items:center"><input id="tt-f" type="file" accept="image/*"><select id="tt-r"><option value="0">الصورة مستقيمة</option><option value="90">أدرها 90° (عكس عقارب الساعة)</option><option value="-90">أدرها 90° (مع عقارب الساعة)</option></select><button class="btn primary" id="tt-go">اقرأ الجدول</button></div><p class="muted" id="tt-m">صوّر جدولك أو اختر صورة. إن كانت مقلوبة جانباً فاختر التدوير المناسب.</p>';
   $('tt-go').onclick=async()=>{const f=$('tt-f').files[0],m=$('tt-m');if(!f){m.textContent='اختر صورة أولاً';return}if(!window.saImg){m.textContent='غير متاح الآن';return}
@@ -1827,8 +1827,8 @@ function render(body){
   body.addEventListener('input',e=>{const x=e.target;if(x.matches('.tt11 td input[data-i]')){const r=tt()[+x.dataset.i];r[+x.dataset.k]=x.value.trim();paint(x.parentElement,x.value);saveSoon()}
    else if(x.matches('#tt11-lg input[type=color]')){S.ttC=S.ttC||{};S.ttC[x.dataset.k]=x.value;body.querySelectorAll('.tt11 td input').forEach(y=>{if(keyOf(y.value)===x.dataset.k)paint(y.parentElement,y.value)});saveSoon()}});
   body.addEventListener('change',e=>{if(e.target.matches('.tt11 td input[data-i]')){body.querySelectorAll('.tt11 td input').forEach(y=>paint(y.parentElement,y.value));const lg=body.querySelector('#tt11-lg');if(lg)legend(lg)}})}
- body.querySelector('#tt11-n').onchange=e=>{const m=+e.target.value;const lost=tt().some(r=>r.slice(m).some(Boolean));if(lost&&!confirm('ستُحذف المواد المكتوبة في الحصص بعد الحصة '+ORD[m-1]+'. متابعة؟')){e.target.value=N();return}tt().forEach(r=>{for(let k=m;k<r.length;k++)r[k]=''});S.ttN=m;tt();save();render(body)};
- body.querySelector('#tt11-cl').onclick=()=>{if(confirm('مسح جدول الحصص بالكامل؟')){S.tt=DAYS.map(()=>[]);save();render(body)}};
+ body.querySelector('#tt11-n').onchange=async e=>{const m=+e.target.value;const lost=tt().some(r=>r.slice(m).some(Boolean));if(lost&&!(await fxAsk('ستُحذف المواد المكتوبة في الحصص بعد الحصة '+ORD[m-1]+'. متابعة؟',{ok:'متابعة'}))){e.target.value=N();return}tt().forEach(r=>{for(let k=m;k<r.length;k++)r[k]=''});S.ttN=m;tt();save();render(body)};
+ body.querySelector('#tt11-cl').onclick=()=>{fxAsk('مسح جدول الحصص بالكامل؟',{ok:'مسح'}).then(y=>{if(y){S.tt=DAYS.map(()=>[]);save();render(body)}})};
  body.querySelector('#tt11-more').onclick=()=>{try{fxTT.open()}catch(e){return}watchPopup()};
 }
 /* [button id, label, action] — same ids and same functions as the old home cards, so behaviour (and usage stats) is unchanged */
@@ -1913,7 +1913,7 @@ async function checkPending(){const p=pend();if(!p||chk)return;chk=1;
   else if(j.id_token){const l=await idt('lookup',{idToken:j.id_token});const em=String((l.users&&l.users[0]&&l.users[0].email)||'').toLowerCase();if(em&&em===p.new.toLowerCase())changed=true}
   if(changed)done(p)}catch(e){}finally{chk=0}}
 function done(p){setPend(null);try{Net.signOut()}catch(e){}
- setTimeout(()=>{try{openModal('<h2>✅ تم تغيير الإيميل</h2><p>أصبح إيميل حسابك <b dir="ltr">'+x(p.new)+'</b>. سجّل الدخول من جديد بالإيميل الجديد وكلمة السر نفسها. بياناتك ومفتاح الاسترجاع كما هي.</p><button class="btn primary" data-close style="width:100%">تم</button>')}catch(e){alert('تم تغيير الإيميل، سجّل الدخول من جديد')}},500)}
+ setTimeout(()=>{try{openModal('<h2>✅ تم تغيير الإيميل</h2><p>أصبح إيميل حسابك <b dir="ltr">'+x(p.new)+'</b>. سجّل الدخول من جديد بالإيميل الجديد وكلمة السر نفسها. بياناتك ومفتاح الاسترجاع كما هي.</p><button class="btn primary" data-close style="width:100%">تم</button>')}catch(e){fxNote('تم تغيير الإيميل، سجّل الدخول من جديد')}},500)}
 function pendNote(f,q){const p=pend();if(!p)return;const mins=Math.max(0,Math.round((Date.now()-p.at)/60000)),old=mins>=60;
  const n=document.createElement('div');n.className='muted';n.style.cssText='border:1px dashed var(--line);border-radius:10px;padding:8px 12px;display:grid;gap:6px';
  n.innerHTML='<span>⏳ بانتظار تأكيد الرابط المرسل إلى <b dir="ltr">'+x(p.new)+'</b> (قبل '+(mins<1?'لحظات':mins+' دقيقة')+'). '+(old?'قد تكون صلاحية الرابط انتهت. ':'')+'إن فشل الرابط أو انتهت صلاحيته اضغط «أعد الإرسال».</span><span class="row"><button type="button" class="btn" id="em-re">أعد الإرسال</button><button type="button" class="btn" id="em-chk">تحقّق الآن</button></span>';
@@ -2069,7 +2069,7 @@ function build(d,anchor){
  s.querySelector('#bk-i').onclick=()=>s.querySelector('#bk-f').click();
  s.querySelector('#bk-f').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';const u=await uid();if(!f||!u)return;
   try{const j=JSON.parse(await f.text());if(!j||j.app!=='study-world'||!j.data||typeof j.data!=='object')throw 0;
-   if(!confirm('سيستبدل هذا الملف بيانات حسابك الحالية (تُحفظ نسخة من الحالية على جهازك أولاً). متابعة؟'))return;
+   if(!(await fxAsk('سيستبدل هذا الملف بيانات حسابك الحالية (تُحفظ نسخة من الحالية على جهازك أولاً). متابعة؟',{ok:'استبدال'})))return;
    try{const cur=await gt(u);if(cur)ls.s(BK(u),JSON.stringify(cur))}catch(e){}
    await sv(u,j.data);ls.d(PK(u));ls.d(SK(u));m.textContent='✅ تم الاسترجاع. سنعيد تحميل التطبيق…';setTimeout(()=>location.reload(),1200)}catch(e){m.textContent='الملف غير صالح أو تعذّر الحفظ.'}}}
 function inject(){const d=document.getElementById('dlg-body'),a=d&&d.querySelector('#fx-delacc');if(!a||d.querySelector('#fx26-bk'))return;build(d,a)}
@@ -2133,7 +2133,7 @@ function build(d,anchor){
   L.textContent='';
   items.forEach(it=>{const row=document.createElement('div');row.className='row';row.style.cssText='gap:8px;align-items:center;justify-content:space-between';
    const sp=document.createElement('span');sp.textContent=it.label;const bt=document.createElement('button');bt.type='button';bt.className='btn';bt.textContent='استرجاع';
-   bt.onclick=async()=>{if(!confirm('سيُستبدل تقدّمك الحالي بهذه النسخة ('+it.label+'). متابعة؟'))return;bt.disabled=true;
+   bt.onclick=async()=>{if(!(await fxAsk('سيُستبدل تقدّمك الحالي بهذه النسخة ('+it.label+'). متابعة؟',{ok:'استعادة'})))return;bt.disabled=true;
     try{window.__fx29nobk=1;const data=it.get();if(!data||typeof data!=='object')throw 0;
      try{const cur=await Net.getUser(u);if(cur)await putSnap(u,cur,'pre')}catch(e){}
      await Net.saveUser(u,data);try{localStorage.removeItem(__fxSync.PK(u));localStorage.removeItem(__fxSync.SK(u))}catch(e){}
@@ -2687,7 +2687,7 @@ root().addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
  const wn=t.closest('[data-w]');if(wn){const v=+wn.dataset.w;wkS=v===0?wkStart(todayN()):wkS+7*v;renderWeek();return}
  const wd=t.closest('[data-fxd]');if(wd){sel=+wd.dataset.fxd;renderWeek();renderDet();const b=$('cal-det');if(b&&b.scrollIntoView)b.scrollIntoView({behavior:'smooth',block:'nearest'});return}
  const rm=t.closest('[data-x19rm]');if(rm){const a=rm.dataset.x19rm.split('|'),k=a[0],id=a[1],L=calMap()[k]||[],i=L.findIndex(x=>String(x.id)===id);if(i<0)return;
-  if(rm.dataset.series&&!confirm('هذا حدث متكرر. سيُحذف الحدث وكل تكراراته. متابعة؟'))return;L.splice(i,1);if(!L.length)delete calMap()[k];changed()}
+  const doDel=()=>{L.splice(i,1);if(!L.length)delete calMap()[k];changed()};if(rm.dataset.series){fxAsk('هذا حدث متكرر. سيُحذف الحدث وكل تكراراته. متابعة؟',{ok:'حذف'}).then(y=>{if(y)doDel()});return}doDel()}
 },true);
 root().addEventListener('change',e=>{const s=e.target.closest&&e.target.closest('[data-x19ex]');if(s){const x=(P().exams||[])[+s.dataset.x19ex];if(!x)return;if(s.value){x.rm=+s.value;askPerm()}else delete x.rm;changed()}});
 let q=0;try{new MutationObserver(()=>{if(q)return;q=setTimeout(()=>{q=0;try{ensure()}catch(e){console.warn(e)}},40)}).observe(root(),{childList:true,subtree:true})}catch(e){}
@@ -4072,7 +4072,7 @@ async function libHome(){
  o.addEventListener('click',async ev=>{const t=ev.target.closest&&ev.target.closest('[data-a]');if(!t)return;const el=t.closest('.bk');if(!el)return;ev.preventDefault();
   const b=BY[el.dataset.id],st=el.querySelector('.st'),a=t.dataset.a;
   if(a==='read'){reader(b);return}
-  if(a==='del'){if(confirm('حذف «'+b.t+'» من جهازك؟ يمكنك تحميله مجدداً لاحقاً.')){await bDel(b.id);libHome()}return}
+  if(a==='del'){if(await fxAsk('حذف «'+b.t+'» من جهازك؟ يمكنك تحميله مجدداً لاحقاً.',{ok:'حذف'})){await bDel(b.id);libHome()}return}
   if(a==='get'){t.disabled=true;st.textContent='جارٍ التحميل… 0٪ (حجم الملف '+ar(b.mb)+' ميغابايت)';
    try{const bl=await fetchBook(b,p=>{st.textContent='جارٍ التحميل… '+ar(p)+'٪'});if(!(await isPdfBlob(bl)))throw new Error('الملف المُنزَّل ليس PDF');await bPut(b.id,{blob:bl,size:bl.size,added:Date.now()});libHome()}
    catch(e){t.disabled=false;console.warn('fx24 download',e);
@@ -5062,8 +5062,8 @@ function open(){
  const mk=$('pr-mk');if(mk)mk.onclick=async()=>{mk.disabled=true;say('…أجهّز الرابط');try{await create();redo()}catch(e){say(e.message);mk.disabled=false}};
  const c=$('pr-c');if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(link);say('✅ نُسخ الرابط')}catch(e){const i=$('pr-l');i.select();say('حدّد الرابط وانسخه يدوياً')}};
  const s=$('pr-s');if(s)s.onclick=async()=>{try{if(navigator.share)await navigator.share({title:'تقرير دراستي',text:'رابط لمتابعة دراستي',url:link});else{await navigator.clipboard.writeText(link);say('✅ نُسخ الرابط')}}catch(e){}};
- const x=$('pr-x');if(x)x.onclick=async()=>{if(!confirm('إلغاء الرابط؟ لن يستطيع وليّ أمرك فتحه بعد الآن.'))return;x.disabled=true;say('…ألغي الرابط');try{await revoke();say('✅ أُلغي الرابط');setTimeout(redo,700)}catch(e){say(e.message);x.disabled=false}};
- const n=$('pr-n');if(n)n.onclick=async()=>{if(!confirm('سيتوقف الرابط القديم عن العمل. متابعة؟'))return;n.disabled=true;say('…أجهّز رابطاً جديداً');try{await revoke();await create();redo()}catch(e){say(e.message);n.disabled=false}}}
+ const x=$('pr-x');if(x)x.onclick=async()=>{if(!(await fxAsk('إلغاء الرابط؟ لن يستطيع وليّ أمرك فتحه بعد الآن.',{ok:'إلغاء الرابط'})))return;x.disabled=true;say('…ألغي الرابط');try{await revoke();say('✅ أُلغي الرابط');setTimeout(redo,700)}catch(e){say(e.message);x.disabled=false}};
+ const n=$('pr-n');if(n)n.onclick=async()=>{if(!(await fxAsk('سيتوقف الرابط القديم عن العمل. متابعة؟',{ok:'متابعة',danger:false})))return;n.disabled=true;say('…أجهّز رابطاً جديداً');try{await revoke();await create();redo()}catch(e){say(e.message);n.disabled=false}}}
 /* keep the summary fresh while a link exists */
 try{const FS=window.fxStudied;window.fxStudied=function(){const r=FS.apply(this,arguments);later();return r}}catch(e){console.warn('fx39 hook',e)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.par39&&S.par39.code&&Date.now()-lastPush>6e5)push(true)});
@@ -5085,8 +5085,8 @@ const live=new Set();
 try{const md=navigator.mediaDevices;['getUserMedia','getDisplayMedia'].forEach(k=>{const f=md&&md[k];if(!f)return;md[k]=function(){return f.apply(md,arguments).then(st=>{try{live.add(st)}catch(e){}return st})}})}catch(e){}
 function stopAll(){live.forEach(st=>{try{st.getTracks().forEach(t=>t.stop())}catch(e){}});live.clear();
  try{document.querySelectorAll('video,audio').forEach(m=>{const st=m.srcObject;if(st&&st.getTracks)st.getTracks().forEach(t=>{try{t.stop()}catch(e){}})})}catch(e){}}
-function leave(){
- if(!confirm('هل تريد مغادرة الغرفة؟\nسيتوقف الميكروفون والكاميرا عندك.'))return;
+async function leave(){
+ if(!(await window.fxAsk('هل تريد مغادرة الغرفة؟\nسيتوقف الميكروفون والكاميرا عندك.',{ok:'مغادرة',cancel:'إلغاء'})))return;
  const b=document.getElementById('g-leave');if(!b)return;
  b.click();
  let n=0;const iv=setInterval(()=>{n++;if(!document.getElementById('g-leave')){clearInterval(iv);stopAll()}else if(n>240)clearInterval(iv)},250)}
@@ -5095,6 +5095,69 @@ function inject(){const r=document.querySelector('.zm-top-r');if(!r||r.querySele
  b.style.cssText='background:#e02828;color:#fff;font-weight:700';b.onclick=leave;r.insertBefore(b,r.firstChild)}
 try{new MutationObserver(inject).observe(document.body,{childList:true,subtree:true})}catch(e){}
 inject();
+})();
+</script>
+<style>
+/* fx41 (v1.77.0): in-app confirm / note dialog, draggable owl, board close button */
+.fx41-ov{position:fixed;inset:0;z-index:10000;background:rgba(5,15,18,.6);display:grid;place-items:center;padding:16px;animation:fx41in .18s ease both}
+.fx41-d{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:22px;width:min(420px,100%);display:grid;gap:16px;box-shadow:0 20px 60px rgba(0,0,0,.4);font-family:var(--body)}
+.fx41-d p{margin:0;line-height:1.8;font-size:1.02rem;white-space:pre-line}
+.fx41-r{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.fx41-r .btn{min-width:96px}
+.fx41-r .btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+@keyframes fx41in{from{opacity:0}to{opacity:1}}
+@media(max-width:640px){.fx41-ov{align-items:end;padding:0}.fx41-d{border-radius:26px 26px 0 0;width:100%;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}.fx41-r .btn{flex:1}}
+#fx-owl .o{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+#fx-owl.fx41-drag .o{cursor:grabbing;animation:none}
+</style>
+<script>
+/* ===== fx41 (v1.77.0; last inline block) — © Um Al-bnaeen Basim.
+   1) fxAsk(msg,{ok,cancel,danger}) -> Promise<boolean> and fxNote(msg) -> Promise: the app's own dialogs (Arabic, same design) in place of the browser's confirm/alert; window.alert is routed to fxNote.
+   2) the owl (#fx-owl) can be dragged anywhere (finger or mouse); the place is kept in localStorage 'fx41.owl' as fractions of the screen.
+   3) the room board gets a clear "✕ إغلاق السبّورة" button (it presses the board bar's own stop / hide button). ===== */
+(function(){
+if(window.__fx41)return;window.__fx41=1;
+function dlg(msg,opt){return new Promise(res=>{
+ const prev=document.activeElement,ov=document.createElement('div');ov.className='fx41-ov';ov.setAttribute('dir','rtl');
+ const d=document.createElement('div');d.className='fx41-d';d.setAttribute('role','alertdialog');d.setAttribute('aria-modal','true');
+ const p=document.createElement('p');p.textContent=msg;const r=document.createElement('div');r.className='fx41-r';
+ const ok=document.createElement('button');ok.type='button';ok.className='btn '+(opt.danger?'danger':'primary');ok.textContent=opt.ok;
+ const no=document.createElement('button');no.type='button';no.className='btn';no.textContent=opt.cancel;
+ r.appendChild(ok);if(opt.cancel)r.appendChild(no);d.appendChild(p);d.appendChild(r);ov.appendChild(d);document.body.appendChild(ov);
+ let done=false;const fin=v=>{if(done)return;done=true;document.removeEventListener('keydown',kd,true);ov.remove();try{prev&&prev.focus&&prev.focus()}catch(e){}res(v)};
+ const kd=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();fin(false)}};document.addEventListener('keydown',kd,true);
+ ok.onclick=()=>fin(true);no.onclick=()=>fin(false);ov.addEventListener('pointerdown',e=>{if(e.target===ov&&opt.cancel)fin(false)});
+ setTimeout(()=>{try{(opt.cancel?no:ok).focus()}catch(e){}},30)})}
+window.fxAsk=(m,o)=>dlg(String(m),Object.assign({ok:'متابعة',cancel:'إلغاء',danger:true},o||{}));
+window.fxNote=m=>dlg(String(m),{ok:'حسناً',cancel:'',danger:false});
+window.alert=m=>{window.fxNote(m)};
+/* ---- draggable owl ---- */
+const K='fx41.owl';
+function place(w){let q;try{q=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}if(!q)return;
+ const W=innerWidth,H=innerHeight,ow=w.querySelector('.o');const bw=ow?ow.getBoundingClientRect().width||54:54;
+ const x=Math.max(4,Math.min(W-bw-4,q.x*W)),y=Math.max(4,Math.min(H-bw-4,q.y*H));
+ const st=w.style;[['inset-inline-start','auto'],['bottom','auto'],['right','auto'],['left',x+'px'],['top',y+'px']].forEach(a=>st.setProperty(a[0],a[1],'important'))}
+function arm(w){if(w.__fx41)return;w.__fx41=1;const o=w.querySelector('.o');if(!o)return;place(w);
+ let sx,sy,ox,oy,mv=false,id=null;
+ o.addEventListener('pointerdown',e=>{if(e.button>0)return;const r=w.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;mv=false;id=e.pointerId;try{o.setPointerCapture(id)}catch(_){}});
+ o.addEventListener('pointermove',e=>{if(id===null||e.pointerId!==id)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!mv&&Math.hypot(dx,dy)<6)return;mv=true;w.classList.add('fx41-drag');
+  const bw=o.getBoundingClientRect().width,x=Math.max(4,Math.min(innerWidth-bw-4,ox+dx)),y=Math.max(4,Math.min(innerHeight-bw-4,oy+dy));
+  const st=w.style;[['inset-inline-start','auto'],['bottom','auto'],['right','auto'],['left',x+'px'],['top',y+'px']].forEach(a=>st.setProperty(a[0],a[1],'important'))});
+ const end=e=>{if(id===null||(e&&e.pointerId!==id))return;id=null;w.classList.remove('fx41-drag');
+  if(mv){const r=w.getBoundingClientRect();try{localStorage.setItem(K,JSON.stringify({x:r.left/innerWidth,y:r.top/innerHeight}))}catch(_){}}};
+ o.addEventListener('pointerup',end);o.addEventListener('pointercancel',end);
+ o.addEventListener('click',e=>{if(mv){e.stopImmediatePropagation();e.preventDefault();mv=false}},true)}
+addEventListener('resize',()=>{const w=document.getElementById('fx-owl');if(w)place(w)});
+/* ---- board close ---- */
+function board(){const g=document.getElementById('g-shared');if(!g||g.hidden)return;
+ const nm=g.querySelector('.zp-name'),stop=g.querySelector('#sh-stop'),old=g.querySelector('#fx41-bx');
+ const isB=nm&&nm.textContent.trim()==='السبورة'&&stop;
+ if(!isB){if(old)old.remove();return}
+ if(old)return;const b=document.createElement('button');b.type='button';b.id='fx41-bx';b.textContent='✕ إغلاق السبّورة';
+ b.onclick=()=>{const s=g.querySelector('#sh-stop');if(s)s.click()};g.appendChild(b)}
+function tick(){const w=document.getElementById('fx-owl');if(w)arm(w);board()}
+try{new MutationObserver(tick).observe(document.body,{childList:true,subtree:true})}catch(e){}
+tick();
 })();
 </script>
 
