@@ -5268,12 +5268,14 @@ window.fetch=function(u,o){
  return F(u,o)};
 /* ---- the pop-up ---- */
 function setup(r){if(r.dataset.fx43)return;r.dataset.fx43='1';
- const h=r.querySelector('h2'),sel=r.querySelector('#ps-s'),go=r.querySelector('#ps-go');if(!h||!sel||!go)return;
+ const h=r.querySelector('h2'),sel=r.querySelector('#ps-s'),go=r.querySelector('#ps-go'),intro=r.querySelector('h2+p.muted');if(!h||!sel||!go)return;
+ const introHtml=intro?intro.innerHTML:'';
+ const setIntro=()=>{if(!intro)return;intro.innerHTML=(r.dataset.fx43m==='explain'||r.classList.contains('fx43-other'))?introHtml.replace(/أحلّه من كتاب[\s\S]*$/,'أشرحه لك خطوة بخطوة.'):introHtml};
  /* 1) حل | شرح */
  r.dataset.fx43m=lg('fx43.m','solve')==='explain'?'explain':'solve';
  const seg=document.createElement('div');seg.className='fx43-seg';seg.setAttribute('role','group');seg.setAttribute('aria-label','نوع الطلب');
  const bS=document.createElement('button'),bE=document.createElement('button');bS.type=bE.type='button';bS.textContent='✏️ حل';bE.textContent='📖 شرح';seg.append(bS,bE);
- const lab=()=>{const e=r.dataset.fx43m==='explain';bS.setAttribute('aria-pressed',e?'false':'true');bE.setAttribute('aria-pressed',e?'true':'false');go.textContent=e?'اشرح لي':'حلّ السؤال'};
+ const lab=()=>{const e=r.dataset.fx43m==='explain';bS.setAttribute('aria-pressed',e?'false':'true');bE.setAttribute('aria-pressed',e?'true':'false');go.textContent=e?'اشرح لي':'حلّ السؤال';setIntro()};
  bS.onclick=()=>{r.dataset.fx43m='solve';ls('fx43.m','solve');lab()};bE.onclick=()=>{r.dataset.fx43m='explain';ls('fx43.m','explain');lab()};
  h.insertAdjacentElement('afterend',seg);lab();
  /* 2) مادة أخرى */
@@ -5282,7 +5284,7 @@ function setup(r){if(r.dataset.fx43)return;r.dataset.fx43='1';
  inp.oninput=()=>ls('fx43.oth',inp.value.trim());sel.insertAdjacentElement('afterend',inp);
  const bk=r.querySelector('#ps-bk');
  const note=()=>{if(sel.value===OTHER&&bk){const t='📚 موضوع عام: لا يحتاج كتابًا ولا ملزمة. اكتب اسم المادة في الخانة أعلاه.';if(bk.textContent!==t)bk.textContent=t}};
- const upd=()=>{const o=sel.value===OTHER;r.classList.toggle('fx43-other',o);inp.style.display=o?'':'none';note()};
+ const upd=()=>{const o=sel.value===OTHER;r.classList.toggle('fx43-other',o);inp.style.display=o?'':'none';note();setIntro()};
  sel.addEventListener('change',upd);
  try{if(bk)new MutationObserver(note).observe(bk,{childList:true,characterData:true,subtree:true})}catch(e){}
  go.addEventListener('click',e=>{if(sel.value===OTHER&&!oname()){e.stopImmediatePropagation();e.preventDefault();try{toast('اكتب اسم المادة أو الموضوع أولًا')}catch(x){}inp.focus()}},true);
