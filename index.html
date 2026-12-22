@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.81.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.82.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com https://shamela.ws https://*.shamela.ws https://imamhussain.org https://*.imamhussain.org https://alkafeel.net https://*.alkafeel.net https://rafed.net https://*.rafed.net https://archive.org https://*.archive.org https://openstax.org https://*.openstax.org https://libretexts.org https://*.libretexts.org; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -1836,8 +1836,6 @@ const T_=()=>window.fxTools||{},M_=()=>window.fxMore||{};
 const SECTIONS=[
  ['✨ أدوات الدراسة',[['tl-ex','📝 امتحان تجريبي',e=>T_().examMode(e)],['tl-ve','🔊 اشرح لي',e=>T_().voiceExplain(e)],['tl-mm','🧠 خريطة ذهنية',e=>T_().mindMap(e)],['tl-bd','🌙 قبل النوم',e=>T_().bedtime(e)],['tl-cs','📄 ورقة مراجعة',e=>T_().cheat(e)],['tl-nt','📚 ملازم الغرفة',()=>{const c=T_().state().ctx;T_().notesOpen(c&&c.id?c:(window.__duelCtx?window.__duelCtx():null))}],['mb-go','📕 دفتر أخطائي',()=>window.saOpenMis()],['ad-tb','🧒 معلمك الأصغر',()=>window.fxTB.open()],['ad-tc','🃏 بطاقات المراجعة',()=>window.fxTB.review()]]],
  ['📅 التخطيط والمتابعة',[['ad-tt','🗓️ جدول الحصص',()=>{window.fxTT.open();watchPopup()}],['ad-wp','📅 خطتي الأسبوعية',()=>M_().weekPlan()],['tl-gl','🏅 أهدافي',e=>T_().goals(e)],['ad-mr','🖼️ تقريري الشهري',e=>M_().monthReport(e)],['ad-pl','👨‍👩‍👧 رابط ولي الأمر',e=>M_().parentLink(e)]]],
- ['🕌 المكتبة الإسلامية',[['is-h','🕌 فتح المكتبة الإسلامية',()=>window.fxIslam.open()]]],
- ['📚 المكتبة العامة',[['pl-h','📚 فتح المكتبة العامة',()=>window.fxLib.open()]]],
  ['🏗️ المكتبة الهندسية',[['en-h','🏗️ فتح المكتبة الهندسية',()=>window.fxEng.open()]]],
  ['🚀 المزيد',[['ad-ps','📷 حلّ مسألة',e=>M_().photoSolve(e)],['ad-bq','📖 اسأل الكتاب',e=>M_().bookQA(e)],['ad-or','🎤 مراجعة بصوتي',e=>M_().oralReview(e)],['ad-of','📴 بلا إنترنت',e=>M_().offline(e)]]]
 ];
@@ -4284,7 +4282,7 @@ html[data-look="b"] .f30 .f30-chip{background:transparent;color:inherit;border:2
  #fx30-bn>*{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-size:.72rem;color:var(--ink2);background:none;border:0;padding:6px 2px;border-radius:12px;text-decoration:none;min-width:0;cursor:pointer}
  #fx30-bn [aria-current="page"]{color:var(--accent);font-weight:700}
  #fx30-bn .ic{display:flex}
- #fx30-bn [data-k="today"]{order:1}#fx30-bn [data-k="library"]{order:2}#fx30-bn [data-k="rooms"]{order:3}#fx30-bn [data-k="ai"]{order:4}#fx30-bn [data-k="islam"]{order:5}#fx30-bn [data-k="acc"]{order:6}
+ #fx30-bn [data-k="today"]{order:1}#fx30-bn [data-k="library"]{order:2}#fx30-bn [data-k="rooms"]{order:3}#fx30-bn [data-k="ai"]{order:4}#fx30-bn [data-k="islam"]{order:5}
  html[data-look="b"].f30on main{padding-bottom:140px}
  html[data-look="b"].f30on #fx30-bn{inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding-bottom:6px}
  html[data-look="b"] #fx30-bn [data-k="ai"]{order:3}html[data-look="b"] #fx30-bn [data-k="rooms"]{order:4}
@@ -4345,7 +4343,7 @@ function today(v){
  const clsT=cls.length?cls.map(esc).join(' · '):'أضف جدول حصصك ليظهر هنا',dueT=due?due+' بطاقة تنتظرك':'لا بطاقات مستحقة اليوم',
   fmt=x=>x>=60?Math.floor(x/60)+' س '+(x%60?x%60+' د':''):x+' د';
  const head='<header class="f30-h"><div><h1>'+(h<12?'صباح الخير':'مساء الخير')+(nm?'، '+nm:'')+'</h1><p class="f30-d">'+esc(dt)+'</p></div><span class="f30-chip">'+svg('flame',18)+' '+st+' يوم</span></header>';
- const secs=[['room','timer','ندرس مع الذكاء'],['quiz','quiz','اختبارات'],['plan','plan','المنظّم'],['cal','cal','التقويم'],['rewards','star','المكافآت'],['home','globe','زميل دراسة (الكرة)'],['eng','book','المكتبة الهندسية']];
+ const secs=[['room','timer','ندرس مع الذكاء'],['quiz','quiz','اختبارات'],['plan','plan','المنظّم'],['cal','cal','التقويم'],['rewards','star','المكافآت'],['home','globe','زميل دراسة (الكرة)'],['eng','book','المكتبة الهندسية'],['islib','mosque','المكتبة الإسلامية'],['publib','book','المكتبة العامة']];
  v.innerHTML='<div class="in f30">'+head
  +'<div class="f30-a"><section class="f30-c"><div class="f30-row">'+svg('target')+'<div><b>هدف اليوم</b><small>'+fmt(m)+' من '+fmt(goal)+'</small></div></div><div class="f30-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pc+'"><i style="width:'+pc+'%"></i></div></section>'
  +'<button type="button" class="f30-c f30-row" data-go="plan">'+svg('cal')+'<div><b>دروس اليوم</b><small>'+clsT+'</small></div></button>'
@@ -4355,18 +4353,18 @@ function today(v){
  +'<button type="button" data-go="plan">'+svg('target',28)+'<b>الهدف</b><small>'+pc+'%</small></button>'
  +'<button type="button" data-act="photo">'+svg('camera',28)+'<b>حلّ مسألة</b><small>صوّر السؤال</small></button></div>'
  +'<div class="f30-bar" style="margin:0 0 10px" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pc+'"><i style="width:'+pc+'%"></i></div><p class="f30-d" style="margin:0 0 4px">هذا الأسبوع: '+fmt(wk)+' · هدف اليوم '+fmt(goal)+'</p></div>'
- +'<h2 class="f30-t">كل الأقسام</h2><div class="f30-g">'+secs.map(s=>'<a href="#'+s[0]+'"'+(s[0]==='home'?' data-globe':s[0]==='eng'?' data-eng':'')+'>'+svg(s[1],22)+'<span>'+s[2]+'</span></a>').join('')+'</div></div>';
+ +'<h2 class="f30-t">كل الأقسام</h2><div class="f30-g">'+secs.map(s=>'<a href="#'+s[0]+'"'+(s[0]==='home'?' data-globe':s[0]==='eng'?' data-eng':s[0]==='islib'?' data-islib':s[0]==='publib'?' data-publib':'')+'>'+svg(s[1],22)+'<span>'+s[2]+'</span></a>').join('')+'</div></div>';
  v.onclick=e=>{const g=e.target.closest&&e.target.closest('[data-globe]');if(g){e.preventDefault();window.__f30g=true;go('home');return}
+  const il=e.target.closest&&e.target.closest('[data-islib],[data-publib]');if(il){e.preventDefault();try{if(il.hasAttribute('data-islib'))window.fxIslam.open();else window.fxLib.open()}catch(er){console.warn(er)}return}
   const en=e.target.closest&&e.target.closest('[data-eng]');if(en){e.preventDefault();try{window.fxEng.open()}catch(er){console.warn(er)}return}
   const b=e.target.closest&&e.target.closest('[data-go],[data-act]');if(!b)return;
   if(b.dataset.go){location.hash='#'+b.dataset.go;return}
   try{if(b.dataset.act==='review')fxTB.review();else if(b.dataset.act==='photo')fxMore.photoSolve()}catch(er){console.warn(er)}}}
 try{const oh=VIEWS.room;window.__f30g=false;VIEWS.room=function(v){const h=location.hash;if(h===''||h==='#home'){if(!window.__f30g){try{return today(v)}catch(e){console.warn(e)}}window.__f30g=false}return oh.apply(this,arguments)}}catch(e){}
 /* ---- bottom bar (phone) + "اليوم" link (desktop) ---- */
-const BN=[['today','sun','اليوم','#home'],['library','book','دروسي','#library'],['rooms','users','غرف','#rooms'],['ai','spark','المساعد','#ai'],['islam','mosque','الإسلامية',''],['acc','user','حسابي','']];
+const BN=[['today','sun','اليوم','#home'],['library','book','دروسي','#library'],['rooms','users','غرف','#rooms'],['ai','spark','المساعد','#ai'],['islam','mosque','الإسلامية','']];
 function bar(){let n=document.getElementById('fx30-bn');if(n)return n;n=document.createElement('nav');n.id='fx30-bn';n.setAttribute('aria-label','التنقل السريع');
  n.innerHTML=BN.map(b=>b[3]?'<a href="'+b[3]+'" data-k="'+b[0]+'"><span class="ic">'+svg(b[1])+'</span><span>'+b[2]+'</span></a>':'<button type="button" data-k="'+b[0]+'"><span class="ic">'+svg(b[1])+'</span><span>'+b[2]+'</span></button>').join('');
- n.querySelector('[data-k="acc"]').onclick=()=>{const p=document.getElementById('prof-btn');if(p)p.click()};
  n.querySelector('[data-k="islam"]').onclick=()=>{try{window.fxIslam.open()}catch(e){console.warn(e)}};document.body.appendChild(n);return n}
 const KEY={today:['#home','#plan','#cal','#quiz','#rewards'],library:['#library'],rooms:['#rooms','#room'],ai:['#ai']};
 function sync(){
@@ -5402,6 +5400,103 @@ try{const FS=window.fxStudied;if(typeof FS==='function')window.fxStudied=functio
 function scan(){const r=root();if(r)setup(r)}
 try{new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})}catch(e){}
 scan();
+})();
+</script>
+
+<style>
+/* fx45 (v1.82.0): birth celebrations — soft, calm */
+#fx45{position:fixed;inset:0;z-index:100002;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,30,36,.55);backdrop-filter:blur(3px);animation:fx45i .5s ease both}
+#fx45 .c{position:relative;overflow:hidden;width:min(440px,100%);max-height:92vh;overflow-y:auto;text-align:center;padding:28px 22px 20px;border-radius:26px;border:1px solid var(--line);background:linear-gradient(180deg,var(--accent-soft,#e3f3f1),var(--surface,#fff) 55%);color:var(--ink,inherit);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#fx45 .z{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#fx45 .z i{position:absolute;top:-8%;font-style:normal;opacity:.55;color:var(--accent,#0e7c86);animation:fx45f linear infinite}
+#fx45 .m{position:relative;font-size:2.6rem;line-height:1;margin-bottom:6px}
+#fx45 h2{position:relative;margin:4px 0 6px;font-family:var(--display,inherit);font-size:1.3rem;line-height:1.6}
+#fx45 .n{position:relative;font-weight:700;color:var(--accent,#0e7c86);font-size:1.15rem;margin:0 0 4px}
+#fx45 .w{position:relative;margin:0 0 10px;line-height:1.9;color:var(--ink2,inherit)}
+#fx45 .s{position:relative;margin:10px 0 14px;padding:10px;border-radius:16px;background:var(--surface2,rgba(0,0,0,.04));font-weight:700;line-height:2}
+#fx45 .a{position:relative;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#fx45 .a button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface,#fff);color:inherit;font:inherit;font-weight:700;cursor:pointer}
+#fx45 .a button.p{background:var(--accent,#0e7c86);color:var(--accent-ink,#fff);border-color:var(--accent,#0e7c86)}
+#fx45 .a button:focus-visible{outline:3px solid var(--accent,#0e7c86);outline-offset:2px}
+@keyframes fx45i{from{opacity:0}to{opacity:1}}
+@keyframes fx45f{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.55}100%{transform:translateY(120vh) rotate(40deg);opacity:0}}
+#fx45-bar{position:fixed;top:0;inset-inline:0;z-index:100001;background:#111;color:#e8e8e8;text-align:center;font-size:.82rem;line-height:1.5;padding:max(3px,env(safe-area-inset-top,0px)) 10px 3px}
+html.fx45m body{padding-top:28px}html.fx45m .confetti{display:none!important}
+@media(prefers-reduced-motion:reduce){#fx45 .z i{animation:none;top:auto}#fx45{animation:none}}
+.fx45-seg{display:flex;gap:6px;flex-wrap:wrap}.fx45-seg button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit;cursor:pointer}.fx45-seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+</style>
+<script>
+/* ===== fx45 (v1.82.0; last inline block) © Um Al-bnaeen Basim: birth celebration.
+   On the day of the Prophet's birth and the Imams' births (events.json "hijri" entries of type joy whose title has «مولد», read through fx19.occ, i.e. the app's Shia hijri calendar with hijri.json corrections),
+   the first time the student opens the app that day a calm celebration card shows (light decoration, greeting with the student's name and the honoree), and «اللهم صلِّ على محمد وآل محمد» is played once.
+   Sound: the file salawat.mp3 in the app folder (the owner uploads a recording he is licensed to use). Missing file → no sound, the card still shows. A stop button, and a setting (يعمل / مطفأ) in the account dialog and the colours panel.
+   Autoplay is blocked by some browsers until the first touch: then it starts on the first tap. Shown once per day per honoree (localStorage fx45.d). Test: fx45.test('مولد الإمام علي (ع)'). ===== */
+(function(){
+if(window.__fx45)return;window.__fx45=1;
+const SND='salawat.mp3';
+const lg=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},ls=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const soundOn=()=>lg('fx45.snd','1')!=='0';
+/* the honoree out of the occasion title */
+function who(t){t=String(t).trim();if(/^المولد النبوي/.test(t))return 'النبي محمد (ص)';return t.replace(/^مولد\s+/,'')}
+const isBirth=e=>/مولد/.test(e.t);
+/* kinds come from events.json (k: celebrate | mourn); entries without k: type mourn = mourn, joy + «مولد» = celebrate. Muharram and Safar never celebrate; mourning wins when both fall on one day. */
+const kindOf=e=>e.k||(e.type==='mourn'?'mourn':(e.type==='joy'&&/مولد/.test(e.t)?'celebrate':''));
+function today(){try{const k=key(new Date()),o=((window.fx19&&fx19.occ(k))||[]).filter(Boolean),m=(fx19.hijri(k)||{}).m;
+ const mo=o.filter(e=>kindOf(e)==='mourn'),ce=o.filter(e=>kindOf(e)==='celebrate');
+ return{mourn:mo,joy:mo.length||m===1||m===2?[]:ce}}catch(e){return{mourn:[],joy:[]}}}
+const births=()=>today().joy;
+/* mourning: small black bar at the top, no sound, no confetti / stars burst */
+const FC=window.fxCelebrate;
+function mourn(list){const on=!!list.length,h=document.documentElement;let b=document.getElementById('fx45-bar');
+ if(!on){if(b)b.remove();h.classList.remove('fx45m');if(FC&&window.fxCelebrate!==FC)window.fxCelebrate=FC;return}
+ h.classList.add('fx45m');if(box)close();
+ if(!b){b=document.createElement('div');b.id='fx45-bar';b.setAttribute('role','status');document.body.appendChild(b)}
+ b.textContent='عظّم الله أجوركم بذكرى '+list.map(e=>e.t).join(' و');
+ window.fxCelebrate=m=>{try{if(m)toast(m)}catch(e){}}}
+let au=null,box=null;
+function stopSnd(){try{if(au){au.pause();au.currentTime=0}}catch(e){}}
+function close(){stopSnd();document.removeEventListener('keydown',kd);if(box){box.remove();box=null}}
+const kd=e=>{if(e.key==='Escape')close()};
+async function hasFile(){try{const r=await fetch(SND,{method:'HEAD',cache:'no-cache'});return r.ok&&/audio|octet|mpeg/i.test(r.headers.get('content-type')||'audio')}catch(e){return false}}
+function show(evs,sound){
+ if(box)close();const nm=(()=>{try{return(S.profile&&S.profile.name)||''}catch(e){return''}})();
+ const names=evs.map(e=>isBirth(e)?who(e.t):e.t),single=evs.length===1;
+ const deco=['✦','☪','✧','✦','✨','✧','☪','✦','✧','✦'].map((c,i)=>'<i style="left:'+(6+i*10)+'%;font-size:'+(14+(i%3)*6)+'px;animation-duration:'+(9+(i%4)*2.5)+'s;animation-delay:'+(i*0.9)+'s">'+c+'</i>').join('');
+ box=document.createElement('div');box.id='fx45';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','تهنئة بمناسبة المولد');
+ box.innerHTML='<div class="c"><div class="z" aria-hidden="true">'+deco+'</div><div class="m" aria-hidden="true">🌙</div>'
+  +'<h2>كل عام وأنتم بخير'+(nm?'، '+esc(nm):'')+'</h2>'
+  +'<p class="n">'+esc(single?evs[0].t:names.join(' و'))+'</p>'
+  +'<p class="w">نهنّئك بهذه المناسبة المباركة'+(evs.every(isBirth)?'، ولادة '+esc(names.join(' و')):'')+'. جعلها الله يوم خير وبركة عليك وعلى أهلك.</p>'
+  +'<div class="s">اللهم صلِّ على محمد وآل محمد</div>'
+  +'<div class="a"><button type="button" class="p" data-x>تقبّل الله أعمالكم 🤍</button><button type="button" data-s hidden>🔇 إيقاف الصوت</button></div></div>';
+ document.body.appendChild(box);document.addEventListener('keydown',kd);
+ box.addEventListener('click',e=>{if(e.target===box||e.target.closest('[data-x]'))close()});
+ const sb=box.querySelector('[data-s]');setTimeout(()=>{try{box.querySelector('[data-x]').focus()}catch(e){}},50);
+ if(!sound)return;
+ au=au||new Audio(SND);au.preload='auto';au.loop=false;
+ const upd=()=>{sb.hidden=false;const on=!au.paused&&!au.ended;sb.textContent=on?'🔇 إيقاف الصوت':'🔊 تشغيل الصلوات'};
+ au.onended=()=>{sb.hidden=true};au.onplay=upd;au.onpause=()=>{if(!au.ended)upd()};
+ sb.onclick=()=>{if(!au.paused){au.pause()}else{au.currentTime=0;au.play().catch(()=>{})}};
+ au.currentTime=0;
+ au.play().then(upd).catch(()=>{ /* autoplay blocked: wait for the first tap anywhere */
+  upd();const go=()=>{document.removeEventListener('pointerdown',go,true);if(box&&au.paused&&!au.ended)au.play().catch(()=>{})};document.addEventListener('pointerdown',go,true)})}
+async function run(evs,force){
+ const sound=soundOn()&&await hasFile();show(evs,sound)}
+function check(){let n=0;const t=setInterval(()=>{n++;
+ const ok=window.fx19&&fx19.state&&((fx19.state().EV||{}).hijri||[]).length&&(()=>{try{return!!S.profile}catch(e){return false}})();
+ if(ok){clearInterval(t);const td=today();mourn(td.mourn);setInterval(()=>{if(!box)mourn(today().mourn)},300000);const ev=td.joy;if(!ev.length)return;const k=key(new Date())+'|'+ev.map(e=>e.t).join('|');if(lg('fx45.d','')===k)return;ls('fx45.d',k);
+  const wait=()=>{if(document.querySelector('#modal .ov,#dlg-body')){setTimeout(wait,1500);return}run(ev)};setTimeout(wait,1200)}
+ else if(n>300)clearInterval(t)},1000)}
+/* setting: sound on / off */
+function seg(){const d=document.createElement('div');d.className='f30-p-fx45';d.innerHTML='<b>صوت الصلاة على النبي وآله في المناسبات</b><div class="fx45-seg" role="group"><button type="button" data-v="1">يعمل</button><button type="button" data-v="0">مطفأ</button></div>';
+ const bs=d.querySelectorAll('button'),paint=()=>bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===(soundOn()?'1':'0'))));paint();
+ bs.forEach(b=>b.onclick=()=>{ls('fx45.snd',b.dataset.v);if(b.dataset.v==='0')stopSnd();paint()});return d}
+function inject(){document.querySelectorAll('.f30-p').forEach(p=>{if(!p.querySelector('.f30-p-fx45'))p.appendChild(seg())})}
+try{new MutationObserver(()=>{clearTimeout(inject.t);inject.t=setTimeout(inject,80)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+window.fx45={au:()=>au,test:t=>run([{t:t||'مولد الإمام علي (ع)',type:'joy'}]),close,births,today,mourn};
+check();
 })();
 </script>
 
