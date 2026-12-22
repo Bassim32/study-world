@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.76.2"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.76.3"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com https://shamela.ws https://*.shamela.ws https://imamhussain.org https://*.imamhussain.org https://alkafeel.net https://*.alkafeel.net https://rafed.net https://*.rafed.net https://archive.org https://*.archive.org https://openstax.org https://*.openstax.org https://libretexts.org https://*.libretexts.org; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -5074,6 +5074,27 @@ function inject(){const d=$('dlg-body'),a=d&&(d.querySelector('#fx29-rs')||d.que
  a.after(s);s.querySelector('#fx39-go').onclick=()=>{try{closeModal()}catch(e){}setTimeout(open,50)}}
 try{new MutationObserver(inject).observe(document.body,{childList:true,subtree:true})}catch(e){}
 window.fxMore=window.fxMore||{};window.fxMore.parentLink=open;window.fxParent={open,summary,push,revoke,create};
+})();
+</script>
+<script>
+/* ===== fx40 (v1.76.3; last inline block) — © Um Al-bnaeen Basim. "🚪 مغادرة" at the TOP of the room:
+   asks to confirm, then runs the room's own leave button (#g-leave: presence removed, an empty temporary room is deleted as before)
+   and, once the room is really left, stops every camera / microphone / screen-share stream the page opened. */
+(function(){
+const live=new Set();
+try{const md=navigator.mediaDevices;['getUserMedia','getDisplayMedia'].forEach(k=>{const f=md&&md[k];if(!f)return;md[k]=function(){return f.apply(md,arguments).then(st=>{try{live.add(st)}catch(e){}return st})}})}catch(e){}
+function stopAll(){live.forEach(st=>{try{st.getTracks().forEach(t=>t.stop())}catch(e){}});live.clear();
+ try{document.querySelectorAll('video,audio').forEach(m=>{const st=m.srcObject;if(st&&st.getTracks)st.getTracks().forEach(t=>{try{t.stop()}catch(e){}})})}catch(e){}}
+function leave(){
+ if(!confirm('هل تريد مغادرة الغرفة؟\nسيتوقف الميكروفون والكاميرا عندك.'))return;
+ const b=document.getElementById('g-leave');if(!b)return;
+ b.click();
+ let n=0;const iv=setInterval(()=>{n++;if(!document.getElementById('g-leave')){clearInterval(iv);stopAll()}else if(n>240)clearInterval(iv)},250)}
+function inject(){const r=document.querySelector('.zm-top-r');if(!r||r.querySelector('#fx40-leave')||!document.getElementById('g-leave'))return;
+ const b=document.createElement('button');b.type='button';b.id='fx40-leave';b.className='btn zsm';b.textContent='🚪 مغادرة';
+ b.style.cssText='background:#e02828;color:#fff;font-weight:700';b.onclick=leave;r.insertBefore(b,r.firstChild)}
+try{new MutationObserver(inject).observe(document.body,{childList:true,subtree:true})}catch(e){}
+inject();
 })();
 </script>
 
