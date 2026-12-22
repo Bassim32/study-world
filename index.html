@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.79.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.80.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com https://shamela.ws https://*.shamela.ws https://imamhussain.org https://*.imamhussain.org https://alkafeel.net https://*.alkafeel.net https://rafed.net https://*.rafed.net https://archive.org https://*.archive.org https://openstax.org https://*.openstax.org https://libretexts.org https://*.libretexts.org; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -2766,19 +2766,40 @@ function rank(pages,terms){const docs=pages.map(p=>{const m=new Map();toks(p.t).
    if(!tf&&w.length>=4)for(const [x,c] of docs[k])if(x.length>=4&&(x.startsWith(w)||w.startsWith(x)))tf+=c*.6;
    if(tf){hit++;s+=Math.log(1+N/(df.get(w)||1))*(1+Math.log(tf))}});return {p,s,hit}}).sort((a,b)=>b.s-a.s)}
 /* ---------- the Worker ---------- */
-async function ask(body){const cid=lsGet('sat.cid','');
- const r=await fetch(window.SA_PROXY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({cid,book:true},body))});
- let j={};try{j=await r.json()}catch(e){}
- if(r.status===413)throw new Error('الصورة كبيرة جداً. قصّها على السؤال أو صوّرها من مسافة أقرب.');
- if(!r.ok||j.error)throw new Error((j.error&&(j.error.message||j.error))||('HTTP '+r.status));
- return String(j.text||'').trim()}
+/* v1.80.0: every failure reaches the student in Arabic; a network failure / 413 with a picture is retried with a much smaller picture (a Worker error page has no CORS headers, so the browser only says "Failed to fetch") */
+function arErr(e,st){const m=String((e&&e.message)||e||'');if(!st){const h=/HTTP (\d{3})/.exec(m);if(h)st=+h[1]}
+ if(/[؀-ۿ]/.test(m))return m;
+ if(st===413||/payload too large|request entity/i.test(m))return 'الصورة كبيرة جداً على الخدمة. قصّها على السؤال فقط أو صوّرها من مسافة أقرب.';
+ if(st===429||/quota|rate.?limit|too many/i.test(m))return 'الخدمة مزدحمة أو وصلتَ للحدّ المسموح الآن. انتظر دقيقة ثم أعد المحاولة.';
+ if(st===400||st===422)return 'تعذّرت قراءة الصورة. صوّرها بإضاءة أفضل وبدون اهتزاز، أو قصّها على السؤال.';
+ if(st>=500)return 'الخدمة مشغولة حالياً. حاول بعد لحظات.';
+ if((e&&e.name==='TypeError')||/failed to fetch|networkerror|load failed|network request|abort|timeout/i.test(m))return navigator.onLine===false?'لا يوجد اتصال بالإنترنت. تحقق من الشبكة ثم أعد المحاولة.':'تعذّر الاتصال بالخدمة. تحقق من الإنترنت وأعد المحاولة، وإن استمر فصغّر الصورة بقصّها على السؤال.';
+ return 'حدث خطأ غير متوقع. حاول مرة أخرى بعد لحظات.'}
+window.saArErr=arErr;
+function shrinkB64(b64,max){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{let side=Math.min(1100,Math.max(im.width,im.height)),out='';
+ for(let t=0;t<6;t++){const k=Math.min(1,side/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+  for(const q of [.7,.55,.42]){out=c.toDataURL('image/jpeg',q);if(out.length<=max)return res(out.split(',')[1])}side=Math.round(side*.75)}
+ res(out.split(',')[1])};im.onerror=()=>rej(new Error('img'));im.src='data:image/jpeg;base64,'+b64})}
+let SAY=null;
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
+async function ask(body){body=Object.assign({cid:lsGet('sat.cid',''),book:true},body);let shrunk=false,tries=0;
+ for(;;){const raw=JSON.stringify(body);let r=null,err=null,j={};
+  try{r=await fetch(window.SA_PROXY,{method:'POST',headers:{'content-type':'application/json'},body:raw});try{j=await r.json()}catch(e){}}catch(e){err=e}
+  const big=!!(err||(r&&r.status===413));
+  if(big&&body.image&&!shrunk){shrunk=true;if(SAY)SAY('الصورة كبيرة، جاري تصغيرها…');try{body=Object.assign({},body,{image:{mime:'image/jpeg',data:await shrinkB64(body.image.data,2.5e5)}});continue}catch(e){}}
+  if(err&&tries<2){tries++;await nap(900*tries);continue}
+  if(err){const e2=new Error(arErr(err)+' (حجم الطلب '+Math.round(raw.length/1024)+' ك.ب)');e2.net=true;throw e2}
+  if(r.status===413)throw new Error(arErr(null,413));
+  if(!r.ok||j.error){const em=j.error&&(j.error.message||j.error);throw new Error(arErr(typeof em==='string'&&em?em:null,r.status))}
+  return String(j.text||'').trim()}}
 const parseJ=t=>{try{return JSON.parse(t)}catch(e){const m=String(t).match(/\{[\s\S]*\}/);if(m)try{return JSON.parse(m[0])}catch(e2){}}return null};
 /* ---------- image: load, crop, shrink ---------- */
-const MAXB64=1.5e6; /* the Worker refuses a whole request over 2.5 MB; keep the picture well under it */
-function exportJpeg(cv,box,max){const b=box||{x:0,y:0,w:cv.width,h:cv.height};let side=max||1600,out;
+const MAXB64=7e5; /* v1.80.0: was 1.5 MB; 0.7 MB is what the scanned-page reader (fx36) already sends successfully */
+function exportJpeg(cv,box,max){const b=box||{x:0,y:0,w:cv.width,h:cv.height};let side=max||1400,out;
  for(let tries=0;tries<6;tries++){const k=Math.min(1,side/Math.max(b.w,b.h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.w*k));c.height=Math.max(1,Math.round(b.h*k));
   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(cv,b.x,b.y,b.w,b.h,0,0,c.width,c.height);
-  for(const q of [.82,.7,.58,.46]){out=c.toDataURL('image/jpeg',q);if(out.length<=MAXB64)return out}
+  for(const q of [.8,.68,.56,.44]){out=c.toDataURL('image/jpeg',q);if(out.length<=(max&&max<=400?9e4:MAXB64))return out}
   side=Math.round(side*.78)}
  return out}
 /* ---------- the pop-up ---------- */
@@ -2791,6 +2812,7 @@ function photoSolve(){
  <div class="ps-src"><button class="btn" id="ps-cam">📷 كاميرا</button><button class="btn" id="ps-gal">🖼️ معرض</button><button class="btn" id="ps-pdf">📄 PDF</button></div>
  <input id="ps-fc" type="file" accept="image/*" capture="environment" hidden><input id="ps-fg" type="file" accept="image/*" hidden><input id="ps-fp" type="file" accept="application/pdf,.pdf" hidden>
  <div id="ps-pb" class="ps-tools" style="display:none"><span>صفحة</span><input id="ps-pn" type="number" min="1" value="1" style="width:70px"><span id="ps-pt" class="muted"></span></div>
+ <div id="ps-dq" style="display:none;border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0"><b>📄 اسأل عن أي شيء في الملف</b><div id="ps-dqi" class="muted" style="margin:4px 0"></div><div style="height:8px;border-radius:8px;background:var(--line);overflow:hidden"><i id="ps-dqp" style="display:block;height:100%;width:0;background:var(--accent,#0e7c86);transition:width .2s"></i></div><textarea id="ps-dqq" rows="2" placeholder="مثال: ما هو تصنيف النباتات؟ أو: اشرح لي ما في صفحة 45" style="width:100%;margin-top:8px"></textarea><div class="ps-acts"><button class="btn primary" id="ps-dqg" disabled>🔎 اسأل الملف</button><button class="btn" id="ps-dqm" style="display:none">📷 اقرأ الصفحات المصوّرة</button></div><div id="ps-dqo"></div></div>
  <div id="ps-cw" style="display:none"><div class="ps-zb" id="ps-zb"><button class="btn" data-a="m" aria-label="تصغير">−</button><span class="fz-pct" id="ps-zp">100%</span><button class="btn" data-a="p" aria-label="تكبير">＋</button><button class="btn" data-a="f" aria-label="ملاءمة عرض الصفحة">↔ عرض</button></div><div class="ps-w" id="ps-w"><canvas id="ps-cv" width="4" height="4"></canvas><div class="ps-sel" id="ps-sel"></div></div>
   <div class="ps-tools"><span class="muted" style="flex:1 1 100%">اسحب على السؤال فقط لقصّه (اختياري).</span><button class="btn" id="ps-rot">↻ تدوير</button><button class="btn" id="ps-rst">إلغاء القص</button></div></div>
  <label for="ps-s" style="font-weight:700">المادة</label>
@@ -2822,9 +2844,71 @@ function photoSolve(){
  $('ps-rst').onclick=()=>{box=null;drawSel()};
  $('ps-rot').onclick=()=>{if(!have)return;const c=document.createElement('canvas');c.width=cv.height;c.height=cv.width;const x=c.getContext('2d');x.translate(c.width,0);x.rotate(Math.PI/2);x.drawImage(cv,0,0);cv.width=c.width;cv.height=c.height;cx.drawImage(c,0,0);box=null;drawSel()};
  const ready=()=>{have=true;box=null;cv.style.width=(zc.z*100)+'%';$('ps-zp').textContent=Math.round(zc.z*100)+'%';$('ps-cw').style.display='block';$('ps-go').disabled=false;$('ps-o').innerHTML='';drawSel()};
- async function loadImg(f){try{const bm=await createImageBitmap(f),k=Math.min(1,2200/Math.max(bm.width,bm.height));cv.width=Math.round(bm.width*k);cv.height=Math.round(bm.height*k);cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(bm,0,0,cv.width,cv.height);pdf=null;$('ps-pb').style.display='none';ready()}catch(e){toast('تعذّرت قراءة الصورة')}}
+ async function loadImg(f){try{const bm=await createImageBitmap(f),k=Math.min(1,2200/Math.max(bm.width,bm.height));cv.width=Math.round(bm.width*k);cv.height=Math.round(bm.height*k);cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(bm,0,0,cv.width,cv.height);pdf=null;$('ps-pb').style.display='none';ready()}catch(e){toast('تعذّرت قراءة الصورة')}$('ps-dq').style.display='none';DQ=null;DQT++}
  async function showPage(n){const pg=await pdf.getPage(n),v1=pg.getViewport({scale:1}),v=pg.getViewport({scale:Math.min(3,3200/Math.max(v1.width,v1.height))});cv.width=Math.round(v.width);cv.height=Math.round(v.height);cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);await pg.render({canvasContext:cx,viewport:v}).promise;ready()}
- async function loadPdf(f){try{const lib=await loadPdfJs();pdf=await lib.getDocument({data:await f.arrayBuffer()}).promise;$('ps-pn').max=pdf.numPages;$('ps-pn').value=1;$('ps-pt').textContent='من '+pdf.numPages;$('ps-pb').style.display='flex';await showPage(1)}catch(e){toast('تعذّرت قراءة ملف PDF')}}
+ async function loadPdf(f){try{const lib=await loadPdfJs();pdf=await lib.getDocument({data:await f.arrayBuffer()}).promise;$('ps-pn').max=pdf.numPages;$('ps-pn').value=1;$('ps-pt').textContent='من '+pdf.numPages;$('ps-pb').style.display='flex';await showPage(1)}catch(e){toast('تعذّرت قراءة ملف PDF');return}
+  dqStart(f).catch(e=>{console.warn(e);$('ps-dqi').textContent='تعذّرت قراءة نص الملف. يمكنك مع ذلك اختيار صفحة وقصّها وحلّها كصورة.'})}
+ /* v1.80.0: ask about the whole PDF (up to 200 pages). Text of every page is read on the device with pdf.js and kept in IndexedDB `fx44-doc`; a question is matched to its best pages here and only those go to the AI, with their page numbers. Picture-only pages are read by fxOcr (fx36) step by step inside its daily limit; what was read stays saved. */
+ let DQ=null,DQT=0;const MAXPG=200,need=t=>String(t||'').replace(/\s+/g,'').length<25;
+ const dqKey=f=>'d:'+f.name+':'+f.size+':'+(f.lastModified||0);
+ const dbD=()=>new Promise((res,rej)=>{const q=indexedDB.open('fx44-doc',1);q.onupgradeneeded=()=>q.result.createObjectStore('d');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+ const dbGet=async k=>{try{const d=await dbD();return await new Promise(r=>{const q=d.transaction('d').objectStore('d').get(k);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)})}catch(e){return null}};
+ const dbPut=async(k,v)=>{try{const d=await dbD();d.transaction('d','readwrite').objectStore('d').put(v,k)}catch(e){}};
+ const dqProg=(i,n,t)=>{$('ps-dqp').style.width=Math.round(100*i/Math.max(1,n))+'%';$('ps-dqi').textContent=t};
+ async function dqStart(f){const tok=++DQT,n=Math.min(pdf.numPages,MAXPG),key=dqKey(f);DQ=null;
+  const box=$('ps-dq');box.style.display='block';$('ps-dqo').innerHTML='';$('ps-dqg').disabled=true;$('ps-dqm').style.display='none';
+  let pages=null;const c=await dbGet(key);if(c&&c.n===n&&Array.isArray(c.pages))pages=c.pages;
+  if(!pages){pages=[];for(let i=1;i<=n;i++){if(tok!==DQT)return;
+    try{const pg=await pdf.getPage(i),tc=await pg.getTextContent();pages.push(tc.items.map(x=>x.str).join(' ').replace(/\s+/g,' ').trim());try{pg.cleanup()}catch(e){}}catch(e){pages.push('')}
+    dqProg(i,n,'قرأت '+i+' من '+n+' صفحة');if(i%4===0)await nap(0)}
+   if(tok!==DQT)return;await dbPut(key,{n,pages})}
+  DQ={f,n,key,pages,name:f.name.replace(/\.pdf$/i,''),total:pdf.numPages};
+  dqProg(n,n,'');dqInfo(pdf.numPages>n?'قرأت أول '+n+' صفحة من '+pdf.numPages+' (الحدّ '+MAXPG+').':'');
+  $('ps-dqg').disabled=false}
+ const scannedPg=()=>DQ.pages.map((t,i)=>need(t)?i+1:0).filter(Boolean);
+ function dqInfo(extra){const sc=scannedPg(),ok=DQ.n-sc.length;let t='جاهز: '+ok+' من '+DQ.n+' صفحة نصها مقروء داخل جهازك.';
+  if(sc.length){t+=' '+sc.length+' صفحة مصوّرة'+(window.fxOcr?' (أقرؤها بالذكاء الاصطناعي بالتدريج ضمن الحدّ اليومي، وما قُرئ يُحفظ).':' (لا يمكن قراءتها).');$('ps-dqm').style.display=window.fxOcr?'':'none'}else $('ps-dqm').style.display='none';
+  $('ps-dqi').textContent=(t+' '+(extra||'')).trim()}
+ /* read picture-only pages: `want` first, then the rest in order; max 6 new pages per call (fxOcr's own rule) */
+ async function dqOcr(want){const sc=scannedPg();if(!sc.length||!window.fxOcr)return'';
+  const order=[...new Set([...want.flatMap(n=>[n,n+1,n-1]),...sc])].filter(n=>sc.includes(n));
+  try{const rd=await fxOcr.read({blob:DQ.f},order,(i,t)=>dqProg(i,t,'أقرأ الصفحات المصوّرة… '+i+'/'+t));
+   Object.keys(rd.text).forEach(k=>{const t=String(rd.text[k]||'');if(!need(t))DQ.pages[k-1]=t});
+   return rd.left?'':''}catch(e){return arErr(e)}}
+ const dqMore=async()=>{const b=$('ps-dqm');if(b.dataset.run){b.dataset.run='';return}b.dataset.run='1';b.textContent='⏹ إيقاف';const tok=DQT;
+  for(;;){const before=scannedPg().length;if(!before||b.dataset.run!=='1'||tok!==DQT||!document.body.contains(b))break;
+   const m=await dqOcr([]);dqInfo(m);if(m||scannedPg().length>=before)break}
+  b.dataset.run='';b.textContent='📷 اقرأ الصفحات المصوّرة'};
+ $('ps-dqm').onclick=dqMore;
+ const SUM=/لخّ?ص|ملخص|summar|عن ماذا|ما موضوع|مضمون/i;
+ async function dqAsk(){if(!DQ)return;const q=$('ps-dqq').value.trim();if(!q){toast('اكتب سؤالك أولاً');return}
+  const o=$('ps-dqo'),say=t=>{o.innerHTML='<span class="muted">'+esc(t)+'</span>'},g=$('ps-dqg');g.disabled=true;SAY=say;
+  try{const ment=[...q.matchAll(/(?:صفح[ةه]|page)\s*(\d{1,3})/gi)].map(m=>+m[1]).filter(k=>k>=1&&k<=DQ.n);
+   let ocrMsg='';const sc=scannedPg();
+   if(sc.length&&window.fxOcr&&(sc.length>=DQ.n*.5||ment.some(k=>sc.includes(k)))){say('أقرأ الصفحات المصوّرة…');ocrMsg=await dqOcr(ment);dqInfo(ocrMsg)}
+   const pages=DQ.pages.map(t=>({t:String(t||'')}));let terms=toks(q),R=rank(pages,terms),top=R.filter(x=>x.hit>0);
+   if(!top.length&&DQ.pages.some(t=>!need(t))){say('أبحث في الملف…');
+    const sample=DQ.pages.find(t=>!need(t))||'',lat=(sample.match(/[A-Za-z]/g)||[]).length>(sample.match(/[؀-ۿ]/g)||[]).length;
+    try{const j=parseJ(await ask({system:'استخرج من سؤال الطالب 8 إلى 12 كلمة مفتاحية '+(lat?'بالإنكليزية':'بالعربية')+' كما قد ترد في ملف دراسي. أجب بـ JSON فقط: {"keywords":["..."]}',messages:[{role:'user',content:q}],max:300}));
+     if(j&&j.keywords){terms=toks(j.keywords.join(' ')+' '+q);R=rank(pages,terms);top=R.filter(x=>x.hit>0)}}catch(e){if(e&&e.net)throw e}}
+   let pick=[];
+   if(ment.length)pick=ment.slice(0,3).map(k=>({k}));
+   top.slice(0,4).forEach(x=>{const k=pages.indexOf(x.p)+1;if(!pick.some(z=>z.k===k))pick.push({k})});
+   pick=pick.slice(0,4);
+   if(!pick.length&&SUM.test(q))pick=[...DQ.pages.keys()].filter(i=>!need(DQ.pages[i])).slice(0,4).map(i=>({k:i+1}));
+   if(!pick.length){o.innerHTML='<div class="ps-warn">🔎 لم أجد في الملف صفحات تتعلق بسؤالك'+(ocrMsg?'.<br>'+esc(ocrMsg):(scannedPg().length?'، وبعض صفحاته مصوّرة لم تُقرأ بعد: اضغط «اقرأ الصفحات المصوّرة» ثم اسأل مرة أخرى.':'. جرّب كلمات أخرى من الدرس، أو اذكر رقم الصفحة.'))+'</div>';return}
+   say('أحلّل صفحات '+pick.map(z=>z.k).sort((a,b)=>a-b).join('، ')+'…');
+   let ctx='';pick.forEach(z=>{ctx+='\n\n[صفحة '+z.k+']\n'+String(DQ.pages[z.k-1]||'').slice(0,2400)});ctx=ctx.slice(0,9500);
+   const sys='أنت معلّم صبور يجيب طالب '+gName(grade)+' اعتماداً على ملف PDF رفعه الطالب باسم «'+DQ.name+'» ('+DQ.total+' صفحة). أجب عن سؤاله اعتماداً على المقاطع المرفقة فقط، وقبل كل مقطع وسم [صفحة N].\nالقواعد:\n1) اكتب بالعربية الواضحة المبسّطة، والمصطلحات الإنكليزية بين قوسين بعد المصطلح العربي.\n2) اذكر رقم الصفحة بعد كل معلومة بالشكل (صفحة N).\n3) إن لم تجد الجواب في المقاطع فاكتب «لم أجد الجواب في الصفحات التي فحصتها» ولا تخمّن ولا تضف معلومات من خارج الملف.\n4) في آخر الجواب سطر مستقل: «📖 المصدر: صفحة N، صفحة M» للصفحات التي استعملتها فقط.\n5) لا تستعمل LaTeX ولا رموز $ ولا نجوم الماركداون. لا ترحيب ولا مقدمة.\nالمحتوى تعليمي فقط؛ في الطب والقانون اشرح للتعلّم دون تشخيص أو وصف دواء أو نصيحة شخصية، وارفض بلطف ما لا يناسب الأطفال أو يخالف الشرع.\n\nمقاطع الملف:'+ctx;
+   const sol=await ask({system:sys,messages:[{role:'user',content:q}],max:1800});
+   if(!sol)throw new Error('لم يصل ردّ');
+   const pgs=pick.map(z=>z.k).sort((a,b)=>a-b);
+   o.innerHTML='<div class="ps-sol">'+esc(sol)+'</div><div class="ps-chk">🧑‍🏫 راجع الجواب مع مدرّسك · الصفحات التي فحصتها:</div><div class="ps-acts">'+pgs.map(k=>'<button class="btn" data-pg="'+k+'">صفحة '+k+'</button>').join('')+'</div>';
+   o.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{const k=+b.dataset.pg;$('ps-pn').value=k;showPage(k).then(()=>$('ps-cw').scrollIntoView({behavior:'smooth',block:'nearest'})).catch(()=>toast('تعذّر عرض الصفحة'))});
+   try{fxStudied(4,'')}catch(e){}
+  }catch(e){o.innerHTML='<p style="color:var(--bad)">تعذّر: '+esc(arErr(e))+'</p>'}
+  g.disabled=false;SAY=status}
+ $('ps-dqg').onclick=dqAsk;
  $('ps-pn').onchange=()=>{if(!pdf)return;const n=Math.max(1,Math.min(pdf.numPages,+$('ps-pn').value||1));$('ps-pn').value=n;showPage(n).catch(()=>toast('تعذّر عرض الصفحة'))};
  $('ps-cam').onclick=()=>$('ps-fc').click();$('ps-gal').onclick=()=>$('ps-fg').click();$('ps-pdf').onclick=()=>$('ps-fp').click();
  [$('ps-fc'),$('ps-fg')].forEach(i=>i.onchange=()=>{const f=i.files[0];i.value='';if(f)loadImg(f)});
@@ -2838,7 +2922,7 @@ function photoSolve(){
  $('ps-zb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='m')zc.set(zc.z/1.25);else if(a==='p')zc.set(zc.z*1.25);else zc.fit()};
  if(chat&&chat.file)loadImg(chat.file);
  /* ---- solve ---- */
- const O=()=>$('ps-o'),status=t=>{O().innerHTML='<span class="muted">'+esc(t)+'</span>'};
+ const O=()=>$('ps-o'),status=t=>{O().innerHTML='<span class="muted">'+esc(t)+'</span>'};SAY=status;
  const RULES=(gn,sn,noBook)=>'أنت معلّم عراقي صبور لطالب '+gn+' في مادة «'+sn+'». الصورة المرفقة فيها سؤال الطالب.\n'+
  'قواعد صارمة:\n'+
  (noBook?'1) لا يوجد كتاب لهذه المادة في مكتبة الطالب. حلّ السؤال بأقرب طريقة تدرَّس في المنهج العراقي لهذا الصف، وابدأ بسطر: «ملاحظة: لا يوجد كتاب صفك في مكتبتك، فهذا حل عام وقد يختلف عن طريقة الكتاب.» ولا تكتب سطر المصدر.\n'
@@ -2889,7 +2973,7 @@ function photoSolve(){
    const sol=await ask({system:sys,messages:[{role:'user',content:u}],image:{mime,data:b64},max:2400});
    if(!sol)throw new Error('لم يصل ردّ');
    lastCtx={sys,u,sol,b64,mime,thumb,sub,note,noBook,qText,sn};show(sol,noBook&&true)
-  }catch(e){O().innerHTML='<p style="color:var(--bad)">تعذّر الحل: '+esc(e.message||e)+'</p>'}
+  }catch(e){O().innerHTML='<p style="color:var(--bad)">تعذّر الحل: '+esc(arErr(e))+'</p>'}
   $('ps-go').disabled=false}
  /* a solved question from the AI helper goes into its conversation (the question as the student's message, the solution with its 📖 source line as the reply); a "not found in the book" / "unclear picture" reply stays in the pop-up so the subject or the picture can be fixed */
  function toChat(sol){const c=lastCtx;
@@ -2915,7 +2999,7 @@ function photoSolve(){
   const more=async(btn,prompt,render)=>{btn.disabled=true;const x=$('ps-x');x.insertAdjacentHTML('beforeend','<p class="muted" data-w>…لحظة</p>');
    try{const msgs=[{role:'user',content:c.u},{role:'assistant',content:c.sol.slice(0,3500)},{role:'user',content:prompt}];
     const t=await ask({system:c.sys,messages:msgs,image:render==='sim'?undefined:{mime:c.mime,data:c.b64},max:2000});x.querySelector('[data-w]').remove();x.insertAdjacentHTML('beforeend','<hr class="ps-hr">'+render_(t,render))}
-   catch(e){const w=x.querySelector('[data-w]');if(w)w.remove();x.insertAdjacentHTML('beforeend','<p style="color:var(--bad)">تعذّر: '+esc(e.message||e)+'</p>')}
+   catch(e){const w=x.querySelector('[data-w]');if(w)w.remove();x.insertAdjacentHTML('beforeend','<p style="color:var(--bad)">تعذّر: '+esc(arErr(e))+'</p>')}
    btn.disabled=false};
   const render_=(t,k)=>{if(k!=='sim')return `<div class="ps-sol">${esc(t)}</div><div class="ps-chk">🧑‍🏫 راجع الحل مع مدرّسك</div>`;
    const p=t.split(/-{2,}\s*الحل\s*-{2,}/);return `<div class="ps-sol">${esc(p[0].trim())}</div>`+(p[1]?`<details><summary>اعرض الحل بعد المحاولة</summary><div class="ps-sol" style="margin-top:8px">${esc(p[1].trim())}</div></details><div class="ps-chk">🧑‍🏫 راجع الحل مع مدرّسك</div>`:'')};
@@ -4813,10 +4897,10 @@ async function render(doc,n){const pg=await doc.getPage(n),v1=pg.getViewport({sc
   side=Math.round(side*.8)}
  return out.split(',')[1]}
 async function ask(imgs,pages){const sys='أنت قارئ نصوص (OCR) دقيق. المرفق صور لصفحات من كتاب مدرسي بالترتيب وأرقامها: '+pages.join('، ')+'. انسخ النص المطبوع في كل صفحة كما هو بدقة وبلغته (عربية أو إنكليزية) دون شرح أو تلخيص أو إضافة أو تصحيح. اكتب المعادلات والجداول والأرقام نصاً عادياً بلا LaTeX. تجاهل الصور والرسوم. قبل نص كل صفحة اكتب سطراً مستقلاً بالشكل «=== N ===» حيث N رقم الصفحة. وإن كانت الصفحة بلا نص فاكتب سطر الرقم وحده.';
- const r=await fetch(window.SA_PROXY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({cid:lsGet('sat.cid',''),book:true,system:sys,messages:[{role:'user',content:'انسخ نص هذه الصفحات.'}],images:imgs.map(d=>({mime:'image/jpeg',data:d})),max:3000})});
+ let r;for(let t=0;;t++){try{r=await fetch(window.SA_PROXY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({cid:lsGet('sat.cid',''),book:true,system:sys,messages:[{role:'user',content:'انسخ نص هذه الصفحات.'}],images:imgs.map(d=>({mime:'image/jpeg',data:d})),max:3000})});break}catch(e){if(t<2){await new Promise(z=>setTimeout(z,900*(t+1)));continue}throw new Error(window.saArErr?saArErr(e):'تحقق من الإنترنت')}}
  let j={};try{j=await r.json()}catch(e){}
  if(r.status===413)throw new Error('الصفحة كبيرة جداً على الخدمة. جرّب صفحة أخرى.');
- if(!r.ok||j.error)throw new Error((j.error&&(j.error.message||j.error))||('HTTP '+r.status));
+ if(!r.ok||j.error){const em=j.error&&(j.error.message||j.error);throw new Error(window.saArErr?saArErr(typeof em==='string'&&em?em:null,r.status):('HTTP '+r.status))}
  return String(j.text||'')}
 function split(t,pages){const o={},re=/^[ \t]*={2,}[ \t]*(\d+)[ \t]*={2,}[ \t]*$/gm,m=[];let x;while((x=re.exec(t)))m.push({n:+x[1],i:x.index,e:re.lastIndex});
  m.forEach((k,j)=>{if(pages.includes(k.n))o[k.n]=t.slice(k.e,j+1<m.length?m[j+1].i:undefined).trim()});
@@ -5305,9 +5389,9 @@ async function again(r,k){
  try{const body=Object.assign({},b,{messages:(b.messages||[]).slice(0,1).concat([{role:'assistant',content:sol.textContent.slice(0,3500)},{role:'user',content:P[k]}]),max:2200});delete body.image;
   const x=await F(window.SA_PROXY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const j=await x.json().catch(()=>({}));
   const w=box.querySelector('[data-w]');if(w)w.remove();
-  if(!x.ok||j.error)throw new Error((j.error&&(j.error.message||j.error))||('HTTP '+x.status));
+  if(!x.ok||j.error)throw new Error('HTTP '+x.status);
   const d=document.createElement('div');d.className='ps-sol';d.style.marginTop='8px';d.textContent=String(j.text||'').trim();if(k==='en')d.setAttribute('dir','ltr');box.appendChild(d)}
- catch(e){const w=box.querySelector('[data-w]');if(w)w.remove();const p=document.createElement('p');p.style.color='var(--bad)';p.textContent='تعذّر: '+(e.message||e);box.appendChild(p)}}
+ catch(e){const w=box.querySelector('[data-w]');if(w)w.remove();const p=document.createElement('p');p.style.color='var(--bad)';p.textContent='تعذّر: '+(window.saArErr?saArErr(e):(e.message||e));box.appendChild(p)}}
 function menu(btn,r){let m=document.getElementById('fx43-menu');if(m){m.remove();return}
  m=document.createElement('div');m.id='fx43-menu';m.setAttribute('dir','rtl');
  [['en','نفس الشرح بالإنكليزية (English)'],['ar','نفس الشرح بالعربية (عربي)'],['both','بالعربية والإنكليزية سوية']].forEach(a=>{const b=document.createElement('button');b.type='button';b.textContent=a[1];b.onclick=()=>{m.remove();again(r,a[0])};m.appendChild(b)});
