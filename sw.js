@@ -1,9 +1,9 @@
 /* © Um Al-bnaeen Basim. All rights reserved. */
-/* Update strategy (v1.87.0): the shell (page, version, worker) is ALWAYS fetched from the network first and never from the HTTP cache;
+/* Update strategy (v1.88.0): the shell (page, version, worker) is ALWAYS fetched from the network first and never from the HTTP cache;
    every other same-origin file is network-first too, with the cache only as an offline fallback.
    A new release (new V) takes over at once (skipWaiting + clients.claim) and deletes every older "sat-" cache.
    Only Cache Storage is touched: localStorage / IndexedDB (student data) are never read or removed here. */
-const V='sat-1.87.0';
+const V='sat-1.88.0';
 const FRESH=/(^|\/)(index\.html|version\.json|sw\.js)$|\/$/;
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{
