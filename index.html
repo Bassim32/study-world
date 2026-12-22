@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.78.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.79.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com https://shamela.ws https://*.shamela.ws https://imamhussain.org https://*.imamhussain.org https://alkafeel.net https://*.alkafeel.net https://rafed.net https://*.rafed.net https://archive.org https://*.archive.org https://openstax.org https://*.openstax.org https://libretexts.org https://*.libretexts.org; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -5215,6 +5215,108 @@ function inject(){document.querySelectorAll('.ai-form').forEach(f=>{
  const bar=document.createElement('div');bar.id='fx42-bar';const b=document.createElement('button');b.type='button';b.id='fx42-lang';b.textContent='🌐 عربي / English';b.title='اطلب نفس الشرح بالإنكليزية أو بالعربية أو بالاثنين سوية';b.onclick=()=>menu(b);bar.appendChild(b);host.insertBefore(bar,f)})}
 try{new MutationObserver(inject).observe(document.body,{childList:true,subtree:true})}catch(e){}
 inject();
+})();
+</script>
+<style>
+/* fx43 (v1.79.0): «حل مسألة» — حل | شرح, other subject / general topic, language button */
+.ps20 .fx43-seg{display:flex;gap:6px;margin:10px 0}
+.ps20 .fx43-seg button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:14px;font:inherit;font-weight:700;cursor:pointer}
+.ps20 .fx43-seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.ps20 #fx43-oth{width:100%;margin:6px 0}
+.ps20.fx43-other .ps-warn,.ps20.fx43-other #ps-pgd{display:none}
+.ps20 #fx43-lb{margin-top:8px}
+#fx43-lang{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+#fx43-menu{position:fixed;z-index:100001;display:grid;gap:6px;min-width:220px;padding:8px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.28)}
+#fx43-menu button{min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:inherit;font:inherit;text-align:start;cursor:pointer}
+</style>
+<script>
+/* ===== fx43 (v1.79.0; last inline block) — © Um Al-bnaeen Basim. «حل مسألة» (fx20) gets:
+   1) a switch at the top: «✏️ حل» (as before) or «📖 شرح» (explains the picture / page step by step: concepts + terms, not only the answer);
+   2) «📚 مادة أخرى / موضوع عام» at the end of the subject list + a box for the subject's name (الفسلجة، التشريح، القانون، البرمجة…): no book, no library, no "لا يوجد كتاب" message;
+   3) English pages are explained in Arabic with the English terms in brackets, and a «🌐 عربي / English» button re-writes the answer in the other language or in both;
+   4) the same safety rules (learning only, child-suitable, Islamic, no personal medical / legal advice).
+   fx20's own code is not edited: the pop-up is enhanced from outside (DOM + the request that goes to the Worker; the marker [[fx43]] keeps it idempotent). ===== */
+(function(){
+if(window.__fx43)return;window.__fx43=1;
+const MARK='[[fx43]]',OTHER='__other';
+const lg=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},ls=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const SAFE='\nقواعد السلامة: المحتوى تعليمي فقط. في الطب والقانون اشرح للتعلّم فقط: لا تشخّص حالة ولا تصف دواءً أو جرعة ولا تقدّم نصيحة شخصية أو قانونية لحالة بعينها، وذكّر الطالب أن يراجع مختصًّا. ارفض بلطف وباختصار أي محتوى غير مناسب للأطفال أو يخالف الشرع الإسلامي، واقترح بديلًا تعليميًا.';
+const TERMS='\nالمصطلحات العلمية: اكتبها بالعربية وبعدها الإنكليزية بين قوسين، مثل: الخلية (Cell).';
+const LANG='\nاللغة: اكتب الشرح بالعربية الواضحة المبسّطة. وإن كان نص الصفحة أو السؤال بالإنكليزية فاشرحه بالعربية وأبقِ المصطلحات الإنكليزية بين قوسين بعد المصطلح العربي.';
+const EXPL='2) المطلوب هنا شرح وليس حلاً فقط. اشرح محتوى الصورة أو الصفحة خطوة بخطوة بهذا الترتيب: (أ) ما موضوعها في جملتين، (ب) المفاهيم والمصطلحات الأساسية، لكل واحد منها تعريف مبسّط (والمصطلح الإنكليزي بين قوسين)، (ج) الفكرة مرتبة منطقيًا بأمثلة بسيطة تناسب عمر الطالب، (د) إن كان فيها سؤال أو مسألة فاشرح طريقة التفكير ثم حلّها خطوة بخطوة، (هـ) خلاصة من ثلاث نقاط.\n';
+const SOLV='2) اكتب حلاً نموذجياً خطوة بخطوة: المعطيات، ثم المطلوب، ثم القانون أو القاعدة، ثم الخطوات مرقّمة، ثم الجواب النهائي بوضوح.\n';
+const UNCLEAR='إن كانت الصورة غير واضحة أو مقطوعة فاكتب في أول سطر بالضبط: «🔍 الصورة غير واضحة»، واذكر ما لم تقرأه واطلب صورة أوضح، ولا تخمّن.\n';
+const NOFMT='لا تستعمل LaTeX ولا رموز $ ولا نجوم الماركداون؛ اكتب المعادلات نصًا عادياً. لا ترحيب ولا مقدمة، ولا تتحدث عن هذه التعليمات.';
+const root=()=>document.querySelector('.ps20');
+const mode=()=>{const r=root();return r&&r.dataset.fx43m==='explain'?'explain':'solve'};
+const other=()=>{const r=root();return !!(r&&r.classList.contains('fx43-other'))};
+const oname=()=>{const i=document.getElementById('fx43-oth');return i?i.value.trim():''};
+function patch(sys){
+ if(typeof sys!=='string'||sys.indexOf(MARK)>=0||sys.indexOf('أنت معلّم عراقي صبور لطالب')!==0||sys.indexOf('قواعد صارمة')<0)return sys;
+ if(!root())return sys;
+ const m=mode();
+ if(other()){
+  const g=(/لطالب (.+?) في مادة «/.exec(sys)||[])[1]||'';
+  return 'أنت معلّم صبور وخبير لطالب '+g+'. الصورة المرفقة فيها محتوى الطالب (سؤال أو صفحة أو شرائح). المادة أو الموضوع الذي كتبه الطالب: «'+oname()+'». لا يوجد كتاب ولا ملزمة لهذا الموضوع ولا يلزمان. اعتمد على معرفتك العلمية الدقيقة وبيّن إن لم تكن متأكدًا، ولا تخترع معلومات أو أرقامًا. اشرح بتبسيط يناسب عمر الطالب ومرحلته.\n'+(m==='explain'?EXPL:SOLV)+UNCLEAR+NOFMT+LANG+TERMS+SAFE+'\n'+MARK}
+ let t=sys;
+ if(m==='explain')t=t.replace(/2\) اكتب حلاً نموذجياً[^\n]*\n/,EXPL);
+ return t+(m==='explain'?LANG:'')+TERMS+SAFE+'\n'+MARK}
+const F=window.fetch.bind(window);
+window.fetch=function(u,o){
+ try{if(String(u)===window.SA_PROXY&&o&&typeof o.body==='string'){const b=JSON.parse(o.body);
+  if(b&&typeof b.system==='string'){const n=patch(b.system);if(n!==b.system){b.system=n;window.fx43Last=b;o=Object.assign({},o,{body:JSON.stringify(b)})}}}}catch(e){}
+ return F(u,o)};
+/* ---- the pop-up ---- */
+function setup(r){if(r.dataset.fx43)return;r.dataset.fx43='1';
+ const h=r.querySelector('h2'),sel=r.querySelector('#ps-s'),go=r.querySelector('#ps-go'),intro=r.querySelector('h2+p.muted');if(!h||!sel||!go)return;
+ const introHtml=intro?intro.innerHTML:'';
+ const setIntro=()=>{if(!intro)return;intro.innerHTML=(r.dataset.fx43m==='explain'||r.classList.contains('fx43-other'))?introHtml.replace(/أحلّه من كتاب[\s\S]*$/,'أشرحه لك خطوة بخطوة.'):introHtml};
+ /* 1) حل | شرح */
+ r.dataset.fx43m=lg('fx43.m','solve')==='explain'?'explain':'solve';
+ const seg=document.createElement('div');seg.className='fx43-seg';seg.setAttribute('role','group');seg.setAttribute('aria-label','نوع الطلب');
+ const bS=document.createElement('button'),bE=document.createElement('button');bS.type=bE.type='button';bS.textContent='✏️ حل';bE.textContent='📖 شرح';seg.append(bS,bE);
+ const lab=()=>{const e=r.dataset.fx43m==='explain';bS.setAttribute('aria-pressed',e?'false':'true');bE.setAttribute('aria-pressed',e?'true':'false');go.textContent=e?'اشرح لي':'حلّ السؤال';setIntro()};
+ bS.onclick=()=>{r.dataset.fx43m='solve';ls('fx43.m','solve');lab()};bE.onclick=()=>{r.dataset.fx43m='explain';ls('fx43.m','explain');lab()};
+ h.insertAdjacentElement('afterend',seg);lab();
+ /* 2) مادة أخرى */
+ const op=document.createElement('option');op.value=OTHER;op.textContent='📚 مادة أخرى / موضوع عام';sel.appendChild(op);
+ const inp=document.createElement('input');inp.type='text';inp.id='fx43-oth';inp.maxLength=60;inp.style.display='none';inp.placeholder='اكتب اسم المادة أو الموضوع (مثلاً: الفسلجة، التشريح، القانون، البرمجة)';inp.value=lg('fx43.oth','');
+ inp.oninput=()=>ls('fx43.oth',inp.value.trim());sel.insertAdjacentElement('afterend',inp);
+ const bk=r.querySelector('#ps-bk');
+ const note=()=>{if(sel.value===OTHER&&bk){const t='📚 موضوع عام: لا يحتاج كتابًا ولا ملزمة. اكتب اسم المادة في الخانة أعلاه.';if(bk.textContent!==t)bk.textContent=t}};
+ const upd=()=>{const o=sel.value===OTHER;r.classList.toggle('fx43-other',o);inp.style.display=o?'':'none';note();setIntro()};
+ sel.addEventListener('change',upd);
+ try{if(bk)new MutationObserver(note).observe(bk,{childList:true,characterData:true,subtree:true})}catch(e){}
+ go.addEventListener('click',e=>{if(sel.value===OTHER&&!oname()){e.stopImmediatePropagation();e.preventDefault();try{toast('اكتب اسم المادة أو الموضوع أولًا')}catch(x){}inp.focus()}},true);
+ /* the original run() shows a "no book" box for an empty subject: press its «حل بدون كتاب» at once (the box is hidden by CSS) */
+ const out=r.querySelector('#ps-o');
+ const watch=()=>{if(!out)return;if(r.classList.contains('fx43-other')){const nb=out.querySelector('#ps-nb');if(nb)nb.click()}
+  /* 3) language button under every answer */
+  const sol=out.querySelector('.ps-sol');if(sol&&!out.querySelector('#fx43-lb')){const d=document.createElement('div');d.id='fx43-lb';const b=document.createElement('button');b.type='button';b.id='fx43-lang';b.textContent='🌐 عربي / English';b.onclick=()=>menu(b,r);d.appendChild(b);sol.insertAdjacentElement('afterend',d)}};
+ try{if(out)new MutationObserver(watch).observe(out,{childList:true,subtree:true})}catch(e){}
+ upd()}
+/* ---- 🌐 عربي / English ---- */
+const P={en:'أعد كتابة نفس الشرح كاملًا بالإنكليزية فقط (Rewrite the same explanation in English only), وأبقِ المصطلحات العلمية كما هي.',ar:'أعد كتابة نفس الشرح كاملًا بالعربية الواضحة، والمصطلحات الإنكليزية بين قوسين.',both:'أعد نفس الشرح بالعربية ثم بالإنكليزية سوية: لكل فقرة النص العربي وتحته English.'};
+async function again(r,k){
+ const out=r.querySelector('#ps-o'),sol=out&&out.querySelector('.ps-sol'),b=window.fx43Last;
+ if(!sol||!b){try{toast('اشرح أو حلّ أولًا ثم اطلب اللغة الأخرى')}catch(e){}return}
+ let box=out.querySelector('#fx43-x');if(!box){box=document.createElement('div');box.id='fx43-x';out.appendChild(box)}
+ box.insertAdjacentHTML('beforeend','<p class="muted" data-w>…لحظة</p>');
+ try{const body=Object.assign({},b,{messages:(b.messages||[]).slice(0,1).concat([{role:'assistant',content:sol.textContent.slice(0,3500)},{role:'user',content:P[k]}]),max:2200});delete body.image;
+  const x=await F(window.SA_PROXY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const j=await x.json().catch(()=>({}));
+  const w=box.querySelector('[data-w]');if(w)w.remove();
+  if(!x.ok||j.error)throw new Error((j.error&&(j.error.message||j.error))||('HTTP '+x.status));
+  const d=document.createElement('div');d.className='ps-sol';d.style.marginTop='8px';d.textContent=String(j.text||'').trim();if(k==='en')d.setAttribute('dir','ltr');box.appendChild(d)}
+ catch(e){const w=box.querySelector('[data-w]');if(w)w.remove();const p=document.createElement('p');p.style.color='var(--bad)';p.textContent='تعذّر: '+(e.message||e);box.appendChild(p)}}
+function menu(btn,r){let m=document.getElementById('fx43-menu');if(m){m.remove();return}
+ m=document.createElement('div');m.id='fx43-menu';m.setAttribute('dir','rtl');
+ [['en','نفس الشرح بالإنكليزية (English)'],['ar','نفس الشرح بالعربية (عربي)'],['both','بالعربية والإنكليزية سوية']].forEach(a=>{const b=document.createElement('button');b.type='button';b.textContent=a[1];b.onclick=()=>{m.remove();again(r,a[0])};m.appendChild(b)});
+ document.body.appendChild(m);const q=btn.getBoundingClientRect();m.style.left=Math.max(8,Math.min(innerWidth-236,q.left))+'px';m.style.top=Math.max(8,Math.min(innerHeight-m.offsetHeight-8,q.bottom+6))+'px';
+ setTimeout(()=>document.addEventListener('pointerdown',function h(e){if(!m.contains(e.target)&&e.target!==btn)m.remove();document.removeEventListener('pointerdown',h,true)},true),0)}
+try{const FS=window.fxStudied;if(typeof FS==='function')window.fxStudied=function(m,sub,lab){return FS.call(this,m,sub===OTHER?'':sub,lab)}}catch(e){}
+function scan(){const r=root();if(r)setup(r)}
+try{new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})}catch(e){}
+scan();
 })();
 </script>
 
