@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.77.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.78.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com https://shamela.ws https://*.shamela.ws https://imamhussain.org https://*.imamhussain.org https://alkafeel.net https://*.alkafeel.net https://rafed.net https://*.rafed.net https://archive.org https://*.archive.org https://openstax.org https://*.openstax.org https://libretexts.org https://*.libretexts.org; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -4334,9 +4334,9 @@ const GIFT={m1:'m1x',m2:'m2x',m3:'m3x',g4s:'g4ss',g5s:'g5ss',g6s:'g6ss'},REG={};
 const GNAME={m1x:'الأول المتوسط (متميزين)',m2x:'الثاني المتوسط (متميزين)',m3x:'الثالث المتوسط (متميزين)',g4ss:'الرابع العلمي (متميزين)',g5ss:'الخامس العلمي (متميزين)',g6ss:'السادس العلمي (متميزين)'};
 const GG=[['المرحلة المتوسطة — المتميزين',[['m1x',GNAME.m1x],['m2x',GNAME.m2x],['m3x',GNAME.m3x]]],['المرحلة الإعدادية العلمي — المتميزين',[['g4ss',GNAME.g4ss],['g5ss',GNAME.g5ss],['g6ss',GNAME.g6ss]]]];
 if(!GRADES.some(x=>x[0]==='m1x')){GG.forEach(g=>{GRADE_GROUPS.push(g);g[1].forEach(x=>GRADES.push(x))})}
-const BI={math:'الرياضيات (Mathematics)',bio:'الأحياء (Biology)',chem:'الكيمياء (Chemistry)',physics:'الفيزياء (Physics)',islamic:'التربية الإسلامية (Islamic Education)',arab:'اللغة العربية (Arabic)',eng:'اللغة الإنكليزية (English)',social:'الاجتماعيات (Social Studies)',comp:'الحاسوب (Computer)',french:'اللغة الفرنسية (French)',kurd:'اللغة الكردية (Kurdish)',earth:'علم الأرض (Earth Science)',art:'التربية الفنية (Art Education)',sport:'التربية الرياضية (Physical Education)'};
+const BI={math:'الرياضيات (Mathematics)',bio:'الأحياء (Biology)',chem:'الكيمياء (Chemistry)',physics:'الفيزياء (Physics)',islamic:'التربية الإسلامية (Islamic Education)',arab:'اللغة العربية (Arabic)',eng:'اللغة الإنكليزية (English)',social:'الاجتماعيات (Social Studies)',comp:'الحاسوب (Computer)',french:'اللغة الفرنسية (French)',kurd:'اللغة الكردية (Kurdish)',earth:'علم الأرض (Earth Science)',art:'التربية الفنية (Art Education)',sport:'التربية الرياضية (Physical Education)',moral:'التربية الأخلاقية (Ethics Education)'};
 const M=['math','bio','chem','physics','islamic','arab','eng'];
-const LISTS={m1x:M.concat(['social','comp','french']),m2x:M.concat(['social','comp','french']),m3x:M.concat(['social','french']),g4ss:M.concat(['comp','kurd','french']),g5ss:M.concat(['comp','kurd','french','earth']),g6ss:M.concat(['french'])};
+const LISTS={m1x:M.concat(['social','comp','french','moral']),m2x:M.concat(['social','comp','french','moral']),m3x:M.concat(['social','french']),g4ss:M.concat(['comp','kurd','french']),g5ss:M.concat(['comp','kurd','french','earth']),g6ss:M.concat(['french'])};
 /* علم الأرض: مادة جديدة بدرسين مبسّطين (الخامس العلمي المتميزين) */
 try{if(typeof subjList!=='undefined'&&!subjList.some(s=>s.id==='earth')){const o={id:'earth',name:'علم الأرض',color:'#8a6d3b',lessons:[
 {id:'layers',title:'طبقات الأرض',note:['تتكوّن الأرض من ثلاث طبقات رئيسة: القشرة والستار واللب.','القشرة هي الطبقة الخارجية الرقيقة الصلبة التي نعيش عليها.','الستار هو الطبقة الوسطى، وهو أكبر الطبقات حجمًا.','اللب في المركز، وينقسم إلى لب خارجي سائل ولب داخلي صلب.'],ex:'مثال: القشرة هي أرقّ طبقات الأرض.',mcq:[['الطبقة الخارجية الرقيقة من الأرض:',['القشرة','الستار','اللب الخارجي','اللب الداخلي'],0,'القشرة هي الطبقة الخارجية.'],['أكبر طبقات الأرض حجمًا:',['القشرة','الستار','اللب','الغلاف الجوي'],1,'الستار هو الأكبر حجمًا.'],['اللب الداخلي للأرض:',['سائل','غازي','صلب','فارغ'],2,'اللب الداخلي صلب.']]},
@@ -5158,6 +5158,63 @@ function board(){const g=document.getElementById('g-shared');if(!g||g.hidden)ret
 function tick(){const w=document.getElementById('fx-owl');if(w)arm(w);board()}
 try{new MutationObserver(tick).observe(document.body,{childList:true,subtree:true})}catch(e){}
 tick();
+})();
+</script>
+<style>
+/* fx42 (v1.78.0): language button of the AI helper */
+#fx42-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+#fx42-lang{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+#fx42-menu{position:fixed;z-index:100001;display:grid;gap:6px;min-width:220px;padding:8px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.28)}
+#fx42-menu button{min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:inherit;font:inherit;text-align:start;cursor:pointer}
+#fx42-menu button:hover{background:var(--accent-soft)}
+</style>
+<script>
+/* ===== fx42 (v1.78.0; last inline block) — © Um Al-bnaeen Basim. The AI helper explains ANY educational topic, also outside the school curriculum.
+   Done on the way to the Worker (every POST to SA_PROXY / desktop.ask is idempotent through the marker [[fx42]]), for the teaching prompts only:
+   the main helper («أنت أستاذ عراقي خبير وصبور …») and the picture explainer («أنت معلم عراقي صبور لطالب …»). JSON-only helpers, the OCR reader, the classifier,
+   the teach-back mode and the classmate persona are NOT touched.
+   - the "grade only" sentence is relaxed: curriculum questions still follow the grade (and the book page is cited), other topics are explained at the student's age.
+   - language = the student's language (Arabic or English); scientific terms Arabic (English); medicine/law = learning only, see a specialist; unsuitable / un-Islamic = polite refusal.
+   - the button «🌐 عربي / English» re-asks the last question in the other language or in both. ===== */
+(function(){
+if(window.__fx42)return;window.__fx42=1;
+const MARK='[[fx42]]';
+const TEACH=/أنت أستاذ عراقي خبير وصبور|أنت معلم عراقي صبور لطالب/;
+const BLOCK='\n\n'+MARK+' تعليمات النطاق واللغة (تقدّم على أي تعليمة سابقة تخالفها):\n'+
+'1) النطاق: اشرح أي موضوع تعليمي يسأل عنه الطالب أو يرفعه (كتاب أو ملف PDF أو صورة)، حتى من خارج المنهج: الطب والهندسة والقانون والعلوم واللغات وغيرها. إن كان السؤال من منهج الطالب وفي المصادر نص من كتابه فاعتمد عليه واذكر الصفحة كما سبق؛ وإن لم يكن في كتابه فاشرح من معرفتك الدقيقة وقل باختصار إنه من خارج كتابه.\n'+
+'2) اللغة: أجب بنفس لغة سؤال الطالب (عربي أو English). وإن طلب الشرح بلغة أخرى أو باللغتين فافعل؛ وعند طلب اللغتين اكتب العربية ثم English تحت كل فقرة. وإن طُلب شكل «التلميح: … الحل: …» فأبقِ الكلمتين «التلميح:» و«الحل:» كما هما بالعربية حتى لو كان الشرح بالإنكليزية.\n'+
+'3) المصطلحات العلمية بالعربية وبعدها الإنكليزية بين قوسين، مثل: الخلية (Cell). وفي الشرح الإنكليزي اكتب المصطلح بالإنكليزية ثم العربية بين قوسين.\n'+
+'4) اشرح بتبسيط يناسب عمر الطالب ومرحلته وبأمثلة قريبة منه، من الأبسط إلى الأعمق.\n'+
+'5) الطب والقانون: شرح للتعلّم فقط. لا تشخّص حالة ولا تصف دواءً أو جرعة ولا تقدّم نصيحة شخصية أو قانونية لحالة بعينها، وذكّر الطالب أن يراجع مختصًّا (طبيبًا أو محاميًا).\n'+
+'6) ارفض بلطف وباختصار أي طلب غير مناسب للأطفال أو يخالف الشرع الإسلامي، واقترح بديلًا تعليميًا مناسبًا.';
+function patch(sys){
+ if(typeof sys!=='string'||sys.indexOf(MARK)>=0||!TEACH.test(sys))return sys;
+ let t=sys.replace(/» فقط: اشرح وحُلّ بحسب منهج هذا الصف[^\n]*?باختصار\.\s*/,'»: إن كان السؤال من منهج هذا الصف فاشرح وحُلّ بحسب منهجه وبمستواه ولا تستخدم محتوى من صفوف أخرى؛ وإن كان من خارج منهجه فاشرحه بتبسيط يناسب عمره ومرحلته. ');
+ t=t.replace('تشرح لطالب بالعربية الواضحة','تشرح لطالب بلغته');
+ return t+BLOCK}
+function note(b){try{const m=(b&&b.messages||[]),l=m[m.length-1];if(l&&l.role==='user'){const x=/سؤال الطالب:\s*([\s\S]*)$/.exec(String(l.content));if(x&&x[1].trim())window.fx42Last=x[1].trim().slice(0,600)}}catch(e){}}
+const F=window.fetch.bind(window);
+window.fetch=function(u,o){
+ try{if(String(u)===window.SA_PROXY&&o&&typeof o.body==='string'){const b=JSON.parse(o.body);if(b&&typeof b.system==='string'){note(b);const n=patch(b.system);if(n!==b.system){b.system=n;o=Object.assign({},o,{body:JSON.stringify(b)})}}}}catch(e){}
+ return F(u,o)};
+try{const d=window.desktop;if(d&&typeof d.ask==='function'){const oa=d.ask.bind(d);d.ask=function(p){try{if(p&&typeof p.system==='string')p=Object.assign({},p,{system:patch(p.system)})}catch(e){}return oa(p)}}}catch(e){}
+/* ---- the button ---- */
+const SUF={en:' — اشرح لي نفس الموضوع بالإنكليزية فقط (Please explain this same topic in English only).',ar:' — اشرح لي نفس الموضوع بالعربية.',both:' — اشرح لي نفس الموضوع بالعربية والإنكليزية سوية (Please explain in both Arabic and English).'};
+function ask(mode){const f=document.querySelector('.ai-form'),ta=f&&f.querySelector('textarea');
+ if(!ta)return;const q=window.fx42Last;if(!q){try{toast('اسأل سؤالًا أولًا ثم اطلب الشرح بلغة أخرى')}catch(e){}return}
+ if(typeof AI==='object'&&AI&&AI.busy)return;
+ ta.value=q+SUF[mode];try{ta.dispatchEvent(new Event('input',{bubbles:true}))}catch(e){}
+ if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}))}
+function menu(btn){let m=document.getElementById('fx42-menu');if(m){m.remove();return}
+ m=document.createElement('div');m.id='fx42-menu';m.setAttribute('dir','rtl');
+ [['en','نفس الشرح بالإنكليزية (English)'],['ar','نفس الشرح بالعربية (عربي)'],['both','🌐 بالعربية والإنكليزية سوية']].forEach(a=>{const b=document.createElement('button');b.type='button';b.textContent=a[1];b.onclick=()=>{m.remove();ask(a[0])};m.appendChild(b)});
+ document.body.appendChild(m);const r=btn.getBoundingClientRect();m.style.insetInlineStart='auto';m.style.left=Math.max(8,Math.min(innerWidth-236,r.left))+'px';m.style.top=Math.max(8,r.top-m.offsetHeight-8)+'px';
+ setTimeout(()=>document.addEventListener('pointerdown',function h(e){if(!m.contains(e.target)&&e.target!==btn){m.remove()}document.removeEventListener('pointerdown',h,true)},true),0)}
+function inject(){document.querySelectorAll('.ai-form').forEach(f=>{
+ const host=f.parentElement;if(!host||host.querySelector('#fx42-lang'))return;
+ const bar=document.createElement('div');bar.id='fx42-bar';const b=document.createElement('button');b.type='button';b.id='fx42-lang';b.textContent='🌐 عربي / English';b.title='اطلب نفس الشرح بالإنكليزية أو بالعربية أو بالاثنين سوية';b.onclick=()=>menu(b);bar.appendChild(b);host.insertBefore(bar,f)})}
+try{new MutationObserver(inject).observe(document.body,{childList:true,subtree:true})}catch(e){}
+inject();
 })();
 </script>
 
