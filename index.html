@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.91.4"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})});setInterval(()=>r.update().catch(()=>{}),36e5);let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.92.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})});setInterval(()=>r.update().catch(()=>{}),36e5);let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com https://shamela.ws https://*.shamela.ws https://imamhussain.org https://*.imamhussain.org https://alkafeel.net https://*.alkafeel.net https://rafed.net https://*.rafed.net https://archive.org https://*.archive.org https://openstax.org https://*.openstax.org https://libretexts.org https://*.libretexts.org; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -2474,6 +2474,40 @@ window.fetch=async function(u,o){
 .fx19-two{display:flex;gap:14px}.fx19-two label{display:flex;gap:5px;align-items:center}
 .fx19-wds{display:flex;flex-wrap:wrap;gap:4px}.fx19-wds label{display:inline-flex;align-items:center;gap:3px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 8px;font-size:.76rem}
 .fx19-ex-none{opacity:.9;font-size:.88rem}
+/* fx50 (v1.92.0): solid calendar panels that follow day / night mode (the page photo stays behind the weather and prayer cards only) */
+.fx19-month{display:none!important}
+#fx50,#fx50-ls,#cal-det.cal-glass,#fx19-wk.cal-glass,#fx19-bar.cal-glass{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#fx50 :is(h2,h3,b),#fx50-ls :is(h2,h3,b),#cal-det :is(h2,h3,b),#fx19-wk :is(h2,h3,b){color:var(--ink)}
+#fx50 :is(small,.muted),#fx50-ls :is(small,.muted),#cal-det :is(small,.muted),#fx19-wk small{color:var(--ink2)}
+#cal-det .btn,#fx19-wk .btn,#fx50 .btn{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+#cal-det .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#cal-det .fx19-f input:not([type=radio]):not([type=checkbox]),#cal-det .fx19-f select,#cal-det .fx19-it select{background:var(--surface2);color:var(--ink);border:1px solid var(--line);color-scheme:normal}
+#cal-det .fx19-it,.fx19-exr+.fx19-exr{border-color:var(--line)}#cal-det .fx19-wds label{border-color:var(--line)}
+#fx19-bar button{background:var(--surface2)!important;color:var(--ink)!important;border:1px solid var(--line)!important}#fx19-bar button.on{background:var(--accent)!important;color:var(--accent-ink)!important}
+#fx19-wk .fx19-wd{background:var(--surface2)}#fx19-wk .fx19-wd.sel{outline:2px solid var(--accent)}#fx19-wk .fx19-chip{color:var(--ink)}
+.fx19-wkmode #fx50,.fx19-wkmode #fx50-ls{display:none}
+#fx50{padding:14px!important}
+.f50-tg{display:flex;gap:4px;padding:3px;border-radius:999px;background:var(--surface2);width:max-content;margin:0 auto 10px}
+.f50-tg button{border:0;background:none;color:var(--ink);font:inherit;padding:7px 18px;border-radius:999px;min-height:38px;cursor:pointer}
+.f50-tg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.f50-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.f50-hd>div{text-align:center;min-width:0}.f50-hd b{display:block;font-size:1.4rem;line-height:1.3}.f50-hd small{display:block;font-size:.78rem}
+.f50-nv{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-size:1.3rem;cursor:pointer;flex:none}
+.f50-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.f50-w{font-size:.72rem;color:var(--ink2);padding:3px 0}
+.f50d{position:relative;min-height:56px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px 0 12px;min-width:0}
+.f50d b{font-size:1.15rem;font-weight:700;line-height:1;display:grid;place-items:center;min-width:30px;height:30px;border-radius:50%;color:var(--ink)}
+.f50d s{text-decoration:none;font-size:.66rem;color:var(--ink2);line-height:1.1}
+.f50d.td b{background:var(--accent);color:var(--accent-ink)}
+.f50d.sel{border-color:var(--accent);background:var(--accent-soft)}
+.f50d .mk{position:absolute;bottom:2px;inset-inline:0;font-size:.7rem;line-height:1;display:flex;justify-content:center;align-items:center;gap:2px}
+.f50d .mk i{width:5px;height:5px;border-radius:50%;background:var(--c);display:inline-block}
+.f50d:focus-visible,.f50-r:focus-visible,.f50-nv:focus-visible,.f50-tg button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.f50-k{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.74rem;color:var(--ink2);margin-top:10px}.f50-k i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-inline-end:4px}
+.f50-t{margin-top:8px}
+#fx50-ls h3{font-size:.95rem;margin:0 0 6px}
+.f50-r{display:flex;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;min-width:0}
+.f50-r .ic{font-size:1.1rem;flex:none}.f50-r b{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}.f50-r small{white-space:nowrap;font-size:.74rem}
 </style>
 <script>
 /* ===== fx19 (v1.59.0): calendar additions. Data: S.plan.cal[date] = [{id,t,s?,tm?,rep?,rm?}], S.plan.exams = [{s,d,tm?,rm?}], S.log = study minutes. Files: hijri.json (month-start corrections), events.json (occasions). ===== */
@@ -2616,7 +2650,7 @@ function decorate(g){g.dataset.fx19='1';const R=reps(),mm=minMap(),heat=heatOn()
   sub.textContent=(a.m===z.m?HM[a.m-1]+' '+a.y:HM[a.m-1]+' – '+HM[z.m-1]+' '+z.y)+' هـ'+(i>=0?' '+old.slice(i):'')}
  let k=mc&&mc.querySelector('.fx19-key');if(!k&&mc){k=document.createElement('div');k.className='fx19-key';g.after(k)}
  if(k)k.innerHTML=['holiday','joy','mourn'].map(t=>'<span><i style="--c:'+TC[t]+'"></i>'+TL[t]+'</span>').join('')+(heat?'<span class="hm">دراسة: أقل '+[.12,.2,.3,.42,.55].map(a=>'<s style="background:rgba(110,231,183,'+a+')"></s>').join('')+' أكثر</span>':'')}
-function refresh(){const g=document.querySelector('.cal-g');if(g)decorate(g);renderTop();renderWeek();if(sel!=null)renderDet();syncAndroid()}
+function refresh(){const g=document.querySelector(".cal-g");if(g)decorate(g);renderTop();renderWeek();if(sel!=null)renderDet();try{render50()}catch(e){console.warn(e)}syncAndroid()}
 function changed(){try{save()}catch(e){}refresh()}
 
 /* ---------- day panel ---------- */
@@ -2628,8 +2662,9 @@ function itemsHtml(n){const k=keyOfN(n);let h='';
  const cl=classesOn(n);if(cl.length)h+='<h3>📚 الحصص</h3><div class="fx19-wl">'+cl.map(c=>'<span class="fx19-chip" style="--c:'+cc(c.v)+'">'+(c.i+1)+' · '+E_(c.v)+'</span>').join('')+'</div>';
  const ex=examsOn(k);if(ex.length)h+='<h3>📝 امتحانات</h3>'+ex.map(({x,i})=>'<div class="fx19-it" style="flex-wrap:wrap"><span><i style="--c:'+EXC+'"></i><b>'+E_(sName(x.s))+'</b></span>'+remSel('data-x19ex="'+i+'" aria-label="تذكير الامتحان"',x.rm)+'</div>').join('');
  const ev=evOn(n);const OI=e=>{const k=e.k||(e.type==='mourn'?'mourn':(e.type==='joy'?'celebrate':''));return k==='mourn'?'🖤':(k==='celebrate'?'🎉':'🗓️')};
- h+='<h3>📌 أحداث</h3>'+o.map(e=>'<div class="fx19-it fx19-occ"><span><i style="--c:'+oc(e)+'"></i><b>'+OI(e)+' '+E_(e.t)+'</b> <small>('+TL[e.type||'other']+')</small></span></div>').join('')+(ev.length?ev.map(({e,k:sk,occ:oo})=>{const bits=[];if(e.tm)bits.push('🕒 '+f12(tmMin(e.tm)));if(e.s)bits.push(E_(e.s));if(e.rep)bits.push('🔁 '+({d:'يومياً',w:'أسبوعياً',m:'شهرياً'}[e.rep.k]||'')+(e.rep.until?' حتى '+e.rep.until:''));if(e.rm)bits.push('🔔 '+(RM.find(r=>r[0]===String(e.rm))||[])[1]);
-  return '<div class="fx19-it"><span><i style="--c:'+evColor(e)+'"></i><b>'+E_(e.t)+'</b>'+(bits.length?'<br><small>'+bits.join(' · ')+'</small>':'')+'</span><button class="btn" data-x19rm="'+sk+'|'+e.id+'"'+(oo?' data-series="1"':'')+'>حذف</button></div>'}).join(''):(o.length?'':'<p class="muted" style="margin:4px 0">لا أحداث في هذا اليوم.</p>'));
+ /* v1.92.0: the day's occasions now show in the «مناسبات اليوم المختار» list under the calendar (fx50) */
+ h+='<h3>📌 أحداثك</h3>'+(ev.length?ev.map(({e,k:sk,occ:oo})=>{const bits=[];if(e.tm)bits.push('🕒 '+f12(tmMin(e.tm)));if(e.s)bits.push(E_(e.s));if(e.rep)bits.push('🔁 '+({d:'يومياً',w:'أسبوعياً',m:'شهرياً'}[e.rep.k]||'')+(e.rep.until?' حتى '+e.rep.until:''));if(e.rm)bits.push('🔔 '+(RM.find(r=>r[0]===String(e.rm))||[])[1]);
+  return '<div class="fx19-it"><span><i style="--c:'+evColor(e)+'"></i><b>'+E_(e.t)+'</b>'+(bits.length?'<br><small>'+bits.join(' · ')+'</small>':'')+'</span><button class="btn" data-x19rm="'+sk+'|'+e.id+'"'+(oo?' data-series="1"':'')+'>حذف</button></div>'}).join(''):'<p class="muted" style="margin:4px 0">لا أحداث في هذا اليوم.</p>');
  return h}
 function formHtml(n){const wd=wdOf(n),until=keyOfN(n+90);
  return '<form class="fx19-f" id="fx19-f" autocomplete="off"><div class="fx19-two"><label><input type="radio" name="k" value="ev" checked> حدث</label><label><input type="radio" name="k" value="ex"> امتحان</label></div>'
@@ -2668,6 +2703,46 @@ function renderWeek(){const w=$('fx19-wk');if(!w)return;if(wkS==null)wkS=wkStart
   h+='<div class="fx19-wd'+(n===t?' today':'')+(n===sel?' sel':'')+'" data-fxd="'+n+'" style="'+(heatOn()&&m?'background:rgba(110,231,183,'+heatLevel(m)+')':'')+'"><div class="fx19-wh"><b>'+WD[wdOf(n)]+' '+dom(n)+' '+GM[new Date(n*864e5).getUTCMonth()]+'</b><small>'+hj.d+' '+HM[hj.m-1]+(m?' · 📖 '+m+' د':'')+'</small></div>'+(chips.length?'<div class="fx19-wl">'+chips.join('')+'</div>':'')+'</div>'}
  if(w.__h!==h){w.__h=h;w.innerHTML=h}}
 
+/* ---------- fx50 (v1.92.0): redesigned month calendar. A solid panel (follows day / night mode) with a «هجري | ميلادي» switch (Hijri first by default: the big number and the month title are Hijri, the Gregorian date is small under it; Gregorian mode is the opposite).
+   Today = a coloured circle; occasion days get 🌸 (joy) or 🕯️ (mourning) under the number; no weather inside the cells. Under the grid: the selected day's occasions, then the whole month's occasions. The app.js grid (.fx19-month) stays in the page but hidden; this one reads the same data (hijri(), occ(), user events, exams, study minutes). ---------- */
+let fmode=lsr('fx50.mode')==='g'?'g':'h',vm=null;
+const idxH=h=>h.y*12+h.m-1;
+function hStart(y,m){const t=todayN(),h0=hijri(t),tg=y*12+m-1;let n=t-(h0.d-1)+Math.round((tg-idxH(h0))*29.53),g=0;
+ while(idxH(hijri(n))<tg&&g++<90)n++;while(idxH(hijri(n))>=tg&&g++<190)n--;return n+1}
+function f50view(){if(!vm||vm.mode!==fmode){if(fmode==='h'){const h=hijri(todayN());vm={mode:'h',y:h.y,m:h.m}}else{const d=new Date(todayN()*864e5);vm={mode:'g',y:d.getUTCFullYear(),m:d.getUTCMonth()}}}
+ let n0,len,title,sub;const gy=n=>new Date(n*864e5).getUTCFullYear(),gm=n=>new Date(n*864e5).getUTCMonth();
+ if(vm.mode==='h'){n0=hStart(vm.y,vm.m);len=0;while(len<31&&idxH(hijri(n0+len))===vm.y*12+vm.m-1)len++;
+  const a=n0,z=n0+len-1;title=HM[vm.m-1]+' '+vm.y;sub=gm(a)===gm(z)?GM[gm(a)]+' '+gy(a):GM[gm(a)]+(gy(a)!==gy(z)?' '+gy(a):'')+' – '+GM[gm(z)]+' '+gy(z)}
+ else{n0=dayNum(vm.y,vm.m,1);len=dayNum(vm.y,vm.m+1,1)-n0;const a=hijri(n0),z=hijri(n0+len-1);title=GM[vm.m]+' '+vm.y;sub=idxH(a)===idxH(z)?HM[a.m-1]+' '+a.y:HM[a.m-1]+(a.y!==z.y?' '+a.y:'')+' – '+HM[z.m-1]+' '+z.y}
+ return{n0,len,title,sub}}
+const kind50=e=>e.k||(e.type==='mourn'?'mourn':(e.type==='joy'?'celebrate':''));
+function f50cell(n,R,mm,heat,tn){const k=keyOfN(n),h=hijri(n),o=occ(n);let j=0,m=0;o.forEach(e=>{const q=kind50(e);if(q==='mourn')m=1;else if(q==='celebrate')j=1});
+ const dots=[];if(o.some(e=>e.type==='holiday'))dots.push(TC.holiday);if(examsOn(k).length)dots.push(EXC);if(evOn(n,R).length)dots.push(EVC);
+ const big=fmode==='h'?h.d:dom(n),sm=fmode==='h'?dom(n):h.d,a=heat?heatLevel(mm[k]):0;
+ return '<button type="button" class="f50d'+(n===tn?' td':'')+(n===sel?' sel':'')+'" data-d="'+k+'" aria-label="'+E_(dom(n)+' '+GM[new Date(n*864e5).getUTCMonth()]+' — '+hTxt(n)+(j?' — مناسبة فرح':'')+(m?' — مناسبة حزن':''))+'"'+(n===sel?' aria-pressed="true"':'')+(a&&n!==sel?' style="background:rgba(110,231,183,'+a+')"':'')+'><b>'+big+'</b><s>'+sm+'</s><span class="mk">'+(j?'🌸':'')+(m?'🕯️':'')+dots.map(c=>'<i style="--c:'+c+'"></i>').join('')+'</span></button>'}
+function f50row(e,n){const q=kind50(e),ic=q==='mourn'?'🕯️':(q==='celebrate'?'🌸':(e.type==='holiday'?'📅':'🗓️')),h=hijri(n),g=dom(n)+' '+GM[new Date(n*864e5).getUTCMonth()],hh=h.d+' '+HM[h.m-1];
+ return '<div class="f50-r" data-f50d="'+keyOfN(n)+'" role="button" tabindex="0"><span class="ic" aria-hidden="true">'+ic+'</span><b>'+E_(e.t)+'</b><small>'+(fmode==='h'?hh+' · '+g:g+' · '+hh)+'</small></div>'}
+function render50(){const g=document.querySelector('.cal-g'),fm=document.querySelector('.fx19-month');if(!g||!fm)return;
+ let s=$('fx50'),l=$('fx50-ls');
+ if(!s){s=document.createElement('section');s.id='fx50';s.className='card cal-glass';fm.after(s)}
+ if(!l){l=document.createElement('section');l.id='fx50-ls';l.className='card cal-glass';s.after(l)}
+ const V=f50view(),R=reps(),mm=minMap(),heat=heatOn(),tn=todayN(),pd=(wdOf(V.n0)+1)%7;
+ let h='<div class="f50-tg" role="group" aria-label="نوع التقويم"><button type="button" data-f50="h" aria-pressed="'+(fmode==='h')+'">هجري</button><button type="button" data-f50="g" aria-pressed="'+(fmode==='g')+'">ميلادي</button></div>'
+  +'<div class="f50-hd"><button type="button" class="f50-nv" data-f50="n" aria-label="الشهر التالي">‹</button><div><b>'+E_(V.title)+'</b><small>'+E_(V.sub)+'</small></div><button type="button" class="f50-nv" data-f50="p" aria-label="الشهر السابق">›</button></div>'
+  +'<div class="f50-g">'+['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'].map(w=>'<div class="f50-w">'+w+'</div>').join('')+'<span></span>'.repeat(pd);
+ for(let i=0;i<V.len;i++)h+=f50cell(V.n0+i,R,mm,heat,tn);
+ h+='</div><div class="f50-k"><span>🌸 فرح</span><span>🕯️ حزن</span><span><i style="--c:'+TC.holiday+'"></i>عطلة</span><span><i style="--c:'+EXC+'"></i>امتحان</span><span><i style="--c:'+EVC+'"></i>حدثك</span></div><div class="f50-t"><button type="button" class="btn" data-f50="t">اليوم</button></div>';
+ if(s.__h!==h){s.__h=h;s.innerHTML=h}
+ const sn=sel!=null?sel:tn,so=occ(sn);let m='';
+ for(let i=0;i<V.len;i++){const n=V.n0+i;occ(n).forEach(e=>{m+=f50row(e,n)})}
+ const lh='<h3>📌 مناسبات اليوم المختار <small>· '+E_(dom(sn)+' '+GM[new Date(sn*864e5).getUTCMonth()]+' — '+hTxt(sn))+'</small></h3>'+(so.length?so.map(e=>f50row(e,sn)).join(''):'<p class="muted" style="margin:4px 0">لا مناسبات بهذا اليوم.</p>')
+  +'<h3 style="margin-top:14px">مناسبات شهر '+E_(V.title)+'</h3>'+(m||'<p class="muted" style="margin:4px 0">لا مناسبات بهذا الشهر.</p>');
+ if(l.__h!==lh){l.__h=lh;l.innerHTML=lh}}
+function f50act(a){if(a==='h'||a==='g'){fmode=a;lsw('fx50.mode',a);vm=null}
+ else if(a==='n'||a==='p'){f50view();const d=a==='n'?1:-1;if(vm.mode==='h'){vm.m+=d;if(vm.m>12){vm.m=1;vm.y++}if(vm.m<1){vm.m=12;vm.y--}}else{vm.m+=d;if(vm.m>11){vm.m=0;vm.y++}if(vm.m<0){vm.m=11;vm.y--}}}
+ else if(a==='t'){vm=null;sel=todayN();renderDet();renderWeek()}
+ render50()}
+
 /* ---------- wiring ---------- */
 function applyMode(){const w=document.querySelector('.cal-wrap');if(!w)return;w.classList.toggle('fx19-wkmode',mode()==='w');
  const b=$('fx19-bar');if(b){b.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x.dataset.m===mode()));const hb=b.querySelector('[data-heat]');if(hb)hb.classList.toggle('on',heatOn())}}
@@ -2677,18 +2752,19 @@ function ensure(){const w=document.querySelector('.cal-wrap'),g=document.querySe
  if(!$('fx19-bar')){const b=document.createElement('section');b.id='fx19-bar';b.className='card cal-glass';b.innerHTML='<button type="button" data-m="m">📅 شهر</button><button type="button" data-m="w">🗓️ أسبوع</button><button type="button" data-heat="1" title="خريطة الدراسة">📖 الدراسة</button>';mc.before(b);
   const k=document.createElement('section');k.id='fx19-wk';k.className='card cal-glass';mc.after(k);renderWeek()}
  const h=$('cal-hd');if(h){let n=$('fx19-hd');if(!n){n=h.cloneNode(false);n.id='fx19-hd';h.after(n)}const tx=hTxt(todayN());if(n.textContent!==tx)n.textContent=tx}
- if(!g.dataset.fx19){if(sel!=null){const all=g.querySelectorAll('.cal-d');if(!all.length||sel<numOfKey(all[0].dataset.d)||sel>numOfKey(all[all.length-1].dataset.d))sel=null}decorate(g);renderTop()}
+ if(!g.dataset.fx19){decorate(g);renderTop()}try{render50()}catch(e){console.warn(e)}
  if(sel!=null){const dt=document.querySelector("#cal-det .fx19-det");if(!dt||dt.dataset.n!==String(sel)||dt.dataset.o!==occSig(sel))renderDet()}
  applyMode()}
 /* v1.91.4: choosing a day no longer depends on the 'click' event alone (a touch can end on the cell without a click reaching the page, e.g. on the highlighted «today» cell): the pointer-up of a tap also selects the cell under the finger, even when a non-interactive layer sits on top of it. */
-function pickDay(ds){const n=numOfKey(ds);sel=n;const again=()=>{if(sel!==n)return;renderDet();document.querySelectorAll('.cal-d').forEach(b=>b.classList.toggle('sel',b.dataset.d===ds))};setTimeout(again,0);setTimeout(again,150)}
+function pickDay(ds){const n=numOfKey(ds);sel=n;const again=()=>{if(sel!==n)return;renderDet();try{render50()}catch(e){}document.querySelectorAll('.cal-d,.f50d').forEach(b=>b.classList.toggle('sel',b.dataset.d===ds))};setTimeout(again,0);setTimeout(again,150)}
 const INTER='button:not(.cal-d),a,input,select,textarea,label,[role=dialog],#modal';
-function cellAt(x,y,t){const c=t&&t.closest&&t.closest('.cal-d');if(c)return c;if(t&&t.closest&&t.closest(INTER))return null;try{for(const e of document.elementsFromPoint(x,y)){const k=e.closest&&e.closest('.cal-d');if(k)return k}}catch(_){}return null}
+function cellAt(x,y,t){const c=t&&t.closest&&t.closest('.cal-d,.f50d');if(c)return c;if(t&&t.closest&&t.closest(INTER))return null;try{for(const e of document.elementsFromPoint(x,y)){const k=e.closest&&e.closest('.cal-d,.f50d');if(k)return k}}catch(_){}return null}
 let tapS=null;
 document.addEventListener('pointerdown',e=>{const c=cellAt(e.clientX,e.clientY,e.target);tapS=c?{x:e.clientX,y:e.clientY,d:c.dataset.d}:null},true);
 document.addEventListener('pointerup',e=>{const s=tapS;tapS=null;if(!s||Math.abs(e.clientX-s.x)>12||Math.abs(e.clientY-s.y)>12)return;const c=cellAt(e.clientX,e.clientY,e.target);if(c&&c.dataset.d===s.d)pickDay(s.d)},true);
 const root=()=>$('view')||document.body;
 root().addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+ const f5=t.closest('[data-f50]');if(f5){f50act(f5.dataset.f50);return}const fr=t.closest('[data-f50d]');if(fr){pickDay(fr.dataset.f50d);return}
  const d=cellAt(e.clientX,e.clientY,t);if(d&&d.dataset.d){pickDay(d.dataset.d);return}
  const m=t.closest('#fx19-bar [data-m]');if(m){lsw('fx19.mode',m.dataset.m);if(m.dataset.m==='w')wkS=wkStart(sel!=null?sel:todayN());renderWeek();applyMode();return}
  if(t.closest('#fx19-bar [data-heat]')){lsw('fx19.heat',heatOn()?'0':'1');refresh();applyMode();return}
@@ -5483,6 +5559,10 @@ scan();
 #fx45-strip .g{background:var(--accent,#0e7c86);color:var(--accent-ink,#fff);padding:0 14px;border-color:transparent}
 #fx45-strip button:focus-visible{outline:3px solid var(--accent,#0e7c86);outline-offset:2px}
 #fx45-np iframe{display:block;width:100%;height:100%;border:0}
+#fx45-np.bar{inset-inline:8px;bottom:auto;top:calc(8px + env(safe-area-inset-top,0px));width:auto;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:14px}
+#fx45-np.bar .t{flex:1;min-width:0;font-weight:700;font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fx45-np.bar button{flex:none;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface2,#f2f2f2);color:inherit;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+#fx45-np.bar button:focus-visible{outline:3px solid var(--accent,#0e7c86);outline-offset:2px}
 #fx45-np .b{display:flex;gap:6px;padding:6px}
 #fx45-np .b button{flex:1;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--surface2,#f2f2f2);color:inherit;font:inherit;font-weight:700;cursor:pointer}
 #fx45-np .b button:focus-visible{outline:3px solid var(--accent,#0e7c86);outline-offset:2px}
@@ -5533,24 +5613,22 @@ function ytId(u){try{const x=new URL(String(u||'')),h=x.hostname.toLowerCase();i
 /* v1.91.2: events.json field "audio" = a file of our own in the audio/ folder (e.g. "audio/nasheed-ali.mp3"), played by a small built-in player (▶ ⏸ ⏹ 🔇) instead of YouTube.
    If the file is missing or cannot play, the YouTube link ("nasheed") is used when there is one. Nothing is ever downloaded from YouTube or other sites. */
 const audOf=u=>{u=String(u||'').trim();return /^audio\/[A-Za-z0-9][A-Za-z0-9_.\- ]*\.(mp3|m4a|ogg|wav)$/i.test(u)&&u.indexOf('..')<0?u:''};
-const nsOf=e=>({a:audOf(e&&e.audio),y:ytId(e&&e.nasheed)});
+const nsOf=e=>({a:audOf(e&&e.audio),y:ytId(e&&e.nasheed),t:e&&e.t?(isBirth(e)?'مولد '+who(e.t):e.t):''});
 const hasNs=e=>{const n=nsOf(e);return !!(n.a||n.y)};
 let np=null,npMuted=false,npAu=null;
 function stopN(){if(npAu){try{npAu.pause();npAu.removeAttribute('src');npAu.load()}catch(e){}npAu=null}if(np){np.remove();np=null}npMuted=false}
 function playN(n){
  if(!n||inHall())return;stopN();stopSnd();
  if(!n.a){if(n.y)playYT(n.y);return}
- np=document.createElement('div');np.id='fx45-np';np.setAttribute('role','region');np.setAttribute('aria-label','أنشودة المناسبة');
- np.innerHTML='<div class="h">🎵 أنشودة المناسبة</div><div class="b"><button type="button" data-pp aria-label="تشغيل أو إيقاف مؤقت">⏸</button><button type="button" data-st>⏹ إيقاف</button><button type="button" data-mu>🔇 كتم</button></div>';
+ np=document.createElement('div');np.id='fx45-np';np.className='bar';np.setAttribute('role','region');np.setAttribute('aria-label','أنشودة المناسبة');
+ np.innerHTML='<span class="t">🌸 '+esc(n.t||'أنشودة المناسبة')+'</span><button type="button" data-st>⏹ إيقاف</button><button type="button" data-mu>🔇 كتم</button>';
  document.body.appendChild(np);
- const a=npAu=new Audio();a.preload='auto';const pp=np.querySelector('[data-pp]'),mu=np.querySelector('[data-mu]');let ti=0;
- const ui=()=>{pp.textContent=a.paused?'▶':'⏸'};
- a.onplay=ui;a.onpause=ui;a.onended=()=>{stopN()};
+ const a=npAu=new Audio();a.preload='auto';const mu=np.querySelector('[data-mu]');
+ a.onended=()=>{stopN()};
  a.onerror=()=>{if(npAu!==a)return;stopN();if(n.y)playYT(n.y)};
- pp.onclick=()=>{if(a.paused)a.play().catch(()=>{});else a.pause()};
  np.querySelector('[data-st]').onclick=stopN;
  mu.onclick=()=>{a.muted=!a.muted;npMuted=a.muted;mu.textContent=a.muted?'🔊 إلغاء الكتم':'🔇 كتم'};
- a.src=n.a;a.play().catch(err=>{if(err&&err.name==='NotAllowedError'){ui();const go=()=>{document.removeEventListener('pointerdown',go,true);if(npAu===a&&a.paused)a.play().catch(()=>{})};document.addEventListener('pointerdown',go,true)}})}
+ a.src=n.a;a.play().catch(err=>{if(err&&err.name==='NotAllowedError'){const go=()=>{document.removeEventListener('pointerdown',go,true);if(npAu===a&&a.paused)a.play().catch(()=>{})};document.addEventListener('pointerdown',go,true)}})}
 function yc(f){try{const w=np&&np.querySelector('iframe').contentWindow;if(w)w.postMessage(JSON.stringify({event:'command',func:f,args:[]}),'*')}catch(e){}}
 function playYT(id){
  if(!id||inHall())return;stopN();stopSnd();
@@ -5598,7 +5676,7 @@ async function run(evs,noSnd){
    Blocked by the browser → it starts with the first tap anywhere (see playN). Never inside a study hall. Setting «تشغيل الأناشيد تلقائياً» (fx45.auto, on by default). */
 const autoOn=()=>lg('fx45.auto','1')!=='0';
 function autoN(ev){if(!autoOn()||inHall())return false;const n=ev.map(nsOf).find(x=>x.a);if(!n)return false;
- const k=key(new Date())+'|'+ev.map(e=>e.t).join('|');if(lg('fx45.nd','')===k)return false;ls('fx45.nd',k);playN({a:n.a,y:''});return true}
+ const k=key(new Date())+'|'+ev.map(e=>e.t).join('|');if(lg('fx45.nd','')===k)return false;ls('fx45.nd',k);playN({a:n.a,y:'',t:n.t});return true}
 let pend='';
 /* v1.91.1: the card is marked as seen only when it is really shown, and the check repeats (every 5 min, on focus, when the window comes back) so an app left open past midnight still shows it on the day */
 function daily(){const td=today();if(!box)mourn(td.mourn);const ev=td.joy;if(!ev.length)return;const k=key(new Date())+'|'+ev.map(e=>e.t).join('|');
