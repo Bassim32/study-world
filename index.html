@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.92.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})});setInterval(()=>r.update().catch(()=>{}),36e5);let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.93.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})});setInterval(()=>r.update().catch(()=>{}),36e5);let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com https://shamela.ws https://*.shamela.ws https://imamhussain.org https://*.imamhussain.org https://alkafeel.net https://*.alkafeel.net https://rafed.net https://*.rafed.net https://archive.org https://*.archive.org https://openstax.org https://*.openstax.org https://libretexts.org https://*.libretexts.org; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -43,7 +43,7 @@
   --star:#d99416; --stamp:#c2452d; --good:#1d8650; --good-soft:#d8f0e2; --bad:#c23b3b; --bad-soft:#f8dcdc;
   --ocean1:#2796a8; --ocean2:#0b4a60; --land:#dbe8b9; --land-edge:#a7c07b; --grid:rgba(255,255,255,.26);
   --pin:#ffe08a; --pin-sel:#ff6a4a; --shadow:0 1px 2px rgba(16,37,43,.08),0 10px 28px rgba(16,37,43,.08);
-  --display:'Lalezar','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --display:'IBM Plex Sans Arabic','Segoe UI',Tahoma,system-ui,sans-serif; /* v1.93.0: one Arabic font everywhere (Lalezar dropped) */
   --body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -2505,6 +2505,18 @@ window.fetch=async function(u,o){
 .f50d:focus-visible,.f50-r:focus-visible,.f50-nv:focus-visible,.f50-tg button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .f50-k{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.74rem;color:var(--ink2);margin-top:10px}.f50-k i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-inline-end:4px}
 .f50-t{margin-top:8px}
+/* v1.93.0 calendar look: soft rounded cells, glowing today, dots for occasions, swipe between months */
+.f50-hd b{font-family:'Amiri',serif;font-weight:700;font-size:1.5rem}
+.f50-g{gap:6px;touch-action:pan-y}
+.f50d{border-radius:16px;background:var(--surface2);box-shadow:0 1px 3px rgba(0,0,0,.08);padding:2px 0 14px;transition:transform .15s,box-shadow .2s}
+.f50d:active{transform:scale(.96)}
+.f50d.td b{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent),0 0 14px color-mix(in srgb,var(--accent) 60%,transparent)}
+.f50d .mk{bottom:5px;gap:3px}.f50d .mk i{width:6px;height:6px}
+.f50d .mk i.mj{background:#1d9e75}.f50d .mk i.mm{background:#7f77dd}
+.f50-g.sl-n{animation:f50sl .28s ease both}.f50-g.sl-p{animation:f50sr .28s ease both}
+@keyframes f50sl{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes f50sr{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.f50-g.sl-n,.f50-g.sl-p{animation:none}.f50d{transition:none}}
 #fx50-ls h3{font-size:.95rem;margin:0 0 6px}
 .f50-r{display:flex;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;min-width:0}
 .f50-r .ic{font-size:1.1rem;flex:none}.f50-r b{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}.f50-r small{white-space:nowrap;font-size:.74rem}
@@ -2719,7 +2731,7 @@ const kind50=e=>e.k||(e.type==='mourn'?'mourn':(e.type==='joy'?'celebrate':''));
 function f50cell(n,R,mm,heat,tn){const k=keyOfN(n),h=hijri(n),o=occ(n);let j=0,m=0;o.forEach(e=>{const q=kind50(e);if(q==='mourn')m=1;else if(q==='celebrate')j=1});
  const dots=[];if(o.some(e=>e.type==='holiday'))dots.push(TC.holiday);if(examsOn(k).length)dots.push(EXC);if(evOn(n,R).length)dots.push(EVC);
  const big=fmode==='h'?h.d:dom(n),sm=fmode==='h'?dom(n):h.d,a=heat?heatLevel(mm[k]):0;
- return '<button type="button" class="f50d'+(n===tn?' td':'')+(n===sel?' sel':'')+'" data-d="'+k+'" aria-label="'+E_(dom(n)+' '+GM[new Date(n*864e5).getUTCMonth()]+' — '+hTxt(n)+(j?' — مناسبة فرح':'')+(m?' — مناسبة حزن':''))+'"'+(n===sel?' aria-pressed="true"':'')+(a&&n!==sel?' style="background:rgba(110,231,183,'+a+')"':'')+'><b>'+big+'</b><s>'+sm+'</s><span class="mk">'+(j?'🌸':'')+(m?'🕯️':'')+dots.map(c=>'<i style="--c:'+c+'"></i>').join('')+'</span></button>'}
+ return '<button type="button" class="f50d'+(n===tn?' td':'')+(n===sel?' sel':'')+'" data-d="'+k+'" aria-label="'+E_(dom(n)+' '+GM[new Date(n*864e5).getUTCMonth()]+' — '+hTxt(n)+(j?' — مناسبة فرح':'')+(m?' — مناسبة حزن':''))+'"'+(n===sel?' aria-pressed="true"':'')+(a&&n!==sel?' style="background:rgba(110,231,183,'+a+')"':'')+'><b>'+big+'</b><s>'+sm+'</s><span class="mk">'+(j?'<i class="mj"></i>':'')+(m?'<i class="mm"></i>':'')+dots.map(c=>'<i style="--c:'+c+'"></i>').join('')+'</span></button>'}
 function f50row(e,n){const q=kind50(e),ic=q==='mourn'?'🕯️':(q==='celebrate'?'🌸':(e.type==='holiday'?'📅':'🗓️')),h=hijri(n),g=dom(n)+' '+GM[new Date(n*864e5).getUTCMonth()],hh=h.d+' '+HM[h.m-1];
  return '<div class="f50-r" data-f50d="'+keyOfN(n)+'" role="button" tabindex="0"><span class="ic" aria-hidden="true">'+ic+'</span><b>'+E_(e.t)+'</b><small>'+(fmode==='h'?hh+' · '+g:g+' · '+hh)+'</small></div>'}
 function render50(){const g=document.querySelector('.cal-g'),fm=document.querySelector('.fx19-month');if(!g||!fm)return;
@@ -2731,7 +2743,7 @@ function render50(){const g=document.querySelector('.cal-g'),fm=document.querySe
   +'<div class="f50-hd"><button type="button" class="f50-nv" data-f50="n" aria-label="الشهر التالي">‹</button><div><b>'+E_(V.title)+'</b><small>'+E_(V.sub)+'</small></div><button type="button" class="f50-nv" data-f50="p" aria-label="الشهر السابق">›</button></div>'
   +'<div class="f50-g">'+['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'].map(w=>'<div class="f50-w">'+w+'</div>').join('')+'<span></span>'.repeat(pd);
  for(let i=0;i<V.len;i++)h+=f50cell(V.n0+i,R,mm,heat,tn);
- h+='</div><div class="f50-k"><span>🌸 فرح</span><span>🕯️ حزن</span><span><i style="--c:'+TC.holiday+'"></i>عطلة</span><span><i style="--c:'+EXC+'"></i>امتحان</span><span><i style="--c:'+EVC+'"></i>حدثك</span></div><div class="f50-t"><button type="button" class="btn" data-f50="t">اليوم</button></div>';
+ h+='</div><div class="f50-k"><span><i style="--c:#1d9e75"></i>فرح</span><span><i style="--c:#7f77dd"></i>حزن</span><span><i style="--c:'+TC.holiday+'"></i>عطلة</span><span><i style="--c:'+EXC+'"></i>امتحان</span><span><i style="--c:'+EVC+'"></i>حدثك</span></div><div class="f50-t"><button type="button" class="btn" data-f50="t">اليوم</button></div>';
  if(s.__h!==h){s.__h=h;s.innerHTML=h}
  const sn=sel!=null?sel:tn,so=occ(sn);let m='';
  for(let i=0;i<V.len;i++){const n=V.n0+i;occ(n).forEach(e=>{m+=f50row(e,n)})}
@@ -2741,7 +2753,13 @@ function render50(){const g=document.querySelector('.cal-g'),fm=document.querySe
 function f50act(a){if(a==='h'||a==='g'){fmode=a;lsw('fx50.mode',a);vm=null}
  else if(a==='n'||a==='p'){f50view();const d=a==='n'?1:-1;if(vm.mode==='h'){vm.m+=d;if(vm.m>12){vm.m=1;vm.y++}if(vm.m<1){vm.m=12;vm.y--}}else{vm.m+=d;if(vm.m>11){vm.m=0;vm.y++}if(vm.m<0){vm.m=11;vm.y--}}}
  else if(a==='t'){vm=null;sel=todayN();renderDet();renderWeek()}
- render50()}
+ render50();
+ if(a==='n'||a==='p'){const gg=document.querySelector('#fx50 .f50-g');if(gg){gg.classList.remove('sl-n','sl-p');void gg.offsetWidth;gg.classList.add(a==='n'?'sl-n':'sl-p')}}}
+/* swipe on the month grid: left = next month, right = previous (RTL reading order) */
+(function(){let s=null;
+ document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('#fx50 .f50-g');s=g&&e.isPrimary?{x:e.clientX,y:e.clientY}:null},true);
+ document.addEventListener('pointerup',e=>{const t=s;s=null;if(!t)return;const dx=e.clientX-t.x,dy=e.clientY-t.y;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;f50act(dx<0?'n':'p')},true);
+ document.addEventListener('pointercancel',()=>{s=null},true)})();
 
 /* ---------- wiring ---------- */
 function applyMode(){const w=document.querySelector('.cal-wrap');if(!w)return;w.classList.toggle('fx19-wkmode',mode()==='w');
@@ -2778,7 +2796,7 @@ let q=0;try{new MutationObserver(()=>{if(q)return;q=setTimeout(()=>{q=0;try{ensu
 Promise.all([getJson('hijri.json','fx19.hj'),getJson('events.json','fx19.ev')]).then(r=>{const h=r[0],v=r[1];if(h&&h.corrections){HC=h.corrections;for(const k in hm)delete hm[k]}if(v)EV=v;try{ensure()}catch(e){}refresh();if(!v||!(v.hijri||[]).length){let tries=0;const rt=setInterval(async()=>{if(++tries>20||((EV.hijri||[]).length)){clearInterval(rt);return}const j=await getJson('events.json','fx19.ev');if(j&&(j.hijri||[]).length){EV=j;clearInterval(rt);try{ensure()}catch(e){}refresh()}},60000)}});
 setInterval(()=>{if(document.hidden)return;try{loadPrayer();renderTop();const n=$('fx19-hd');if(n)n.textContent=hTxt(todayN())}catch(e){}tickRem()},30000);
 setTimeout(()=>{syncAndroid();tickRem()},3000);
-window.fx19={hijri:k=>hijri(numOfKey(k)),occ:k=>occ(numOfKey(k)),upcoming,refresh,state:()=>({sel,HC,EV})};
+window.fx19={txt:k=>hTxt(numOfKey(k)),hijri:k=>hijri(numOfKey(k)),occ:k=>occ(numOfKey(k)),upcoming,refresh,state:()=>({sel,HC,EV})};
 ensure();
 })();
 </script>
@@ -5534,18 +5552,26 @@ scan();
 </script>
 
 <style>
-/* fx45 (v1.82.0): birth celebrations — soft, calm */
+/* fx45 (v1.82.0): birth celebrations — soft, calm. v1.93.0: new look (Aref Ruqaa + Amiri, both OFL, self-hosted in vendor/fonts/files) */
+@font-face{font-family:"Aref Ruqaa";font-weight:700;src:url(vendor/fonts/files/aref-ruqaa-arabic-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Aref Ruqaa";font-weight:400;src:url(vendor/fonts/files/aref-ruqaa-arabic-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Amiri";font-weight:400;src:url(vendor/fonts/files/amiri-arabic-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Amiri";font-weight:700;src:url(vendor/fonts/files/amiri-arabic-700-normal.woff2) format("woff2");font-display:swap}
 #fx45{position:fixed;inset:0;z-index:100002;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,30,36,.55);backdrop-filter:blur(3px);animation:fx45i .5s ease both}
-#fx45 .c{position:relative;overflow:hidden;width:min(440px,100%);max-height:92vh;overflow-y:auto;text-align:center;padding:28px 22px 20px;border-radius:26px;border:1px solid var(--line);background:linear-gradient(180deg,var(--accent-soft,#e3f3f1),var(--surface,#fff) 55%);color:var(--ink,inherit);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#fx45 .c{position:relative;overflow:hidden;width:min(440px,100%);max-height:92vh;overflow-y:auto;text-align:center;padding:34px 24px 24px;border-radius:28px;border:1px solid color-mix(in srgb,var(--accent,#0e7c86) 22%,var(--line,#ddd));background:linear-gradient(160deg,color-mix(in srgb,var(--accent,#0e7c86) 14%,var(--surface,#fff)) 0%,var(--surface,#fff) 52%,color-mix(in srgb,#c9a24a 14%,var(--surface,#fff)) 100%);color:var(--ink,inherit);box-shadow:0 22px 60px rgba(0,0,0,.38);animation:fx45c .55s cubic-bezier(.2,.8,.2,1) both}
+#fx45 .pt{position:absolute;inset:0;width:100%;height:100%;opacity:.13;color:var(--accent,#0e7c86);pointer-events:none}
 #fx45 .z{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-#fx45 .z i{position:absolute;top:-8%;font-style:normal;opacity:.55;color:var(--accent,#0e7c86);animation:fx45f linear infinite}
-#fx45 .m{position:relative;font-size:2.6rem;line-height:1;margin-bottom:6px}
-#fx45 h2{position:relative;margin:4px 0 6px;font-family:var(--display,inherit);font-size:1.3rem;line-height:1.6}
-#fx45 .n{position:relative;font-weight:700;color:var(--accent,#0e7c86);font-size:1.15rem;margin:0 0 4px}
-#fx45 .w{position:relative;margin:0 0 10px;line-height:1.9;color:var(--ink2,inherit)}
-#fx45 .s{position:relative;margin:10px 0 14px;padding:10px;border-radius:16px;background:var(--surface2,rgba(0,0,0,.04));font-weight:700;line-height:2}
+#fx45 .z i{position:absolute;font-style:normal;color:#c9a24a;opacity:.3;animation:fx45t 3.4s ease-in-out infinite}
+#fx45 .m{display:none}
+#fx45 h2{position:relative;margin:0 0 4px;font-family:inherit;font-weight:500;font-size:.98rem;line-height:1.7;color:var(--ink2,inherit)}
+#fx45 .n{position:relative;font-family:'Aref Ruqaa','Amiri',serif;font-weight:700;color:var(--accent,#0e7c86);font-size:2.1rem;line-height:1.55;margin:0 0 6px}
+#fx45 .w{position:relative;margin:0 0 12px;line-height:1.9;font-size:.95rem;color:var(--ink2,inherit)}
+#fx45 .s{position:relative;margin:10px 0 18px;padding:10px 12px;border-radius:18px;background:color-mix(in srgb,var(--surface,#fff) 70%,transparent);border:1px solid color-mix(in srgb,#c9a24a 30%,var(--line,#ddd));font-family:'Amiri',serif;font-weight:400;font-size:1.2rem;line-height:2}
 #fx45 .a{position:relative;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-#fx45 .a button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface,#fff);color:inherit;font:inherit;font-weight:700;cursor:pointer}
+#fx45 .a button{min-height:44px;padding:8px 20px;border-radius:999px;border:1px solid var(--line);background:var(--surface,#fff);color:inherit;font:inherit;font-weight:700;cursor:pointer;transition:transform .15s}
+#fx45 .a button:active{transform:scale(.97)}
+@keyframes fx45c{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fx45t{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:.95;transform:scale(1.12)}}
 #fx45 .a button.p{background:var(--accent,#0e7c86);color:var(--accent-ink,#fff);border-color:var(--accent,#0e7c86)}
 #fx45 .a button:focus-visible{outline:3px solid var(--accent,#0e7c86);outline-offset:2px}
 #fx45 .a button[data-n]{background:var(--accent-soft,#e3f3f1);border-color:var(--accent,#0e7c86)}
@@ -5559,18 +5585,50 @@ scan();
 #fx45-strip .g{background:var(--accent,#0e7c86);color:var(--accent-ink,#fff);padding:0 14px;border-color:transparent}
 #fx45-strip button:focus-visible{outline:3px solid var(--accent,#0e7c86);outline-offset:2px}
 #fx45-np iframe{display:block;width:100%;height:100%;border:0}
-#fx45-np.bar{inset-inline:8px;bottom:auto;top:calc(8px + env(safe-area-inset-top,0px));width:auto;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:14px}
-#fx45-np.bar .t{flex:1;min-width:0;font-weight:700;font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#fx45-np.bar button{flex:none;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface2,#f2f2f2);color:inherit;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+#fx45-np.bar{height:auto;overflow:visible;inset-inline:10px;bottom:auto;top:calc(8px + env(safe-area-inset-top,0px));width:auto;max-width:460px;margin-inline:auto;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:22px;border:1px solid color-mix(in srgb,#c9a24a 30%,var(--line,#ddd));background:linear-gradient(160deg,color-mix(in srgb,var(--accent,#0e7c86) 12%,var(--surface,#fff)),var(--surface,#fff));box-shadow:0 10px 30px rgba(0,0,0,.25);animation:fx45c .4s ease both}
+#fx45-np.bar .t{flex:0 1 auto;max-width:38%;min-width:0;font-family:'Amiri',serif;font-weight:700;font-size:.98rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fx45-np.bar .pb{flex:none;width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;border:0;background:var(--accent,#0e7c86);color:var(--accent-ink,#fff);font-size:1.15rem;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent,#0e7c86) 16%,transparent);cursor:pointer}
+#fx45-np.bar .tr{flex:1;min-width:30px;height:5px;border-radius:9px;background:color-mix(in srgb,var(--accent,#0e7c86) 20%,transparent);overflow:hidden;direction:ltr}
+#fx45-np.bar .tr i{display:block;height:100%;width:0;background:var(--accent,#0e7c86);border-radius:9px}
+#fx45-np.bar button.sm{flex:none;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--surface,#fff);color:inherit;font:inherit;font-size:.9rem;cursor:pointer}
 #fx45-np.bar button:focus-visible{outline:3px solid var(--accent,#0e7c86);outline-offset:2px}
 #fx45-np .b{display:flex;gap:6px;padding:6px}
 #fx45-np .b button{flex:1;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--surface2,#f2f2f2);color:inherit;font:inherit;font-weight:700;cursor:pointer}
 #fx45-np .b button:focus-visible{outline:3px solid var(--accent,#0e7c86);outline-offset:2px}
 @keyframes fx45i{from{opacity:0}to{opacity:1}}
 @keyframes fx45f{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.55}100%{transform:translateY(120vh) rotate(40deg);opacity:0}}
-#fx45-bar{position:fixed;top:0;inset-inline:0;z-index:100001;background:#111;color:#e8e8e8;text-align:center;font-size:.82rem;line-height:1.5;padding:max(3px,env(safe-area-inset-top,0px)) 10px 3px}
-html.fx45m body{padding-top:28px}html.fx45m .confetti{display:none!important}
-@media(prefers-reduced-motion:reduce){#fx45 .z i{animation:none;top:auto}#fx45{animation:none}}
+#fx45-bar{position:fixed;top:0;inset-inline:0;z-index:100001;background:linear-gradient(180deg,#1b2430,#141a23);color:#e7eaee;text-align:center;font-family:'Amiri',serif;font-size:1rem;line-height:1.6;padding:max(4px,env(safe-area-inset-top,0px)) 10px 4px;border-bottom:1px solid #2b3644}
+html.fx45m body{padding-top:32px}html.fx45m .confetti{display:none!important}
+@media(prefers-reduced-motion:reduce){#fx45 .z i{animation:none;opacity:.6}#fx45,#fx45 .c,#fx45-np.bar{animation:none}}
+/* v1.93.0 Today screen: bigger greeting + dates, equal spacing, glass cards, unified icon tiles */
+#view .f30{display:flex;flex-direction:column;gap:14px}
+#view .f30>*{margin-block:0}
+#view .f30 .f30-h{margin:4px 0 2px}
+#view .f30 h1{font-size:1.95rem;line-height:1.35;font-weight:700}
+#view .f30 .f30-d{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:4px;font-size:.95rem}
+#view .f30 .f30-d .f30-hj:before{content:"·";margin-inline-end:10px;opacity:.6}
+#view .f30 h2.f30-t{font-size:1.1rem;font-weight:700;margin:6px 0 0;display:flex;align-items:center;gap:8px}
+#view .f30 h2.f30-t:before{content:"";width:4px;height:1.05em;border-radius:4px;background:var(--accent)}
+#view .f30 .f30-c,#view .f30 .f30-g a,#view .f30 .f30-tl>button{background:color-mix(in srgb,var(--surface) 78%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:20px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin:0}
+#view .f30 .f30-c{padding:16px}
+#view .f30 .f30-c b,#view .f30 .f30-g a{font-weight:700}
+#view .f30 #f35-c{gap:14px}
+#view .f30 .f30-row>svg,#view .f30 .f30-g a>svg,#view .f30 .f30-tl>button>svg{box-sizing:content-box;padding:8px;border-radius:13px;background:var(--accent-soft);color:var(--accent)}
+#view .f30 .f33-lvic,#view .f30 .f35-ic{flex:none;width:40px;height:40px;border-radius:13px;background:var(--accent-soft);display:grid;place-items:center;font-size:1.35rem;line-height:1}
+#view .f30 #fx45-strip{margin:0;border-radius:20px}
+@media(prefers-reduced-motion:no-preference){#view .f30 .f30-c,#view .f30 .f30-g a{transition:transform .15s,box-shadow .2s}#view .f30 .f30-c:active,#view .f30 .f30-g a:active{transform:scale(.985)}}
+/* v1.93.0 unified design layer: one font (IBM Plex Sans Arabic), one type scale, pill buttons, 18px cards, soft overlay fade. Reads the existing tokens, so every palette, dark mode and both looks keep working. */
+h1,h2,h3{font-weight:600}
+h1{font-size:1.6rem}h2{font-size:1.25rem}h3{font-size:1.05rem}
+.brand,.score,.subj b,.ring .time b,.f30 h1,.f50-hd b{font-weight:600}
+.card{border-radius:18px;border:1px solid var(--line)}
+.btn{border-radius:999px;font-weight:500;min-height:44px;padding:10px 22px}
+.btn.big{padding:12px 30px}
+.btn.primary{border-color:var(--accent)}
+.btn.ghost{background:color-mix(in srgb,var(--accent) 10%,transparent);border-color:transparent;color:var(--accent)}
+.btn.danger{border-color:color-mix(in srgb,var(--bad) 60%,transparent)}
+.ov{animation:fx45i .25s ease both}
+@media(prefers-reduced-motion:reduce){.ov{animation:none}}
 .fx45-seg{display:flex;gap:6px;flex-wrap:wrap}.fx45-seg button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit;cursor:pointer}.fx45-seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 </style>
 <script>
@@ -5612,8 +5670,9 @@ function ytId(u){try{const x=new URL(String(u||'')),h=x.hostname.toLowerCase();i
  id=String(id||'').split('/')[0];return /^[A-Za-z0-9_-]{6,15}$/.test(id)?id:''}catch(e){return''}}
 /* v1.91.2: events.json field "audio" = a file of our own in the audio/ folder (e.g. "audio/nasheed-ali.mp3"), played by a small built-in player (▶ ⏸ ⏹ 🔇) instead of YouTube.
    If the file is missing or cannot play, the YouTube link ("nasheed") is used when there is one. Nothing is ever downloaded from YouTube or other sites. */
-const audOf=u=>{u=String(u||'').trim();return /^audio\/[A-Za-z0-9][A-Za-z0-9_.\- ]*\.(mp3|m4a|ogg|wav)$/i.test(u)&&u.indexOf('..')<0?u:''};
-const nsOf=e=>({a:audOf(e&&e.audio),y:ytId(e&&e.nasheed),t:e&&e.t?(isBirth(e)?'مولد '+who(e.t):e.t):''});
+const audOf=u=>{u=String(u||'').trim();return /^audio\/[A-Za-z0-9][A-Za-z0-9_.\- ]*\.(mp3|mp4|m4a|ogg|wav)$/i.test(u)&&u.indexOf('..')<0?u:''};
+/* v1.93.0: audio only (mp3 / mp4 / m4a files in audio/); the YouTube video fallback is switched off (y is always empty) */
+const nsOf=e=>({a:audOf(e&&e.audio),y:'',t:e&&e.t?(isBirth(e)?'مولد '+who(e.t):e.t):''});
 const hasNs=e=>{const n=nsOf(e);return !!(n.a||n.y)};
 let np=null,npMuted=false,npAu=null;
 function stopN(){if(npAu){try{npAu.pause();npAu.removeAttribute('src');npAu.load()}catch(e){}npAu=null}if(np){np.remove();np=null}npMuted=false}
@@ -5621,13 +5680,17 @@ function playN(n){
  if(!n||inHall())return;stopN();stopSnd();
  if(!n.a){if(n.y)playYT(n.y);return}
  np=document.createElement('div');np.id='fx45-np';np.className='bar';np.setAttribute('role','region');np.setAttribute('aria-label','أنشودة المناسبة');
- np.innerHTML='<span class="t">🌸 '+esc(n.t||'أنشودة المناسبة')+'</span><button type="button" data-st>⏹ إيقاف</button><button type="button" data-mu>🔇 كتم</button>';
+ np.innerHTML='<span class="t">'+esc(n.t||'أنشودة المناسبة')+'</span><button type="button" class="pb" data-pp aria-label="إيقاف مؤقت">⏸</button><div class="tr" aria-hidden="true"><i></i></div><button type="button" class="sm" data-mu aria-label="كتم">🔇</button><button type="button" class="sm" data-st aria-label="إيقاف">⏹</button>';
  document.body.appendChild(np);
  const a=npAu=new Audio();a.preload='auto';const mu=np.querySelector('[data-mu]');
  a.onended=()=>{stopN()};
  a.onerror=()=>{if(npAu!==a)return;stopN();if(n.y)playYT(n.y)};
  np.querySelector('[data-st]').onclick=stopN;
- mu.onclick=()=>{a.muted=!a.muted;npMuted=a.muted;mu.textContent=a.muted?'🔊 إلغاء الكتم':'🔇 كتم'};
+ mu.onclick=()=>{a.muted=!a.muted;npMuted=a.muted;mu.textContent=a.muted?'🔊':'🔇';mu.setAttribute('aria-label',a.muted?'إلغاء الكتم':'كتم')};
+ const pp=np.querySelector('[data-pp]'),bar=np.querySelector('.tr i');
+ const pst=()=>{const on=!a.paused;pp.textContent=on?'⏸':'▶';pp.setAttribute('aria-label',on?'إيقاف مؤقت':'تشغيل')};
+ pp.onclick=()=>{if(a.paused)a.play().catch(()=>{});else a.pause()};
+ a.onplay=pst;a.onpause=pst;a.ontimeupdate=()=>{if(a.duration>0)bar.style.width=Math.min(100,a.currentTime/a.duration*100)+'%'};
  a.src=n.a;a.play().catch(err=>{if(err&&err.name==='NotAllowedError'){const go=()=>{document.removeEventListener('pointerdown',go,true);if(npAu===a&&a.paused)a.play().catch(()=>{})};document.addEventListener('pointerdown',go,true)}})}
 function yc(f){try{const w=np&&np.querySelector('iframe').contentWindow;if(w)w.postMessage(JSON.stringify({event:'command',func:f,args:[]}),'*')}catch(e){}}
 function playYT(id){
@@ -5650,9 +5713,10 @@ function show(evs,sound){
  if(box)close();const nm=(()=>{try{return(S.profile&&S.profile.name)||''}catch(e){return''}})();
  const names=evs.map(e=>isBirth(e)?who(e.t):e.t),single=evs.length===1;
  const ns=inHall()?null:(evs.map(nsOf).find(n=>n.a||n.y)||null);
- const deco=['✦','☪','✧','✦','✨','✧','☪','✦','✧','✦'].map((c,i)=>'<i style="left:'+(6+i*10)+'%;font-size:'+(14+(i%3)*6)+'px;animation-duration:'+(9+(i%4)*2.5)+'s;animation-delay:'+(i*0.9)+'s">'+c+'</i>').join('');
+ const deco=[['✦',8,86,18],['✧',20,10,12],['☾',34,80,13],['✦',6,34,10],['✧',46,6,11],['✦',14,60,9]].map((d,i)=>'<i style="top:'+d[1]+'%;'+(d[2]>50?'right:'+(100-d[2])+'%':'left:'+d[2]+'%')+';font-size:'+d[3]+'px;animation-delay:'+(i*.7)+'s">'+d[0]+'</i>').join('');
+ const pat='<svg class="pt" aria-hidden="true" focusable="false"><defs><pattern id="fx45p" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="14" y="14" width="36" height="36"/><rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="6"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#fx45p)"/></svg>';
  box=document.createElement('div');box.id='fx45';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','تهنئة بمناسبة المولد');
- box.innerHTML='<div class="c"><div class="z" aria-hidden="true">'+deco+'</div><div class="m" aria-hidden="true">🌙</div>'
+ box.innerHTML='<div class="c">'+pat+'<div class="z" aria-hidden="true">'+deco+'</div><div class="m" aria-hidden="true">🌙</div>'
   +'<h2>كل عام وأنتم بخير'+(nm?'، '+esc(nm):'')+'</h2>'
   +'<p class="n">'+esc(single?evs[0].t:names.join(' و'))+'</p>'
   +'<p class="w">نهنّئك بهذه المناسبة المباركة'+(evs.every(isBirth)?'، ولادة '+esc(names.join(' و')):'')+'. جعلها الله يوم خير وبركة عليك وعلى أهلك.</p>'
@@ -5694,7 +5758,9 @@ function seg(){const d=document.createElement('div');d.className='f30-p-fx45';d.
 function seg2(){const d=document.createElement('div');d.className='f30-p-fx45a';d.innerHTML='<b>تشغيل الأناشيد تلقائياً</b><div class="fx45-seg" role="group"><button type="button" data-v="1">يعمل</button><button type="button" data-v="0">مطفأ</button></div>';
  const bs=d.querySelectorAll('button'),paint=()=>bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===(autoOn()?'1':'0'))));paint();
  bs.forEach(b=>b.onclick=()=>{ls('fx45.auto',b.dataset.v);if(b.dataset.v==='0')stopN();paint()});return d}
-function inject(){document.querySelectorAll('.f30-p').forEach(p=>{if(!p.querySelector('.f30-p-fx45'))p.appendChild(seg());if(!p.querySelector('.f30-p-fx45a'))p.appendChild(seg2())})}
+/* v1.93.0: the Today greeting gets the Gregorian and the hijri date on one line */
+function hdDates(){document.querySelectorAll('.f30-h .f30-d').forEach(p=>{if(p.dataset.hj)return;try{const t=window.fx19&&fx19.txt&&fx19.txt(key(new Date()));if(!t)return;p.dataset.hj='1';const s=document.createElement('span');s.className='f30-hj';s.textContent=t.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);p.appendChild(s)}catch(e){}})}
+function inject(){hdDates();document.querySelectorAll('.f30-p').forEach(p=>{if(!p.querySelector('.f30-p-fx45'))p.appendChild(seg());if(!p.querySelector('.f30-p-fx45a'))p.appendChild(seg2())})}
 try{new MutationObserver(()=>{clearTimeout(inject.t);inject.t=setTimeout(inject,80)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 /* v1.91.2: a fixed strip on the "اليوم" screen for the whole day of the occasion («🌸 اليوم مولد ... — ▶ استمع»): the text opens the card, the button plays the nasheed. The big card still opens by itself only the first time. */
 function strip(){const v=document.getElementById('view'),old=document.getElementById('fx45-strip');
