@@ -110,3 +110,6 @@ html[data-look="b"] .zb.on{background:var(--accent);color:var(--accent-ink)}
 /* the board / shared-file close button (added by index.html, v1.77.0) */
 .zm-present{position:relative}
 #fx41-bx{position:absolute;z-index:6;inset-block-end:66px;inset-inline-end:10px;border:none;border-radius:12px;background:var(--bad);color:#fff;font:inherit;font-weight:700;padding:6px 12px;cursor:pointer;box-shadow:var(--shadow)}
+/* v1.89.0: audio-only calls. A tile without a camera used to set its <video> to display:none, and Chromium then never starts/plays the remote audio stream (sound worked only while a camera was on). Keep the element rendered, but invisible, so the avatar shows and the sound plays. */
+.ctile video{display:block!important}
+.ctile.novid video{opacity:0;pointer-events:none}
