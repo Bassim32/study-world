@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.91.2"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})});setInterval(()=>r.update().catch(()=>{}),36e5);let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.91.3"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})});setInterval(()=>r.update().catch(()=>{}),36e5);let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com https://shamela.ws https://*.shamela.ws https://imamhussain.org https://*.imamhussain.org https://alkafeel.net https://*.alkafeel.net https://rafed.net https://*.rafed.net https://archive.org https://*.archive.org https://openstax.org https://*.openstax.org https://libretexts.org https://*.libretexts.org; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -2641,9 +2641,10 @@ function formHtml(n){const wd=wdOf(n),until=keyOfN(n+90);
  +'<label data-ru hidden>ينتهي التكرار في<input type="date" name="ru" value="'+until+'"></label></div>'
  +'<label>ذكّرني<select name="rm">'+RM.map(([k,l])=>'<option value="'+k+'">'+l+'</option>').join('')+'</select></label><small class="muted">بلا وقت يُحسب التذكير من الساعة 8 صباحاً.</small>'
  +'<button class="btn primary">إضافة</button></form>'}
+const occSig=n=>occ(n).map(e=>e.t).join("|");
 function renderDet(){const box=$('cal-det');if(!box||sel==null)return;const n=sel,d=new Date(n*864e5);
  box.classList.add('fx19-on');
- box.innerHTML='<div class="fx19-det" data-n="'+n+'"><h2>'+d.getUTCDate()+' '+GM[d.getUTCMonth()]+' '+d.getUTCFullYear()+' <small class="muted">— '+hTxt(n)+'</small></h2>'+itemsHtml(n)+formHtml(n)+'</div>';
+ box.innerHTML='<div class="fx19-det" data-n="'+n+'" data-o="'+E_(occSig(n))+'"><h2>'+d.getUTCDate()+' '+GM[d.getUTCMonth()]+' '+d.getUTCFullYear()+' <small class="muted">— '+hTxt(n)+'</small></h2>'+itemsHtml(n)+formHtml(n)+'</div>';
  const f=$('fx19-f');if(!f)return;
  const sync=()=>{const k=f.k.value,r=f.rk.value;f.querySelectorAll('[data-for]').forEach(x=>x.hidden=x.dataset.for!==k);const w=f.querySelector('[data-rw]'),u=f.querySelector('[data-ru]');if(w)w.hidden=k!=='ev'||r!=='w';if(u)u.hidden=k!=='ev'||!r};
  f.addEventListener('change',sync);sync();
@@ -2677,7 +2678,7 @@ function ensure(){const w=document.querySelector('.cal-wrap'),g=document.querySe
   const k=document.createElement('section');k.id='fx19-wk';k.className='card cal-glass';mc.after(k);renderWeek()}
  const h=$('cal-hd');if(h){let n=$('fx19-hd');if(!n){n=h.cloneNode(false);n.id='fx19-hd';h.after(n)}const tx=hTxt(todayN());if(n.textContent!==tx)n.textContent=tx}
  if(!g.dataset.fx19){if(sel!=null){const all=g.querySelectorAll('.cal-d');if(!all.length||sel<numOfKey(all[0].dataset.d)||sel>numOfKey(all[all.length-1].dataset.d))sel=null}decorate(g);renderTop()}
- if(sel!=null){const dt=document.querySelector('#cal-det .fx19-det');if(!dt||dt.dataset.n!==String(sel))renderDet()}
+ if(sel!=null){const dt=document.querySelector("#cal-det .fx19-det");if(!dt||dt.dataset.n!==String(sel)||dt.dataset.o!==occSig(sel))renderDet()}
  applyMode()}
 const root=()=>$('view')||document.body;
 root().addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
@@ -2694,6 +2695,8 @@ let q=0;try{new MutationObserver(()=>{if(q)return;q=setTimeout(()=>{q=0;try{ensu
 Promise.all([getJson('hijri.json','fx19.hj'),getJson('events.json','fx19.ev')]).then(r=>{const h=r[0],v=r[1];if(h&&h.corrections){HC=h.corrections;for(const k in hm)delete hm[k]}if(v)EV=v;try{ensure()}catch(e){}refresh();if(!v||!(v.hijri||[]).length){let tries=0;const rt=setInterval(async()=>{if(++tries>20||((EV.hijri||[]).length)){clearInterval(rt);return}const j=await getJson('events.json','fx19.ev');if(j&&(j.hijri||[]).length){EV=j;clearInterval(rt);try{ensure()}catch(e){}refresh()}},60000)}});
 setInterval(()=>{if(document.hidden)return;try{loadPrayer();renderTop();const n=$('fx19-hd');if(n)n.textContent=hTxt(todayN())}catch(e){}tickRem()},30000);
 setTimeout(()=>{syncAndroid();tickRem()},3000);
+/* v1.91.3: safety net — while a day is selected, the panel is checked every 1.5 s against the selected day and its occasions and redrawn if they differ */
+setInterval(()=>{if(!document.hidden&&sel!=null&&document.querySelector('.cal-g')){try{ensure()}catch(e){}}},1500);
 window.fx19={hijri:k=>hijri(numOfKey(k)),occ:k=>occ(numOfKey(k)),upcoming,refresh,state:()=>({sel,HC,EV})};
 ensure();
 })();
@@ -5533,7 +5536,7 @@ function playN(n){
  if(!n||inHall())return;stopN();stopSnd();
  if(!n.a){if(n.y)playYT(n.y);return}
  np=document.createElement('div');np.id='fx45-np';np.setAttribute('role','region');np.setAttribute('aria-label','أنشودة المناسبة');
- np.innerHTML='<div class="h">🎵 أنشودة المناسبة</div><div class="b"><button type="button" data-pp aria-label="تشغيل أو إيقاف مؤقت">⏸</button><button type="button" data-st>⏹</button><button type="button" data-mu>🔇</button></div>';
+ np.innerHTML='<div class="h">🎵 أنشودة المناسبة</div><div class="b"><button type="button" data-pp aria-label="تشغيل أو إيقاف مؤقت">⏸</button><button type="button" data-st>⏹ إيقاف</button><button type="button" data-mu>🔇 كتم</button></div>';
  document.body.appendChild(np);
  const a=npAu=new Audio();a.preload='auto';const pp=np.querySelector('[data-pp]'),mu=np.querySelector('[data-mu]');let ti=0;
  const ui=()=>{pp.textContent=a.paused?'▶':'⏸'};
@@ -5541,7 +5544,7 @@ function playN(n){
  a.onerror=()=>{if(npAu!==a)return;stopN();if(n.y)playYT(n.y)};
  pp.onclick=()=>{if(a.paused)a.play().catch(()=>{});else a.pause()};
  np.querySelector('[data-st]').onclick=stopN;
- mu.onclick=()=>{a.muted=!a.muted;npMuted=a.muted;mu.textContent=a.muted?'🔊':'🔇'};
+ mu.onclick=()=>{a.muted=!a.muted;npMuted=a.muted;mu.textContent=a.muted?'🔊 إلغاء الكتم':'🔇 كتم'};
  a.src=n.a;a.play().catch(err=>{if(err&&err.name==='NotAllowedError'){ui();const go=()=>{document.removeEventListener('pointerdown',go,true);if(npAu===a&&a.paused)a.play().catch(()=>{})};document.addEventListener('pointerdown',go,true)}})}
 function yc(f){try{const w=np&&np.querySelector('iframe').contentWindow;if(w)w.postMessage(JSON.stringify({event:'command',func:f,args:[]}),'*')}catch(e){}}
 function playYT(id){
@@ -5584,12 +5587,19 @@ function show(evs,sound){
  au.currentTime=0;
  au.play().then(upd).catch(()=>{ /* autoplay blocked: wait for the first tap anywhere */
   upd();const go=()=>{document.removeEventListener('pointerdown',go,true);if(box&&au.paused&&!au.ended)au.play().catch(()=>{})};document.addEventListener('pointerdown',go,true)})}
-async function run(evs,force){
- const sound=soundOn()&&await hasFile();show(evs,sound)}
+async function run(evs,noSnd){
+ const sound=!noSnd&&soundOn()&&await hasFile();show(evs,sound)}
+/* v1.91.3: on a day of joy the nasheed (an mp3 from the "audio" field, never YouTube) starts by itself the first time the student opens the app that day, once a day (localStorage fx45.nd).
+   Blocked by the browser → it starts with the first tap anywhere (see playN). Never inside a study hall. Setting «تشغيل الأناشيد تلقائياً» (fx45.auto, on by default). */
+const autoOn=()=>lg('fx45.auto','1')!=='0';
+function autoN(ev){if(!autoOn()||inHall())return false;const n=ev.map(nsOf).find(x=>x.a);if(!n)return false;
+ const k=key(new Date())+'|'+ev.map(e=>e.t).join('|');if(lg('fx45.nd','')===k)return false;ls('fx45.nd',k);playN({a:n.a,y:''});return true}
 let pend='';
 /* v1.91.1: the card is marked as seen only when it is really shown, and the check repeats (every 5 min, on focus, when the window comes back) so an app left open past midnight still shows it on the day */
-function daily(){const td=today();if(!box)mourn(td.mourn);const ev=td.joy;if(!ev.length||box)return;const k=key(new Date())+'|'+ev.map(e=>e.t).join('|');if(lg('fx45.d','')===k||pend===k)return;pend=k;
- const wait=()=>{if(document.querySelector('#modal .ov,#dlg-body')){setTimeout(wait,1500);return}pend='';if(lg('fx45.d','')===k)return;ls('fx45.d',k);run(ev)};setTimeout(wait,1200)}
+function daily(){const td=today();if(!box)mourn(td.mourn);const ev=td.joy;if(!ev.length)return;const k=key(new Date())+'|'+ev.map(e=>e.t).join('|');
+ const willPlay=autoOn()&&!inHall()&&ev.some(e=>nsOf(e).a)&&lg('fx45.nd','')!==k;
+ if(box){return}if(pend===k)return;if(lg('fx45.d','')===k){autoN(ev);return}pend=k;
+ const wait=()=>{if(document.querySelector('#modal .ov,#dlg-body')){setTimeout(wait,1500);return}pend='';if(lg('fx45.d','')===k)return;ls('fx45.d',k);run(ev,willPlay);autoN(ev)};setTimeout(wait,1200)}
 function check(){let n=0;const t=setInterval(()=>{n++;
  const ok=window.fx19&&fx19.state&&((fx19.state().EV||{}).hijri||[]).length&&(()=>{try{return!!S.profile}catch(e){return false}})();
  if(ok){clearInterval(t);daily();setInterval(daily,300000);window.addEventListener('focus',daily);document.addEventListener('visibilitychange',()=>{if(!document.hidden)daily()})}
@@ -5598,7 +5608,10 @@ function check(){let n=0;const t=setInterval(()=>{n++;
 function seg(){const d=document.createElement('div');d.className='f30-p-fx45';d.innerHTML='<b>صوت الصلاة على النبي وآله في المناسبات</b><div class="fx45-seg" role="group"><button type="button" data-v="1">يعمل</button><button type="button" data-v="0">مطفأ</button></div>';
  const bs=d.querySelectorAll('button'),paint=()=>bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===(soundOn()?'1':'0'))));paint();
  bs.forEach(b=>b.onclick=()=>{ls('fx45.snd',b.dataset.v);if(b.dataset.v==='0')stopSnd();paint()});return d}
-function inject(){document.querySelectorAll('.f30-p').forEach(p=>{if(!p.querySelector('.f30-p-fx45'))p.appendChild(seg())})}
+function seg2(){const d=document.createElement('div');d.className='f30-p-fx45a';d.innerHTML='<b>تشغيل الأناشيد تلقائياً</b><div class="fx45-seg" role="group"><button type="button" data-v="1">يعمل</button><button type="button" data-v="0">مطفأ</button></div>';
+ const bs=d.querySelectorAll('button'),paint=()=>bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===(autoOn()?'1':'0'))));paint();
+ bs.forEach(b=>b.onclick=()=>{ls('fx45.auto',b.dataset.v);if(b.dataset.v==='0')stopN();paint()});return d}
+function inject(){document.querySelectorAll('.f30-p').forEach(p=>{if(!p.querySelector('.f30-p-fx45'))p.appendChild(seg());if(!p.querySelector('.f30-p-fx45a'))p.appendChild(seg2())})}
 try{new MutationObserver(()=>{clearTimeout(inject.t);inject.t=setTimeout(inject,80)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 /* v1.91.2: a fixed strip on the "اليوم" screen for the whole day of the occasion («🌸 اليوم مولد ... — ▶ استمع»): the text opens the card, the button plays the nasheed. The big card still opens by itself only the first time. */
 function strip(){const v=document.getElementById('view'),old=document.getElementById('fx45-strip');
@@ -5615,7 +5628,7 @@ function strip(){const v=document.getElementById('view'),old=document.getElement
 try{new MutationObserver(()=>{clearTimeout(strip.t);strip.t=setTimeout(strip,80)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 window.addEventListener('hashchange',()=>setTimeout(strip,150));
 setInterval(strip,60000);
-window.fx45={au:()=>au,test:(t,n,a)=>run([{t:t||'مولد الإمام علي (ع)',type:'joy',nasheed:n||undefined,audio:a||undefined}]),close,births,today,mourn,strip,nasheed:{play:(u,a)=>playN({a:audOf(a),y:ytId(u)}),stop:stopN,id:ytId}};
+window.fx45={au:()=>au,test:(t,n,a)=>run([{t:t||'مولد الإمام علي (ع)',type:'joy',nasheed:n||undefined,audio:a||undefined}]),close,births,today,mourn,strip,daily,autoN,nasheed:{play:(u,a)=>playN({a:audOf(a),y:ytId(u)}),stop:stopN,id:ytId}};
 check();
 })();
 </script>
