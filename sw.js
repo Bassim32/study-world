@@ -3,7 +3,7 @@
    every other same-origin file is network-first too, with the cache only as an offline fallback.
    A new release (new V) takes over at once (skipWaiting + clients.claim) and deletes every older "sat-" cache.
    Only Cache Storage is touched: localStorage / IndexedDB (student data) are never read or removed here. */
-const V='sat-1.93.1';
+const V='sat-1.94.0';
 const FRESH=/(^|\/)(index\.html|version\.json|sw\.js)$|\/$/;
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.93.1"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})});setInterval(()=>r.update().catch(()=>{}),36e5);let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.94.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})});setInterval(()=>r.update().catch(()=>{}),36e5);let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com https://shamela.ws https://*.shamela.ws https://imamhussain.org https://*.imamhussain.org https://alkafeel.net https://*.alkafeel.net https://rafed.net https://*.rafed.net https://archive.org https://*.archive.org https://openstax.org https://*.openstax.org https://libretexts.org https://*.libretexts.org; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -2745,7 +2745,7 @@ const kind50=e=>e.k||(e.type==='mourn'?'mourn':(e.type==='joy'?'celebrate':''));
 function f50cell(n,R,mm,heat,tn){const k=keyOfN(n),h=hijri(n),o=occ(n);let j=0,m=0;o.forEach(e=>{const q=kind50(e);if(q==='mourn')m=1;else if(q==='celebrate')j=1});
  const dots=[];if(o.some(e=>e.type==='holiday'))dots.push(TC.holiday);if(examsOn(k).length)dots.push(EXC);if(evOn(n,R).length)dots.push(EVC);
  const big=fmode==='h'?h.d:dom(n),sm=fmode==='h'?dom(n):h.d,a=heat?heatLevel(mm[k]):0;
- return '<button type="button" class="f50d'+(n===tn?' td':'')+(n===sel?' sel':'')+'" data-d="'+k+'" aria-label="'+E_(dom(n)+' '+GM[new Date(n*864e5).getUTCMonth()]+' — '+hTxt(n)+(j?' — مناسبة فرح':'')+(m?' — مناسبة حزن':''))+'"'+(n===sel?' aria-pressed="true"':'')+(a&&n!==sel?' style="background:rgba(110,231,183,'+a+')"':'')+'><b>'+big+'</b><s>'+sm+'</s><span class="mk">'+(j?'<i class="mj"></i>':'')+(m?'<i class="mm"></i>':'')+dots.map(c=>'<i style="--c:'+c+'"></i>').join('')+'</span></button>'}
+ return '<button type="button" class="f50d'+(m?' mrn':'')+(n===tn?' td':'')+(n===sel?' sel':'')+'" data-d="'+k+'" aria-label="'+E_(dom(n)+' '+GM[new Date(n*864e5).getUTCMonth()]+' — '+hTxt(n)+(j?' — مناسبة فرح':'')+(m?' — مناسبة حزن':''))+'"'+(n===sel?' aria-pressed="true"':'')+(a&&n!==sel?' style="background:rgba(110,231,183,'+a+')"':'')+'><b>'+big+'</b><s>'+sm+'</s><span class="mk">'+(j?'<i class="mj"></i>':'')+(m?'<i class="mm"></i>':'')+dots.map(c=>'<i style="--c:'+c+'"></i>').join('')+'</span></button>'}
 function f50row(e,n){const q=kind50(e),ic=q==='mourn'?'🕯️':(q==='celebrate'?'🌸':(e.type==='holiday'?'📅':'🗓️')),h=hijri(n),g=dom(n)+' '+GM[new Date(n*864e5).getUTCMonth()],hh=h.d+' '+HM[h.m-1];
  return '<div class="f50-r" data-f50d="'+keyOfN(n)+'" role="button" tabindex="0"><span class="ic" aria-hidden="true">'+ic+'</span><b>'+E_(e.t)+'</b><small>'+(fmode==='h'?hh+' · '+g:g+' · '+hh)+'</small></div>'}
 function render50(){const g=document.querySelector('.cal-g'),fm=document.querySelector('.fx19-month');if(!g||!fm)return;
@@ -5566,11 +5566,12 @@ scan();
 </script>
 
 <style>
+/* v1.94.0: the self-hosted Amiri / Aref Ruqaa draw ( ) [ ] { } « » mirrored, so those characters are left to the next font in the stack (unicode-range) */
 /* fx45 (v1.82.0): birth celebrations — soft, calm. v1.93.0: new look (Aref Ruqaa + Amiri, both OFL, self-hosted in vendor/fonts/files) */
-@font-face{font-family:"Aref Ruqaa";font-weight:700;src:url(vendor/fonts/files/aref-ruqaa-arabic-700-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Aref Ruqaa";font-weight:400;src:url(vendor/fonts/files/aref-ruqaa-arabic-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Amiri";font-weight:400;src:url(vendor/fonts/files/amiri-arabic-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Amiri";font-weight:700;src:url(vendor/fonts/files/amiri-arabic-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Aref Ruqaa";font-weight:700;unicode-range:U+0000-0027,U+002A-005A,U+005C,U+005E-007A,U+007C,U+007E-00AA,U+00AC-00BA,U+00BC-10FFFF;src:url(vendor/fonts/files/aref-ruqaa-arabic-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Aref Ruqaa";font-weight:400;unicode-range:U+0000-0027,U+002A-005A,U+005C,U+005E-007A,U+007C,U+007E-00AA,U+00AC-00BA,U+00BC-10FFFF;src:url(vendor/fonts/files/aref-ruqaa-arabic-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Amiri";font-weight:400;unicode-range:U+0000-0027,U+002A-005A,U+005C,U+005E-007A,U+007C,U+007E-00AA,U+00AC-00BA,U+00BC-10FFFF;src:url(vendor/fonts/files/amiri-arabic-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Amiri";font-weight:700;unicode-range:U+0000-0027,U+002A-005A,U+005C,U+005E-007A,U+007C,U+007E-00AA,U+00AC-00BA,U+00BC-10FFFF;src:url(vendor/fonts/files/amiri-arabic-700-normal.woff2) format("woff2");font-display:swap}
 #fx45{position:fixed;inset:0;z-index:100002;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,30,36,.55);backdrop-filter:blur(3px);animation:fx45i .5s ease both}
 #fx45 .c{position:relative;overflow:hidden;width:min(440px,100%);max-height:92vh;overflow-y:auto;text-align:center;padding:34px 24px 24px;border-radius:28px;border:1px solid color-mix(in srgb,var(--accent,#0e7c86) 22%,var(--line,#ddd));background:linear-gradient(160deg,color-mix(in srgb,var(--accent,#0e7c86) 14%,var(--surface,#fff)) 0%,var(--surface,#fff) 52%,color-mix(in srgb,#c9a24a 14%,var(--surface,#fff)) 100%);color:var(--ink,inherit);box-shadow:0 22px 60px rgba(0,0,0,.38);animation:fx45c .55s cubic-bezier(.2,.8,.2,1) both}
 #fx45 .pt{position:absolute;inset:0;width:100%;height:100%;opacity:.13;color:var(--accent,#0e7c86);pointer-events:none}
@@ -5621,6 +5622,22 @@ html.fx45m #view .f30 svg,html.fx45m #view .f30 .f33-lvic,html.fx45m #view .f30 
 html.fx45m #view .f30 .f30-c,html.fx45m #view .f30 .f30-g a,html.fx45m #view .f30 .f30-tl>button{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-color:var(--line)}
 html.fx45m #view .f30 *{animation:none!important;text-shadow:none!important}
 html.fx45m #view .f30 .f30-c{filter:grayscale(1)}
+/* v1.94.0 mourning day extras: black cloth banner (Aref Ruqaa), biography / dedication cards, grey owl with a black ribbon, no streak/star chip, black ribbons on mourning days in the calendar */
+html.fx45m #fx45-bar{background:#0a0b0d;color:#ecebe6;font-family:'Aref Ruqaa','Amiri',serif;font-size:1.08rem;line-height:1.85;padding:max(8px,env(safe-area-inset-top,0px)) 16px 24px;border:0;clip-path:polygon(0 0,100% 0,100% 82%,95% 100%,90% 82%,85% 100%,80% 82%,75% 100%,70% 82%,65% 100%,60% 82%,55% 100%,50% 82%,45% 100%,40% 82%,35% 100%,30% 82%,25% 100%,20% 82%,15% 100%,10% 82%,5% 100%,0 82%);pointer-events:none}
+html.fx45m body{padding-top:52px}
+html.fx45m #fx-st{display:none!important}
+html.fx45m #fx-owl .o{filter:grayscale(1) drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+html.fx45m #fx-owl::after{content:"";position:absolute;inset-inline-start:2px;bottom:38px;width:30px;height:7px;background:#000;transform:rotate(-38deg);pointer-events:none}
+#fx45-mc{display:flex;flex-direction:column;gap:10px;margin:0 0 4px}
+#fx45-mc section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px}
+#fx45-mc b{display:block;font-weight:600;margin-bottom:4px;color:var(--ink)}
+#fx45-mc p{margin:0;line-height:1.9;color:var(--ink2);font-size:.95rem}
+#fx45-mc .mc-b{display:flex;gap:8px;margin-top:10px}
+#fx45-mc .mc-b button{flex:1;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit;cursor:pointer}
+#fx45-mc .mc-b button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#fx45-mc .mc-z{margin-top:10px;font-family:'Amiri',serif;font-size:1.2rem;line-height:2.1;white-space:pre-wrap;text-align:center;color:var(--ink)}
+.f50d.mrn{position:relative}
+.f50d.mrn::before{content:"";position:absolute;top:0;inset-inline-end:7px;width:7px;height:14px;background:#000;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);pointer-events:none}
 @media(prefers-reduced-motion:reduce){#fx45 .z i{animation:none;opacity:.6}#fx45,#fx45 .c,#fx45-np.bar{animation:none}}
 /* v1.93.0 Today screen: bigger greeting + dates, equal spacing, glass cards, unified icon tiles */
 #view .f30{display:flex;flex-direction:column;gap:14px}
@@ -5786,7 +5803,28 @@ function hdDates(){document.querySelectorAll('.f30-h .f30-d').forEach(p=>{if(p.d
 function inject(){hdDates();document.querySelectorAll('.f30-p').forEach(p=>{if(!p.querySelector('.f30-p-fx45'))p.appendChild(seg());if(!p.querySelector('.f30-p-fx45a'))p.appendChild(seg2())})}
 try{new MutationObserver(()=>{clearTimeout(inject.t);inject.t=setTimeout(inject,80)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 /* v1.91.2: a fixed strip on the "اليوم" screen for the whole day of the occasion («🌸 اليوم مولد ... — ▶ استمع»): the text opens the card, the button plays the nasheed. The big card still opens by itself only the first time. */
-function strip(){const v=document.getElementById('view'),old=document.getElementById('fx45-strip');
+/* v1.94.0 mourning day card on the "اليوم" screen (after the greeting): a short biography (events.json "n"), a «اقرأ الزيارة» button only when the entry has a ziyara text "z" (the text shows only after the tap),
+   a calm dedication reminder (no counter, no competition; «تم» hides it for the day) and a «لطمية» button only when the entry has an "audio" file (plays only on tap, never by itself, never inside a study hall). */
+const ihName=e=>e.ih||String(e.t).replace(/^(?:عاشوراء:\s*)?(?:استشهاد|وفاة|ضربة)\s+/,'').replace(/\s+على رواية$/,'').trim();
+function mcard(){const v=document.getElementById('view'),old=document.getElementById('fx45-mc');
+ let ev=[];try{ev=today().mourn}catch(e){}
+ const hd=v&&(location.hash===''||location.hash==='#home')?v.querySelector('.f30-h'):null;
+ if(!ev.length||!hd){if(old)old.remove();return}
+ const done=lg('fx45.mr','')===key(new Date()),sig=ev.map(e=>e.t+(e.n||'')+(e.z?1:0)+(e.audio||'')).join('|')+(done?'|d':'');
+ if(old&&old.dataset.s===sig&&old.previousElementSibling===hd)return;if(old)old.remove();
+ const names=[...new Set(ev.map(ihName))],isP=ev.length===1&&/^النبي/.test(names[0]);
+ let h='';
+ ev.forEach((e,i)=>{if(!e.n&&!e.z&&!audOf(e.audio))return;
+  h+='<section class="mc-n"><b>نبذة'+(ev.length>1?' — '+esc(ihName(e)):'')+'</b>'+(e.n?'<p>'+esc(e.n)+'</p>':'')
+   +(e.z||audOf(e.audio)?'<div class="mc-b">'+(e.z?'<button type="button" data-z="'+i+'">اقرأ الزيارة</button>':'')+(audOf(e.audio)?'<button type="button" data-l="'+i+'">لطمية</button>':'')+'</div>':'')
+   +(e.z?'<div class="mc-z" data-zt="'+i+'" hidden>'+esc(e.z)+'</div>':'')+'</section>'});
+ if(!done)h+='<section class="mc-r"><b>تذكير هادئ</b><p>اقرأ سورة الفاتحة إهداءً لروح '+esc(names.join(' و'))+'<br>وصلِّ على محمد وآل محمد</p><div class="mc-b"><button type="button" data-d>تم</button></div></section>';
+ if(!h){return}
+ const d=document.createElement('div');d.id='fx45-mc';d.dataset.s=sig;d.innerHTML=h;hd.after(d);
+ d.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const t=d.querySelector('[data-zt="'+b.dataset.z+'"]'),o=t.hidden;t.hidden=!o;b.textContent=o?'إخفاء الزيارة':'اقرأ الزيارة'});
+ d.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const e=ev[+b.dataset.l];if(inHall()||!e)return;if(box)close();playN({a:audOf(e.audio),y:'',t:'لطمية — '+ihName(e)})});
+ const db=d.querySelector('[data-d]');if(db)db.onclick=()=>{ls('fx45.mr',key(new Date()));const r=db.closest('.mc-r');if(r)r.remove();d.dataset.s=sig+'|d'}}
+function strip(){try{mcard()}catch(e){}const v=document.getElementById('view'),old=document.getElementById('fx45-strip');
  let ev=[];try{if(!document.documentElement.classList.contains('fx45m'))ev=today().joy}catch(e){}
  const hd=v&&(location.hash===''||location.hash==='#home')?v.querySelector('.f30-h'):null;
  if(!ev.length||!hd){if(old)old.remove();return}
@@ -5800,7 +5838,7 @@ function strip(){const v=document.getElementById('view'),old=document.getElement
 try{new MutationObserver(()=>{clearTimeout(strip.t);strip.t=setTimeout(strip,80)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 window.addEventListener('hashchange',()=>setTimeout(strip,150));
 setInterval(strip,60000);
-window.fx45={au:()=>au,test:(t,n,a)=>run([{t:t||'مولد الإمام علي عليه السلام',type:'joy',nasheed:n||undefined,audio:a||undefined}]),close,births,today,mourn,strip,daily,autoN,nasheed:{play:(u,a)=>playN({a:audOf(a),y:ytId(u)}),stop:stopN,id:ytId}};
+window.fx45={au:()=>au,test:(t,n,a)=>run([{t:t||'مولد الإمام علي عليه السلام',type:'joy',nasheed:n||undefined,audio:a||undefined}]),close,births,today,mourn,mcard,strip,daily,autoN,nasheed:{play:(u,a)=>playN({a:audOf(a),y:ytId(u)}),stop:stopN,id:ytId}};
 check();
 })();
 </script>
