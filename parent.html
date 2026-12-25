@@ -26,6 +26,9 @@ h2{font-size:1rem;margin:0 0 8px}
 .note{font-size:.82rem;color:var(--mu);margin-top:14px}
 button{font:inherit;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:10px;padding:6px 14px;cursor:pointer}
 .msg{text-align:center;padding:40px 10px}
+.rp .big{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 10px}.rp .big div{flex:1 1 140px;min-width:140px;background:color-mix(in srgb,var(--ac) 10%,transparent);border-radius:12px;padding:8px 12px}.rp .big b{font-size:1.15rem}
+.rp .dr{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--ln)}.rp .dr:last-of-type{border:0}.rp .dr .z{color:var(--mu)}.rp .kind{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--ac) 8%,transparent)}
+@media print{body{background:#fff;color:#000}button{display:none}.c{break-inside:avoid;border-color:#999}}
 </style></head><body><main>
 <h1>📊 تقرير دراسة ابنكم/ابنتكم</h1>
 <p class="sub">ملخّص يحدّثه الطالب بنفسه من التطبيق</p>
@@ -43,6 +46,15 @@ function dec(v){if(!v)return null;if('integerValue' in v)return Number(v.integer
 function bad(t){o.innerHTML='<div class="msg"><p>'+esc(t)+'</p><button onclick="location.reload()">إعادة المحاولة</button></div>'}
 var AR=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
 function pad(n){return String(n).padStart(2,'0')}
+var DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function ad(s){return String(s).replace(/\d/g,function(x){return'٠١٢٣٤٥٦٧٨٩'[x]})}
+function dur(m){m=Math.round(m)||0;var h=Math.floor(m/60),r=m%60;if(!h)return ad(r)+' دقيقة';if(!r)return ad(h)+(h===1?' ساعة':h===2?' ساعتان':h<=10?' ساعات':' ساعة');return ad(h)+(h<=10?' س':' س')+' و'+ad(r)+' د'}
+function report(days,upd){var n=days.length,tot=0,st=0,rows='',s=new Date(upd.getFullYear(),upd.getMonth(),upd.getDate()-(n-1)),e=upd;
+ days.forEach(function(m,i){m=+m||0;tot+=m;if(m>0)st++;var dt=new Date(upd.getFullYear(),upd.getMonth(),upd.getDate()-(n-1-i));rows+='<div class="dr"><span>'+DN[dt.getDay()]+' <bdi class="z">'+ad(dt.getDate()+'/'+(dt.getMonth()+1))+'</bdi></span><span>'+(m>0?'✅ '+dur(m):'<span class="z">—</span>')+'</span></div>'});
+ var avg=st?tot/st:0,msg=st>=5?'انتظام جميل في الدراسة هذا الأسبوع، بارك الله فيه 🌟':st>=1?'خطوات طيبة هذا الأسبوع. الاستمرار الهادئ أهم من الكثرة 🌱':'لم تُسجَّل دراسة في هذه الأيام. قد يكون في إجازة أو امتحانات، أو لم يفتح التطبيق بعد. شجّعوه بلطف 💚';
+ return '<div class="c wide rp"><h2>📅 التقرير الأسبوعي <small>(من '+ad(s.getDate()+'/'+(s.getMonth()+1))+' إلى '+ad(e.getDate()+'/'+(e.getMonth()+1))+')</small></h2>'
+  +'<div class="big"><div><small>مجموع وقت الدراسة</small><br><b>'+dur(tot)+'</b></div><div><small>أيام الدراسة</small><br><b>'+ad(st)+' من '+ad(n)+'</b></div><div><small>المعدّل في يوم الدراسة</small><br><b>'+(st?dur(avg):'—')+'</b></div></div>'+rows
+  +'<p class="kind">'+msg+'</p><p class="note" style="margin-top:8px">يُقارَن الطالب بنفسه فقط، لا بأي طالب آخر.</p></div>'}
 function draw(d){
  var days=(d.days||[]).map(Number),mx=Math.max.apply(null,days.concat([1])),upd=new Date(Number(d.upd)||Date.now());
  var bars=days.map(function(m,i){var dt=new Date(upd.getFullYear(),upd.getMonth(),upd.getDate()-(days.length-1-i));return '<div title="'+m+' دقيقة"><span>'+m+'</span><i style="height:'+Math.round(m/mx*80)+'px"></i><span>'+AR[dt.getDay()]+'</span></div>'}).join('');
@@ -54,10 +66,11 @@ function draw(d){
   +'<div class="c"><small>أيام الدراسة المتتالية</small><b>🔥 '+(+d.streak||0)+'</b></div>'
   +'<div class="c"><small>المستوى</small><b>'+esc(d.li||'')+' '+esc(d.ln||'')+'</b></div>'
   +'<div class="c wide"><h2>الدراسة في آخر 7 أيام (بالدقائق)</h2><div class="bars">'+bars+'</div></div>'
+  +report(days,upd)
   +'<div class="c wide"><h2>📝 الامتحانات القادمة</h2>'+(ex.length?ex.map(function(e){return '<div class="ex"><span>'+esc(e.s)+'</span><span class="pill">'+(e.n===0?'اليوم':e.n===1?'غداً':'بعد '+e.n+' أيام')+' · <bdi dir="ltr">'+esc(e.d.split('-').reverse().join('/'))+'</bdi></span></div>'}).join(''):'<span class="sub">لا توجد امتحانات مسجّلة قريباً.</span>')+'</div></div>'
   +'<p class="note">آخر تحديث من التطبيق: '+upd.getFullYear()+'/'+pad(upd.getMonth()+1)+'/'+pad(upd.getDate())+' '+pad(upd.getHours())+':'+pad(upd.getMinutes())+'. الأرقام تتحدّث عندما يستعمل الطالب التطبيق.</p>'
   +'<p class="note">🔒 هذه الصفحة لا تعرض رسائل الطالب ولا بريده ولا ملاحظاته ولا أي مقارنة مع غيره. الطالب يستطيع إلغاء هذا الرابط في أي وقت.</p>'
-  +'<p style="text-align:center"><button onclick="load()">🔄 تحديث</button></p>'}
+  +'<p style="text-align:center"><button onclick="load()">🔄 تحديث</button> <button onclick="window.print()">🖨️ طباعة / حفظ PDF</button></p>'}
 function load(){
  if(!/^[A-Za-z0-9]{24,40}$/.test(code)){bad('الرابط غير صحيح. اطلب من الطالب رابطاً جديداً من التطبيق.');return}
  fetch('https://firestore.googleapis.com/v1/projects/'+P+'/databases/(default)/documents/parentShares/'+code+'?key='+K,{cache:'no-store'}).then(function(r){
