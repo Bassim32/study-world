@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.94.1"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})});setInterval(()=>r.update().catch(()=>{}),36e5);let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.95.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})});setInterval(()=>r.update().catch(()=>{}),36e5);let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com https://shamela.ws https://*.shamela.ws https://imamhussain.org https://*.imamhussain.org https://alkafeel.net https://*.alkafeel.net https://rafed.net https://*.rafed.net https://archive.org https://*.archive.org https://openstax.org https://*.openstax.org https://libretexts.org https://*.libretexts.org; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -4080,20 +4080,31 @@ html[data-theme="dark"] #f24{--mf:#d4a93a;--t-g:#fb923c;--t-q:#f87171;--t-n:#7da
 #f24 .bk .go{padding:12px 14px;border-radius:14px;border:0;background:var(--c);color:#fff;font-weight:700;cursor:pointer;font-size:1rem;min-height:46px}
 #f24 .bar{height:8px;border-radius:99px;background:color-mix(in srgb,CanvasText 15%,transparent);overflow:hidden}
 #f24 .bar i{display:block;height:100%;background:var(--c)}
+html.f24open #fx45-bar{display:none!important}
+#f24 .sm.x{min-width:52px;min-height:52px;padding:0;font-size:1.7rem;line-height:1;font-weight:700;border:2px solid #b91c1c;background:#b91c1c;color:#fff;border-radius:14px}
+#f24 .sm.x:focus-visible{outline:3px solid CanvasText;outline-offset:2px}
+#f24 .zt{font-family:'Amiri',serif;font-size:1.35rem;line-height:2.3;white-space:pre-wrap;text-align:center;max-width:760px;margin:0 auto;padding:6px 2px}
+#f24 .zq{display:block;width:100%;max-width:520px;margin:6px auto 10px;min-height:48px;padding:8px 14px;border-radius:14px;border:2px solid color-mix(in srgb,CanvasText 30%,transparent);background:color-mix(in srgb,CanvasText 6%,Canvas);color:inherit;font-size:1rem}
+#f24 .zs{max-width:760px;margin:14px auto 24px;padding-top:10px;border-top:1px solid color-mix(in srgb,CanvasText 20%,transparent);font-size:.85rem;line-height:1.8;text-align:center;opacity:.85;overflow-wrap:anywhere}
 #f24 .rd{flex:1;overflow:auto;text-align:center;padding:8px;background:color-mix(in srgb,CanvasText 10%,Canvas)}
 #f24 .rd canvas{background:#fff;max-width:none;box-shadow:0 2px 10px rgba(0,0,0,.3)}
 `;
-let ov=null,onClose=null,au=null;
+let ov=null,onClose=null,au=null,hpush=false,skipPop=false;
 function shell(title,back){
  close(true);
  if(!document.getElementById('f24-css')){const s=document.createElement('style');s.id='f24-css';s.textContent=CSS;document.head.appendChild(s)}
  ov=document.createElement('div');ov.id='f24';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',title);
- ov.innerHTML='<div class="hd">'+(back?'<button class="sm" data-b aria-label="رجوع">→ رجوع</button>':'')+'<button class="sm" data-x aria-label="إغلاق">✕ إغلاق</button><h2>'+e_(title)+'</h2></div>';
+ ov.innerHTML='<div class="hd"><button class="sm x" data-x aria-label="إغلاق" title="إغلاق">✕</button>'+(back?'<button class="sm" data-b aria-label="رجوع">→ رجوع</button>':'')+'<h2>'+e_(title)+'</h2></div>';
  document.body.appendChild(ov);
+ document.documentElement.classList.add('f24open');
+ if(!hpush){try{history.pushState({f24:1},'')}catch(e){}hpush=true}
  ov.querySelector('[data-x]').onclick=()=>close();
  if(back)ov.querySelector('[data-b]').onclick=()=>{close(true);back()};
  return ov}
-function close(keep){const a=ov&&ov.querySelector('audio');if(a){a.pause();a.removeAttribute('src');a.load()}if(ov){ov.remove();ov=null}if(typeof onClose==='function'){const f=onClose;onClose=null;try{f()}catch(e){}}}
+function close(keep){const a=ov&&ov.querySelector('audio');if(a){a.pause();a.removeAttribute('src');a.load()}if(ov){ov.remove();ov=null}if(!keep)document.documentElement.classList.remove('f24open');if(typeof onClose==='function'){const f=onClose;onClose=null;try{f()}catch(e){}}
+ /* v1.95.0: the library page owns one history entry, so the phone's Back button closes it (and ✕ removes the entry again) */
+ if(!keep&&hpush){hpush=false;skipPop=true;try{history.back()}catch(e){skipPop=false}}}
+addEventListener('popstate',()=>{if(skipPop){skipPop=false;return}if(ov&&hpush){hpush=false;close()}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ov&&!ov.querySelector('.rd'))close()});
 const big=(c,ic,t,s,id,tag,href)=>(href?'<a class="big" style="--c:'+c+'" href="'+href+'" target="_blank" rel="noopener"'+(id?' id="'+id+'"':'')+'>':'<button type="button" class="big" style="--c:'+c+'"'+(id?' id="'+id+'"':'')+'>')+'<span class="ic">'+ic+'</span><span>'+t+(s?'<small>'+s+'</small>':'')+'</span>'+(href?'</a>':'</button>');
 
@@ -4116,14 +4127,15 @@ function islamHub(){
   +(last&&NAMES&&NAMES[last.s-1]?'<div style="margin-bottom:12px">'+big('#0f766e','📍','أكمل القراءة','سورة '+e_(NAMES[last.s-1])+' — آية '+ar(last.a+1),'is-go')+'</div>':'')
   +'<div class="grid">'
   +big('#15803d','📖','القرآن الكريم','تجويد ملوّن + بالسور والأجزاء + تكبير الخط + التلاوة بتلوين الآية','is-q')
-  +big('#6d28d9','🤲','الأدعية','دعاء كميل والصباح والافتتاح…','is-d')
-  +big('#0e7490','🕋','الزيارات','عاشوراء والجامعة وأمين الله…','is-z')
+  +big('#6d28d9','🤲','الأدعية','كميل والصباح والافتتاح والتوسل… مع بحث بالاسم','is-d')
+  +big('#7c3aed','📅','أدعية الأيام','دعاء لكل يوم من أيام الأسبوع','is-y')
+  +big('#0e7490','🕋','الزيارات','النبي والأئمة والزهراء وعاشوراء والجامعة… من حقيبة المؤمن','is-z')
   +big('#b45309','🕌','تلاوات من العتبات المقدسة','روابط المواقع الرسمية للعتبتين الحسينية والعباسية','is-s')
   +big('#475569','🔗','مكتبات خارجية','روابط للمواقع الرسمية للمكتبات الإسلامية','is-e')
   +'</div></div></div>');
  const g=id=>o.querySelector('#'+id);
  if(g('is-go'))g('is-go').onclick=()=>quran();
- g('is-q').onclick=()=>quran();g('is-d').onclick=()=>soon('🤲 الأدعية');g('is-z').onclick=()=>soon('🕋 الزيارات');g('is-s').onclick=shrines;g('is-e').onclick=extLibs}
+ g('is-q').onclick=()=>quran();g('is-d').onclick=duas;g('is-y').onclick=()=>dayList();g('is-z').onclick=ziyarat;g('is-s').onclick=shrines;g('is-e').onclick=extLibs}
 /* external libraries: links only (opened on the official sites; nothing is downloaded or copied into the app) */
 const EXT=[['#0f766e','📚','المكتبة الشاملة','الموقع الرسمي','https://shamela.ws/'],
  ['#b45309','🕌','المكتبة الحسينية','العتبة الحسينية المقدسة','https://imamhussain.org/library'],
@@ -4132,6 +4144,41 @@ const EXT=[['#0f766e','📚','المكتبة الشاملة','الموقع ال�
 function extLibs(){const o=shell('🔗 مكتبات خارجية',islamHub);
  o.insertAdjacentHTML('beforeend','<div class="bd"><div class="wrap"><p class="muted">روابط فقط: تُفتح المواقع الرسمية، ولا يُحمَّل أو يُنسخ أي كتاب منها داخل التطبيق. المحتوى مسؤولية أصحاب هذه المواقع، فاطلب مساعدة وليّ أمرك عند الحاجة.</p><div class="grid">'
   +EXT.map(x=>big(x[0],x[1],x[2],x[3],'','',x[4])).join('')+'</div></div></div>')}
+let ZD=null;
+const ZSRC='حقيبة المؤمن – العتبة العباسية المقدسة';
+const loadZ=async()=>ZD||(ZD=await (await fetch('ziyarat.json')).json());
+function ziyarat(){const o=shell('🕋 الزيارات',islamHub);
+ o.insertAdjacentHTML('beforeend','<div class="bd"><div class="wrap"><p class="muted">جارٍ التحميل…</p></div></div>');
+ loadZ().then(d=>{if(ov!==o)return;const w=o.querySelector('.wrap');
+  w.innerHTML='<p class="muted">النصوص منقولة حرفياً مع التشكيل من «'+e_(ZSRC)+'». اضغط على الزيارة لقراءتها.</p><div class="grid">'
+   +d.items.map((x,i)=>big('#0e7490','🕋',e_(x.t),'','z-'+i)).join('')+'</div><p class="zs">المصدر: '+e_(ZSRC)+'<br><a href="https://hmomen.com/content/zyarat" target="_blank" rel="noopener noreferrer">https://hmomen.com/content/zyarat</a></p>';
+  d.items.forEach((x,i)=>{const b=w.querySelector('#z-'+i);if(b)b.onclick=()=>zread(i)})}).catch(()=>{ZD=null;if(ov!==o)return;o.querySelector('.wrap').innerHTML='<p>تعذّر تحميل الزيارات. تأكّد من الاتصال بالإنترنت ثم أعد المحاولة.</p>'})}
+function zread(i){const x=ZD.items[i];const o=shell(x.t,ziyarat);
+ o.insertAdjacentHTML('beforeend','<div class="bd"><div class="wrap"><div class="zt">'+e_(x.z)+'</div><p class="zs">المصدر: '+e_(ZSRC)+'<br><a href="'+e_(x.u)+'" target="_blank" rel="noopener noreferrer">'+e_(x.u)+'</a></p></div></div>')}
+let DD=null;
+const loadD=async()=>DD||(DD=await (await fetch('duas.json')).json());
+const fail=o=>{DD=null;if(ov===o)o.querySelector('.wrap').innerHTML='<p>تعذّر تحميل النصوص. تأكّد من الاتصال بالإنترنت ثم أعد المحاولة.</p>'};
+/* one text page (dua): verbatim text + the source line with the link under it */
+function tread(x,back){const o=shell(x.t,back);
+ o.insertAdjacentHTML('beforeend','<div class="bd"><div class="wrap"><div class="zt">'+e_(x.z)+'</div><p class="zs">المصدر: '+e_(ZSRC)+'<br><a href="'+e_(x.u)+'" target="_blank" rel="noopener noreferrer">'+e_(x.u)+'</a></p></div></div>')}
+function duas(){const o=shell('🤲 الأدعية',islamHub);
+ o.insertAdjacentHTML('beforeend','<div class="bd"><div class="wrap"><p class="muted">جارٍ التحميل…</p></div></div>');
+ loadD().then(d=>{if(ov!==o)return;const w=o.querySelector('.wrap');
+  w.innerHTML='<p class="muted">النصوص منقولة حرفياً مع التشكيل من «'+e_(ZSRC)+'». اضغط على الدعاء لقراءته.</p>'
+   +'<input type="search" class="zq" placeholder="🔍 ابحث باسم الدعاء…" aria-label="بحث باسم الدعاء" autocomplete="off"><div class="grid" id="d-l"></div><p class="muted" id="d-n" hidden>لا يوجد دعاء بهذا الاسم.</p>'
+   +'<p class="zs">المصدر: '+e_(ZSRC)+'<br><a href="https://hmomen.com/content/dua" target="_blank" rel="noopener noreferrer">https://hmomen.com/content/dua</a></p>';
+  const L=w.querySelector('#d-l'),N=w.querySelector('#d-n'),q=w.querySelector('.zq');
+  const draw=()=>{const k=norm(q.value);const a=d.items.map((x,i)=>[x,i]).filter(p=>!k||norm(p[0].t).includes(k));
+   L.innerHTML=a.map(p=>big('#6d28d9','🤲',e_(p[0].t),'','d-'+p[1])).join('');N.hidden=a.length>0;
+   a.forEach(p=>{const b=L.querySelector('#d-'+p[1]);if(b)b.onclick=()=>tread(p[0],duas)})};
+  q.oninput=draw;draw()}).catch(()=>fail(o))}
+function dayList(openId){const o=shell('📅 أدعية الأيام',islamHub);
+ o.insertAdjacentHTML('beforeend','<div class="bd"><div class="wrap"><p class="muted">جارٍ التحميل…</p></div></div>');
+ return loadD().then(d=>{if(ov!==o)return;const w=o.querySelector('.wrap'),td=((new Date().getDay()+1)%7)+1;
+  w.innerHTML='<p class="muted">لكل يوم من أيام الأسبوع دعاء. النصوص منقولة حرفياً من «'+e_(ZSRC)+'».</p><div class="grid">'
+   +d.days.map(x=>big(x.id===td?'#b45309':'#7c3aed','📅',e_(x.t),x.id===td?'دعاء اليوم':'','y-'+x.id)).join('')+'</div><p class="zs">المصدر: '+e_(ZSRC)+'<br><a href="https://hmomen.com/content/days" target="_blank" rel="noopener noreferrer">https://hmomen.com/content/days</a></p>';
+  d.days.forEach(x=>{const b=w.querySelector('#y-'+x.id);if(b)b.onclick=()=>tread(x,dayList)})}).catch(()=>fail(o))}
+function dayOpen(id){return loadD().then(d=>{const x=d.days.find(y=>y.id===id);if(x)tread(x,dayList)}).catch(()=>{})}
 function soon(title){const o=shell(title,islamHub);
  o.insertAdjacentHTML('beforeend','<div class="bd"><div class="wrap" style="text-align:center;padding:40px 8px"><div style="font-size:4rem">⏳</div><h3 style="font-size:1.5rem">قريباً إن شاء الله</h3><p class="muted">سنضيف هذا القسم بعد اعتماد مصدر مجاني ومرخَّص لنصوصه.</p></div></div>')}
 function shrines(){const o=shell('🕌 تلاوات من العتبات المقدسة',islamHub);
@@ -4237,7 +4284,7 @@ async function quran(){
  refreshSaved();
  o.querySelector('#q-n').onclick=ev=>{ev.preventDefault();const t=document.createElement('pre');t.style.cssText='white-space:pre-wrap;direction:ltr;text-align:left;font-size:.8rem;max-width:900px;margin:0 auto';t.textContent=NOTE;B.innerHTML='';B.appendChild(t)}}
 
-window.fxIslam={open:k=>k==='q'?quran():k==='d'?soon('🤲 الأدعية'):k==='z'?soon('🕋 الزيارات'):islamHub(),close};
+window.fxIslam={open:k=>k==='q'?quran():k==='d'?duas():k==='z'?ziyarat():k==='d'?duas():k==='y'?dayList():islamHub(),close,day:dayOpen};
 
 /* =====================  📚 المكتبة العامة  ===================== */
 const CAT={lit:{n:'قصص وسير',ic:'📖',c:'#be185d'},hist:{n:'تاريخ',ic:'🏛️',c:'#b45309'},gen:{n:'أخلاق وثقافة عامة',ic:'💡',c:'#1d4ed8'},sci:{n:'علوم مبسطة',ic:'🔬',c:'#15803d'}};
@@ -5635,7 +5682,17 @@ html.fx45m #fx-owl::after{content:"";position:absolute;inset-inline-start:2px;bo
 #fx45-mc .mc-b{display:flex;gap:8px;margin-top:10px}
 #fx45-mc .mc-b button{flex:1;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit;cursor:pointer}
 #fx45-mc .mc-b button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#fx45-dc section{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px 14px}
+#fx45-dc .dc-i{font-size:1.4rem;flex:none}
+#fx45-dc .dc-t{flex:1;min-width:0;display:flex;flex-direction:column}
+#fx45-dc .dc-t b{font-weight:600;color:var(--ink);font-size:.95rem}
+#fx45-dc .dc-t span{color:var(--ink2);font-size:.88rem}
+#fx45-dc button{min-height:44px;min-width:72px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit;cursor:pointer}
+#fx45-dc button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #fx45-mc .mc-zw{margin-top:10px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);padding:10px 12px}
+#fx45-mc .mc-zw{position:relative}
+#fx45-mc .mc-zw .mc-x{display:block;margin:0 0 8px;margin-inline-start:0;margin-inline-end:auto;width:52px;height:52px;border-radius:14px;border:2px solid #b91c1c;background:#b91c1c;color:#fff;font-size:1.7rem;font-weight:700;line-height:1;cursor:pointer}
+#fx45-mc .mc-zw .mc-x:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #fx45-mc .mc-zn{text-align:center;margin-bottom:6px}
 #fx45-mc .mc-z{max-height:min(55vh,420px);overflow-y:auto;overscroll-behavior:contain;font-family:'Amiri',serif;font-size:1.2rem;line-height:2.1;white-space:pre-wrap;text-align:center;color:var(--ink);padding:4px 2px}
 #fx45-mc .mc-z:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -5811,6 +5868,10 @@ try{new MutationObserver(()=>{clearTimeout(inject.t);inject.t=setTimeout(inject,
 /* v1.94.0 mourning day card on the "اليوم" screen (after the greeting): a short biography (events.json "n"), a «اقرأ الزيارة» button only when the entry has a ziyara text "z" (the text shows only after the tap),
    a calm dedication reminder (no counter, no competition; «تم» hides it for the day) and a «لطمية» button only when the entry has an "audio" file (plays only on tap, never by itself, never inside a study hall). */
 const ihName=e=>e.ih||String(e.t).replace(/^(?:عاشوراء:\s*)?(?:استشهاد|وفاة|ضربة)\s+/,'').replace(/\s+على رواية$/,'').trim();
+/* v1.95.0: the open ziyara panel has a big ✕ and owns one history entry, so the phone's Back button closes it */
+let zOpen=null,zSkip=false;
+function zhide(fromPop){if(!zOpen)return;const o=zOpen;zOpen=null;o.t.hidden=true;o.b.textContent='اقرأ الزيارة';if(!fromPop){zSkip=true;try{history.back()}catch(e){zSkip=false}}}
+addEventListener('popstate',()=>{if(zSkip){zSkip=false;return}zhide(true)});
 function mcard(){const v=document.getElementById('view'),old=document.getElementById('fx45-mc');
  let ev=[];try{ev=today().mourn}catch(e){}
  const hd=v&&(location.hash===''||location.hash==='#home')?v.querySelector('.f30-h'):null;
@@ -5822,15 +5883,27 @@ function mcard(){const v=document.getElementById('view'),old=document.getElement
  ev.forEach((e,i)=>{if(!e.n&&!e.z&&!audOf(e.audio))return;
   h+='<section class="mc-n"><b>نبذة'+(ev.length>1?' — '+esc(ihName(e)):'')+'</b>'+(e.n?'<p>'+esc(e.n)+'</p>':'')
    +(e.z||audOf(e.audio)?'<div class="mc-b">'+(e.z?'<button type="button" data-z="'+i+'">اقرأ الزيارة</button>':'')+(audOf(e.audio)?'<button type="button" data-l="'+i+'">لطمية</button>':'')+'</div>':'')
-   +(e.z?'<div class="mc-zw" data-zt="'+i+'" hidden>'+(e.zn?'<b class="mc-zn">'+esc(e.zn)+'</b>':'')+'<div class="mc-z" tabindex="0" role="region" aria-label="نص الزيارة">'+esc(e.z)+'</div>'
+   +(e.z?'<div class="mc-zw" data-zt="'+i+'" hidden><button type="button" class="mc-x" data-zx aria-label="إغلاق" title="إغلاق">✕</button>'+(e.zn?'<b class="mc-zn">'+esc(e.zn)+'</b>':'')+'<div class="mc-z" tabindex="0" role="region" aria-label="نص الزيارة">'+esc(e.z)+'</div>'
     +(e.source?'<small class="mc-src">المصدر: حقيبة المؤمن – العتبة العباسية المقدسة<br><a href="'+esc(e.source)+'" target="_blank" rel="noopener noreferrer">'+esc(e.source)+'</a></small>':'')+'</div>':'')+'</section>'});
  if(!done)h+='<section class="mc-r"><b>تذكير هادئ</b><p>اقرأ سورة الفاتحة إهداءً لروح '+esc(names.join(' و'))+'<br>وصلِّ على محمد وآل محمد</p><div class="mc-b"><button type="button" data-d>تم</button></div></section>';
  if(!h){return}
  const d=document.createElement('div');d.id='fx45-mc';d.dataset.s=sig;d.innerHTML=h;hd.after(d);
- d.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const t=d.querySelector('[data-zt="'+b.dataset.z+'"]'),o=t.hidden;t.hidden=!o;b.textContent=o?'إخفاء الزيارة':'اقرأ الزيارة'});
+ d.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const t=d.querySelector('[data-zt="'+b.dataset.z+'"]');if(!t.hidden){zhide();return}zhide();t.hidden=false;b.textContent='إخفاء الزيارة';try{history.pushState({f45z:1},'')}catch(e){}zOpen={t:t,b:b}});
+ d.querySelectorAll('[data-zx]').forEach(x=>x.onclick=()=>zhide());
  d.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const e=ev[+b.dataset.l];if(inHall()||!e)return;if(box)close();playN({a:audOf(e.audio),y:'',t:'لطمية — '+ihName(e)})});
  const db=d.querySelector('[data-d]');if(db)db.onclick=()=>{ls('fx45.mr',key(new Date()));const r=db.closest('.mc-r');if(r)r.remove();d.dataset.s=sig+'|d'}}
-function strip(){try{mcard()}catch(e){}const v=document.getElementById('view'),old=document.getElementById('fx45-strip');
+/* v1.95.0 «دعاء اليوم»: a small card on the "اليوم" screen with the name of today's weekday dua (Hmomen, Al-Abbas Holy Shrine); the text opens only on tap, in the library reader. */
+const DAYN=['دعاء يوم الأحد','دعاء يوم الإثنين','دعاء يوم الثلاثاء','دعاء يوم الأربعاء','دعاء يوم الخميس','دعاء يوم الجمعة','دعاء يوم السبت'];
+function dcard(){const v=document.getElementById('view'),old=document.getElementById('fx45-dc');
+ const hd=v&&(location.hash===''||location.hash==='#home')?v.querySelector('.f30-h'):null;
+ if(!hd){if(old)old.remove();return}
+ const mc=document.getElementById('fx45-mc'),prev=mc&&mc.previousElementSibling===hd?mc:hd,wd=new Date().getDay(),id=((wd+1)%7)+1;
+ if(old&&old.dataset.s===String(id)&&old.previousElementSibling===prev)return;if(old)old.remove();
+ const d=document.createElement('div');d.id='fx45-dc';d.dataset.s=String(id);
+ d.innerHTML='<section><span class="dc-i" aria-hidden="true">📅</span><div class="dc-t"><b>دعاء اليوم</b><span>'+esc(DAYN[wd])+'</span></div><button type="button">اقرأ</button></section>';
+ prev.after(d);
+ d.querySelector('button').onclick=()=>{try{window.fxIslam.day(id)}catch(e){}}}
+function strip(){try{mcard()}catch(e){}try{dcard()}catch(e){}const v=document.getElementById('view'),old=document.getElementById('fx45-strip');
  let ev=[];try{if(!document.documentElement.classList.contains('fx45m'))ev=today().joy}catch(e){}
  const hd=v&&(location.hash===''||location.hash==='#home')?v.querySelector('.f30-h'):null;
  if(!ev.length||!hd){if(old)old.remove();return}
