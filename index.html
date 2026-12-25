@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate"><head>
-<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.93.0"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})});setInterval(()=>r.update().catch(()=>{}),36e5);let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
+<!-- © Um Al-bnaeen Basim. All rights reserved. --><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><meta name="app-version" content="1.93.1"><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})});setInterval(()=>r.update().catch(()=>{}),36e5);let rl=false,had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{/* v1.61.2: reload only when an OLD worker was replaced, at most once per tab session, and never while the update button is already reloading */if(rl||!had)return;rl=true;try{if(sessionStorage.getItem("sat.cc"))return;sessionStorage.setItem("sat.cc","1");sessionStorage.setItem("sp","1")}catch(e){}location.reload()})}).catch(()=>{})}</script><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://i.ytimg.com;  font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data: https://satdl.invalid https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://ar.wikipedia.org https://en.wikipedia.org https://study-ai.bassimjaber8.workers.dev https://script.google.com https://script.googleusercontent.com https://commons.wikimedia.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://api.aladhan.com https://bassim32.github.io https://www.mp3quran.net https://api.alquran.cloud https://archive.org https://*.archive.org; media-src 'self' blob: https://*.mp3quran.net; frame-src https://m.youtube.com https://meet.jit.si https://www.youtube-nocookie.com https://www.youtube.com https://shamela.ws https://*.shamela.ws https://imamhussain.org https://*.imamhussain.org https://alkafeel.net https://*.alkafeel.net https://rafed.net https://*.rafed.net https://archive.org https://*.archive.org https://openstax.org https://*.openstax.org https://libretexts.org https://*.libretexts.org; object-src 'none'">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}html,body{-webkit-tap-highlight-color:transparent}button,.btn,nav a{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -2548,10 +2548,24 @@ const f12=min=>{const h=Math.floor(min/60)%24,m=min%60;return (h%12||12)+':'+pad
 const tmMin=tm=>{const a=String(tm).split(':');return (+a[0]||0)*60+(+a[1]||0)};
 const loc=()=>{try{return(typeof lsg==='function'?lsg('sat_loc',null):null)||{name:'بغداد',lat:33.3128,lon:44.3615}}catch(e){return{name:'بغداد',lat:33.3128,lon:44.3615}}};
 const BASE='https://bassim32.github.io/study-world/';
+/* v1.93.1: salutations in occasion titles are always shown in full. Any «(ع)» «(ص)» «(عج)» «(عليه السلام)» … that arrives (old file on the site, old cached copy, a copy packed in the installer) becomes «عليه السلام» / «عليها السلام» / «صلى الله عليه وآله» (gender from the name just before it); any other brackets left in a title are put inside an RTL embedding so they never show mirrored. */
+const FEM=/السيدة|الزهراء|فاطمة|زينب|رقية|خديجة|أم البنين|المعصومة|سكينة|مريم|حليمة|آمنة/;
+function fixSal(t){t=String(t==null?'':t);if(t.indexOf('(')<0&&t.indexOf(')')<0)return t;
+ t=t.replace(/\(\s*(ع|عج|ص|ص\s*و\s*آ|صلى الله عليه وآله(?: وسلم)?|عليه السلام|عليها السلام|عليهم السلام|عليهما السلام)\s*\)/g,(m,k,off,s)=>{
+  if(/^(ص|ص\s*و\s*آ|صلى)/.test(k))return'صلى الله عليه وآله';
+  if(/^عليهم/.test(k))return'عليهم السلام';if(/^عليهما/.test(k))return'عليهما السلام';
+  const seg=s.slice(0,off).split(/السلام|وآله|\sمن\s|\sو(?=\S)/).pop();
+  return FEM.test(seg)||/^عليها/.test(k)?'عليها السلام':'عليه السلام'});
+ t=t.replace(/\s{2,}/g,' ').trim();
+ return(t.indexOf('(')<0&&t.indexOf(')')<0)?t:'\u202B'+t+'\u202C'}
+function fixEV(j){try{if(j&&typeof j==='object')['gregorian','hijri','dates'].forEach(k=>(j[k]||[]).forEach(e=>{if(e&&e.t)e.t=fixSal(e.t)}))}catch(e){}return j}
+const LOCALDEV=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 async function getJson(name,ck){
- /* v1.91.1: the live file on the site first, then the copy next to the page (the Windows installer packs an old one that used to win forever), each with a 8 s timeout; then the last good copy from localStorage */
- for(const u of [BASE+name+'?v='+Math.floor(Date.now()/600000),name+'?v='+Math.floor(Date.now()/3600000)]){try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);const r=await fetch(u,{cache:'no-cache',signal:ac.signal});clearTimeout(tm);if(r.ok){const j=await r.json();lsw(ck,JSON.stringify(j));return j}}catch(e){}}
- try{return JSON.parse(lsr(ck)||'null')}catch(e){return null}}
+ /* v1.91.1: the live file on the site first, then the copy next to the page (the Windows installer packs an old one that used to win forever), each with a 8 s timeout; then the last good copy from localStorage.
+    v1.93.1: on localhost / 127.0.0.1 (a developer preview) the local copy comes first, so a file being edited is the one that shows. */
+ const us=[BASE+name+'?v='+Math.floor(Date.now()/600000),name+'?v='+Math.floor(Date.now()/3600000)];if(LOCALDEV)us.reverse();
+ for(const u of us){try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);const r=await fetch(u,{cache:'no-cache',signal:ac.signal});clearTimeout(tm);if(r.ok){const j=await r.json();lsw(ck,JSON.stringify(j));return name==='events.json'?fixEV(j):j}}catch(e){}}
+ try{const j=JSON.parse(lsr(ck)||'null');return name==='events.json'?fixEV(j):j}catch(e){return null}}
 
 /* ---------- 2) Shia hijri date: the 'islamic-civil' calendar the app already used, with corrections, then each month's start shifted by hijri.json ---------- */
 let HC={};const hm={},hb={};
@@ -5599,6 +5613,14 @@ scan();
 @keyframes fx45f{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.55}100%{transform:translateY(120vh) rotate(40deg);opacity:0}}
 #fx45-bar{position:fixed;top:0;inset-inline:0;z-index:100001;background:linear-gradient(180deg,#1b2430,#141a23);color:#e7eaee;text-align:center;font-family:'Amiri',serif;font-size:1rem;line-height:1.6;padding:max(4px,env(safe-area-inset-top,0px)) 10px 4px;border-bottom:1px solid #2b3644}
 html.fx45m body{padding-top:32px}html.fx45m .confetti{display:none!important}
+/* v1.93.1 mourning day: the whole app turns to sober dark greys (palette tokens re-pointed, so every screen follows), the photo layer is faded and grey, no stars / celebration. Class is set by fx45 mourn() and removed when the day ends. */
+html.fx45m.fx45m.fx45m.fx45m{--bg:#14181e;--surface:#1c222a;--surface2:#232a33;--ink:#d5d9de;--ink2:#8a929c;--line:#2b3644;--accent:#aab1ba;--accent-ink:#14181e;--accent-soft:#262d36;--star:#9aa1aa;--stamp:#8a929c;--good:#9aa1aa;--good-soft:#232a33;--bad:#b0b6bd;--bad-soft:#2a2f36;--pin:#9aa1aa;--pin-sel:#c4c9d0;--shadow:0 1px 2px rgba(0,0,0,.4);color-scheme:dark}
+html.fx45m #bgart{opacity:.1!important;filter:grayscale(1) brightness(.6)}
+html.fx45m #f33-ce i,html.fx45m #fx45-bx,html.fx45m .f33-conf{display:none!important}
+html.fx45m #view .f30 svg,html.fx45m #view .f30 .f33-lvic,html.fx45m #view .f30 .f35-ic,html.fx45m #view .f30 .f30-t span{filter:grayscale(1)}
+html.fx45m #view .f30 .f30-c,html.fx45m #view .f30 .f30-g a,html.fx45m #view .f30 .f30-tl>button{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-color:var(--line)}
+html.fx45m #view .f30 *{animation:none!important;text-shadow:none!important}
+html.fx45m #view .f30 .f30-c{filter:grayscale(1)}
 @media(prefers-reduced-motion:reduce){#fx45 .z i{animation:none;opacity:.6}#fx45,#fx45 .c,#fx45-np.bar{animation:none}}
 /* v1.93.0 Today screen: bigger greeting + dates, equal spacing, glass cards, unified icon tiles */
 #view .f30{display:flex;flex-direction:column;gap:14px}
@@ -5636,7 +5658,7 @@ h1{font-size:1.6rem}h2{font-size:1.25rem}h3{font-size:1.05rem}
    On the day of the Prophet's birth and the Imams' births (events.json "hijri" entries of type joy whose title has «مولد», read through fx19.occ, i.e. the app's Shia hijri calendar with hijri.json corrections),
    the first time the student opens the app that day a calm celebration card shows (light decoration, greeting with the student's name and the honoree), and «اللهم صلِّ على محمد وآل محمد» is played once.
    Sound: the file salawat.mp3 in the app folder (the owner uploads a recording he is licensed to use). Missing file → no sound, the card still shows. A stop button, and a setting (يعمل / مطفأ) in the account dialog and the colours panel.
-   Autoplay is blocked by some browsers until the first touch: then it starts on the first tap. Shown once per day per honoree (localStorage fx45.d). Test: fx45.test('مولد الإمام علي (ع)'). ===== */
+   Autoplay is blocked by some browsers until the first touch: then it starts on the first tap. Shown once per day per honoree (localStorage fx45.d). Test: fx45.test('مولد الإمام علي عليه السلام'). ===== */
 (function(){
 if(window.__fx45)return;window.__fx45=1;
 const SND='salawat.mp3';
@@ -5645,7 +5667,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const soundOn=()=>lg('fx45.snd','1')!=='0';
 /* the honoree out of the occasion title */
-function who(t){t=String(t).trim();if(/^المولد النبوي/.test(t))return 'النبي محمد (ص)';return t.replace(/^مولد\s+/,'')}
+function who(t){t=String(t).trim();if(/^المولد النبوي/.test(t))return 'النبي محمد صلى الله عليه وآله';return t.replace(/^مولد\s+/,'')}
 const isBirth=e=>/مولد/.test(e.t);
 /* kinds come from events.json (k: celebrate | mourn); entries without k: type mourn = mourn, joy + «مولد» = celebrate. Muharram and Safar never celebrate; mourning wins when both fall on one day. */
 const kindOf=e=>e.k||(e.type==='mourn'?'mourn':(e.type==='joy'&&/مولد/.test(e.t)?'celebrate':''));
@@ -5654,9 +5676,10 @@ function today(){try{const k=key(new Date()),o=((window.fx19&&fx19.occ(k))||[]).
  return{mourn:mo,joy:mo.length||m===1||m===2?[]:ce}}catch(e){return{mourn:[],joy:[]}}}
 const births=()=>today().joy;
 /* mourning: small black bar at the top, no sound, no confetti / stars burst */
-const FC=window.fxCelebrate;
+const FC=window.fxCelebrate,FS=window.fxSoftCelebrate;
 function mourn(list){const on=!!list.length,h=document.documentElement;let b=document.getElementById('fx45-bar');
- if(!on){if(b)b.remove();h.classList.remove('fx45m');if(FC&&window.fxCelebrate!==FC)window.fxCelebrate=FC;return}
+ if(!on){if(b)b.remove();h.classList.remove('fx45m');if(FC&&window.fxCelebrate!==FC)window.fxCelebrate=FC;if(FS&&window.fxSoftCelebrate!==FS)window.fxSoftCelebrate=FS;return}
+ window.fxSoftCelebrate=(t)=>{try{if(t)toast(t)}catch(e){}};
  h.classList.add('fx45m');if(box)close();
  if(!b){b=document.createElement('div');b.id='fx45-bar';b.setAttribute('role','status');document.body.appendChild(b)}
  b.textContent='عظّم الله أجوركم بذكرى '+list.map(e=>e.t).join(' و');
@@ -5777,7 +5800,7 @@ function strip(){const v=document.getElementById('view'),old=document.getElement
 try{new MutationObserver(()=>{clearTimeout(strip.t);strip.t=setTimeout(strip,80)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 window.addEventListener('hashchange',()=>setTimeout(strip,150));
 setInterval(strip,60000);
-window.fx45={au:()=>au,test:(t,n,a)=>run([{t:t||'مولد الإمام علي (ع)',type:'joy',nasheed:n||undefined,audio:a||undefined}]),close,births,today,mourn,strip,daily,autoN,nasheed:{play:(u,a)=>playN({a:audOf(a),y:ytId(u)}),stop:stopN,id:ytId}};
+window.fx45={au:()=>au,test:(t,n,a)=>run([{t:t||'مولد الإمام علي عليه السلام',type:'joy',nasheed:n||undefined,audio:a||undefined}]),close,births,today,mourn,strip,daily,autoN,nasheed:{play:(u,a)=>playN({a:audOf(a),y:ytId(u)}),stop:stopN,id:ytId}};
 check();
 })();
 </script>
